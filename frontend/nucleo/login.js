@@ -5,7 +5,7 @@ async function iniciar() {
   const pedidoDemo = new URLSearchParams(location.search).get("demo");
   if (pedidoDemo !== null) lembrado = pedidoDemo || "admin";
   if (lembrado) return entrarDemo(["tecnico", "cliente", "producao", "qualidade", "medicao", "sup_supervisor", "sup_comprador"].includes(lembrado) ? lembrado : "admin");
-  if (!sb && !SUPABASE_URL) return telaLogin("O banco do VÉRTICE HH ainda não foi ligado: falta pôr a URL e a chave do Supabase em nucleo/tema-e-base.js. Para ver o sistema, abra com ?demo no fim do endereço.");
+  if (!sb && !SUPABASE_URL) return telaLogin("O banco do VÉRTICE HH ainda não foi ligado: falta pôr a URL e a chave do Supabase em nucleo/tema-e-base.js. Para conhecer o sistema, use o botão Testar sem conta.");
   if (!sb) return telaLogin("Sem conexão com a internet para falar com o servidor. Confira a internet e recarregue a página.");
   // Link de "Esqueci minha senha": o Supabase volta com a sessão de recuperação e pedimos a senha nova.
   try { sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY") setTimeout(dialogoSenhaNova, 300); }); } catch (e) {}
@@ -52,6 +52,7 @@ function telaLogin(msg = "") {
           <div class="lgn-op"><label class="lgn-manter"><input type="checkbox" name="manter" ${manter ? "checked" : ""}> Manter conectado</label>
             <button type="button" class="lgn-link" onclick="esqueciSenha(this.form)">Esqueci minha senha</button></div>
           <button type="submit" class="lgn-entrar">Entrar</button>
+          <button type="button" class="lgn-entrar lgn-testar" onclick="entrarDemo('admin')" title="Abre o sistema com dados de exemplo, sem conta. Nada é gravado.">Testar sem conta</button>
           <div class="lg-msg msg lgn-msg" role="status"></div>
           <p class="lgn-pe">Ainda não tem acesso? <button type="button" class="lgn-link" onclick="dialogoSolicitarAcesso()">Criar conta</button>
             <span>·</span> <button type="button" class="lgn-link" onclick="ajudaLogin()">Ajuda</button></p>

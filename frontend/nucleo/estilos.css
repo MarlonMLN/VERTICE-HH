@@ -1073,6 +1073,9 @@ body.pg-login { background: #1A1F78; }
 .lgn-entrar { margin-top: 1.2em; height: 3.7em; border: 1px solid #2C4BC4; border-radius: .8em; background: linear-gradient(90deg, #0B1D6E 0%, #1E3DB3 100%); color: #fff; font-size: 1.1em; font-weight: 600;
   box-shadow: 0 .8em 2em rgba(20,45,170,.35); cursor: pointer; }
 .lgn-entrar:hover:not(:disabled) { background: linear-gradient(90deg, #0A1960 0%, #1A36A0 100%); }
+/* VÉRTICE HH: Testar sem conta (modo demonstração, dados de exemplo, nada é gravado) */
+.lgn-testar { margin-top: .7em; background: #fff; color: var(--marca); border-color: var(--marca); }
+.lgn-testar:hover:not(:disabled) { background: color-mix(in srgb, var(--marca) 8%, #fff); }
 .lgn-msg { min-height: 1.4em; margin: -.4em 0 0; font-size: 1em; color: #2B3557; text-align: center; border-bottom: 1px solid #DCE2EE; padding-bottom: .8em; }
 .lgn-msg.erro { color: #C62828; font-weight: 600; } .lgn-msg.ok { color: #1B7A3A; font-weight: 600; }
 .lgn-pe { margin: .3em 0 0; text-align: center; font-size: 1em; color: #2B3557; } .lgn-pe span { margin: 0 .3em; color: #6B7592; }
