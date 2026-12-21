@@ -20,7 +20,7 @@ SAIDA = RAIZ / "backend" / "ambientes" / "banco-completo.sql"
 ORDEM = """schema conta-cliente cadastros-por-conta versoes-programacao versoes-por-dia fotos-e-alertas documentos-notas
 relatorios projeto-marcas cronograma 6wla pull-planning informacoes-obra mapa-efetivo sala-guerra takeoff medicao suprimentos
 sesmt qualidade qualidade-biblioteca conta-medicao compromissos fluxograma comentarios-permissoes base-por-disciplina
-permissoes produtividade hh isolar-contas permissoes apresentador fluxo-compras de-acordo-fiscal memoria cabos tipos-do-admin config-obra programacao-materiais oin ativos multi-empresa saas-gestao""".split()
+permissoes produtividade hh isolar-contas permissoes apresentador fluxo-compras de-acordo-fiscal memoria cabos tipos-do-admin config-obra programacao-materiais oin ativos tablet-so-inclui comentar-so-pelo-tipo multi-empresa desempenho-indices saas-gestao""".split()
 
 # Fora da ORDEM: scripts avulsos de correção de dados e o passo 2 do SaaS (rodam à mão).
 FORA = {"multi-empresa-passo2", "multi-empresa-passo2-desfazer", "corrigir-donos", "corrigir-donos-aplicar", "corrigir-donos-disciplina", "limpar-alterado-por"}

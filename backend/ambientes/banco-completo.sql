@@ -2218,12 +2218,12 @@ language sql immutable as $$
     when p = 'tecnico' then case when f in ('cronograma', 'pull', 'mapaefetivo', 'suprimentos', 'takeoff', 'relatorios') then 0 else 4 end
     when p = 'apropriador' then case f when 'programacao' then 3
       when 'suprimentos' then 4 when 'takeoff' then 4 when 'relatorios' then 4 when 'salaguerra' then 4
-      when 'compromissos' then 4 when 'fluxo' then 4 when 'pull' then 4 when 'memoria' then 4 else 0 end
-    when p = 'cliente' then case when f in ('programacao', 'wla', 'pull', 'milestones', 'salaguerra') then 2 else 0 end
+      when 'compromissos' then 4 when 'fluxo' then 4 when 'pull' then 4 when 'memoria' then 4 when 'hh' then 4 else 0 end
+    when p = 'cliente' then case when f in ('programacao', 'wla', 'pull', 'milestones', 'salaguerra', 'hh') then 2 else 0 end
     when p = 'medicao' then case when f = 'medicao' then 4 when f in ('programacao', 'wla', 'pull', 'milestones', 'salaguerra', 'memoria') then 2 else 0 end
     when p = 'producao' then case when f = 'programacao' then 3 when f = 'cronograma' then 2
-      when f in ('wla', 'pull', 'milestones', 'salaguerra', 'mapaefetivo', 'compromissos', 'fluxo', 'memoria') then 4 else 0 end
-    when p = 'qualidade' then case when f in ('programacao', 'wla', 'pull', 'milestones', 'cronograma', 'salaguerra', 'mapaefetivo', 'compromissos', 'fluxo', 'memoria') then 2 else 0 end
+      when f in ('wla', 'pull', 'milestones', 'salaguerra', 'mapaefetivo', 'compromissos', 'fluxo', 'memoria', 'hh') then 4 else 0 end
+    when p = 'qualidade' then case when f in ('programacao', 'wla', 'pull', 'milestones', 'cronograma', 'salaguerra', 'mapaefetivo', 'compromissos', 'fluxo', 'memoria', 'hh') then 2 else 0 end
     -- Supervisão de suprimentos e Comprador (fluxo-compras.sql, 02/12/2026): só a ferramenta Suprimentos.
     when p in ('sup_supervisor', 'sup_comprador') then case when f = 'suprimentos' then 4 else 0 end
     else 0 end;
@@ -2269,6 +2269,7 @@ create or replace function public.pode_comentar() returns boolean
 language sql stable security definer set search_path = public as $$
   select public.pode_extra('comentar') and public.nivel_ferr('programacao') >= 1;
 $$;
+-- 21/12/2026: comentar passou a seguir só o tipo/setor (sem ajuste por conta): ver comentar-so-pelo-tipo.sql (rode depois deste).
 
 -- Regras restritivas: cada tabela fica presa ao nível da ferramenta dona dela.
 -- ler = nível mínimo para ler (0 = não restringe a leitura), gravar = nível mínimo para incluir, alterar e apagar.
@@ -2286,7 +2287,8 @@ begin
     ('wla_itens', 'wla', 1, 4), ('pull_itens', 'pull', 1, 4), ('sala_guerra', 'salaguerra', 1, 4),
     ('sup_itens', 'suprimentos', 1, 4), ('ef_itens', 'mapaefetivo', 1, 4), ('med_itens', 'medicao', 1, 4),
     ('takeoff_itens', 'takeoff', 1, 4), ('rel_itens', 'relatorios', 1, 4), ('compromissos', 'compromissos', 1, 4),
-    ('fluxo_vinculos', 'fluxo', 1, 4), ('cronogramas', 'cronograma', 0, 4), ('marcos_entregas', 'milestones', 0, 4)
+    ('fluxo_vinculos', 'fluxo', 1, 4), ('cronogramas', 'cronograma', 0, 4), ('marcos_entregas', 'milestones', 0, 4),
+    ('hh_itens', 'hh', 1, 4) -- VÉRTICE HH (hh.sql, 21/12/2026)
   ) as x(tabela, ferr, ler, gravar)
   loop
     if to_regclass('public.' || r.tabela) is null then
@@ -2409,6 +2411,45 @@ drop policy if exists ler_prod on public.historico_registros;
 create policy ler_prod on public.historico_registros for select to authenticated
   using (tabela = 'prod_itens' and public.conta_leitura());
 grant select on public.historico_registros to authenticated;
+
+notify pgrst, 'reload schema';
+
+-- ====================================================================================================
+-- hh.sql
+-- ====================================================================================================
+-- VÉRTICE HH: ferramenta HH (21/12/2026).
+-- Tabela hh_itens: um registro por coisa do HH, com os campos em "dados" (JSON):
+--   "cfg"            parâmetros (jornada por dia, valor do HH, funções extras do take off)
+--   "p:<id>"         pessoa (plano de mobilização: matrícula, nome, função, MOD/MOI, líder, local, turno, status, datas)
+--   "f:<função>"     função (previsto, MOD/MOI, outros nomes, R$/hora)
+--   "a:<id>"         atividade do take off (EDT, datas, HH por função, avanço ou controle ligado)
+--   "s:<segunda>"    semana da programação (equipes, membros, horas programadas e realizadas por dia)
+--   "c:<id>"         controle genérico (campos, quantidade, peso, agrupamentos)
+--   "ci:<id>"        item de um controle (valores dos campos e execuções com data)
+-- Lê: qualquer conta ativa com acesso ao HH. Grava: conta ativa (não cliente) com acesso total ao HH (permissoes.sql).
+-- Apaga: conta ativa com acesso total (o sistema confere o nível antes).
+-- Rode no SQL Editor do Supabase (pode rodar mais de uma vez). Depois rode de novo o permissoes.sql (nível padrão do HH)
+-- e o multi-empresa.sql (empresa e obra em todas as tabelas).
+create table if not exists public.hh_itens (
+  id text primary key,
+  tipo text not null check (tipo in ('cfg', 'pessoa', 'funcao', 'ativ', 'semana', 'ctrl', 'citem')),
+  dados jsonb not null default '{}'::jsonb,
+  autor uuid default auth.uid(),
+  atualizado_em timestamptz not null default now()
+);
+create index if not exists hh_itens_tipo on public.hh_itens (tipo);
+create index if not exists hh_itens_controle on public.hh_itens ((dados ->> 'c')) where tipo = 'citem';
+alter table public.hh_itens enable row level security;
+
+drop policy if exists ler on public.hh_itens;
+create policy ler on public.hh_itens for select to authenticated using (public.conta_leitura());
+drop policy if exists inserir on public.hh_itens;
+create policy inserir on public.hh_itens for insert to authenticated with check (public.conta_ativa());
+drop policy if exists alterar on public.hh_itens;
+create policy alterar on public.hh_itens for update to authenticated using (public.conta_ativa()) with check (public.conta_ativa());
+drop policy if exists apagar on public.hh_itens;
+create policy apagar on public.hh_itens for delete to authenticated using (public.conta_ativa());
+grant select, insert, update, delete on public.hh_itens to authenticated;
 
 notify pgrst, 'reload schema';
 
@@ -2624,12 +2665,12 @@ language sql immutable as $$
     when p = 'tecnico' then case when f in ('cronograma', 'pull', 'mapaefetivo', 'suprimentos', 'takeoff', 'relatorios') then 0 else 4 end
     when p = 'apropriador' then case f when 'programacao' then 3
       when 'suprimentos' then 4 when 'takeoff' then 4 when 'relatorios' then 4 when 'salaguerra' then 4
-      when 'compromissos' then 4 when 'fluxo' then 4 when 'pull' then 4 when 'memoria' then 4 else 0 end
-    when p = 'cliente' then case when f in ('programacao', 'wla', 'pull', 'milestones', 'salaguerra') then 2 else 0 end
+      when 'compromissos' then 4 when 'fluxo' then 4 when 'pull' then 4 when 'memoria' then 4 when 'hh' then 4 else 0 end
+    when p = 'cliente' then case when f in ('programacao', 'wla', 'pull', 'milestones', 'salaguerra', 'hh') then 2 else 0 end
     when p = 'medicao' then case when f = 'medicao' then 4 when f in ('programacao', 'wla', 'pull', 'milestones', 'salaguerra', 'memoria') then 2 else 0 end
     when p = 'producao' then case when f = 'programacao' then 3 when f = 'cronograma' then 2
-      when f in ('wla', 'pull', 'milestones', 'salaguerra', 'mapaefetivo', 'compromissos', 'fluxo', 'memoria') then 4 else 0 end
-    when p = 'qualidade' then case when f in ('programacao', 'wla', 'pull', 'milestones', 'cronograma', 'salaguerra', 'mapaefetivo', 'compromissos', 'fluxo', 'memoria') then 2 else 0 end
+      when f in ('wla', 'pull', 'milestones', 'salaguerra', 'mapaefetivo', 'compromissos', 'fluxo', 'memoria', 'hh') then 4 else 0 end
+    when p = 'qualidade' then case when f in ('programacao', 'wla', 'pull', 'milestones', 'cronograma', 'salaguerra', 'mapaefetivo', 'compromissos', 'fluxo', 'memoria', 'hh') then 2 else 0 end
     -- Supervisão de suprimentos e Comprador (fluxo-compras.sql, 02/12/2026): só a ferramenta Suprimentos.
     when p in ('sup_supervisor', 'sup_comprador') then case when f = 'suprimentos' then 4 else 0 end
     else 0 end;
@@ -2675,6 +2716,7 @@ create or replace function public.pode_comentar() returns boolean
 language sql stable security definer set search_path = public as $$
   select public.pode_extra('comentar') and public.nivel_ferr('programacao') >= 1;
 $$;
+-- 21/12/2026: comentar passou a seguir só o tipo/setor (sem ajuste por conta): ver comentar-so-pelo-tipo.sql (rode depois deste).
 
 -- Regras restritivas: cada tabela fica presa ao nível da ferramenta dona dela.
 -- ler = nível mínimo para ler (0 = não restringe a leitura), gravar = nível mínimo para incluir, alterar e apagar.
@@ -2692,7 +2734,8 @@ begin
     ('wla_itens', 'wla', 1, 4), ('pull_itens', 'pull', 1, 4), ('sala_guerra', 'salaguerra', 1, 4),
     ('sup_itens', 'suprimentos', 1, 4), ('ef_itens', 'mapaefetivo', 1, 4), ('med_itens', 'medicao', 1, 4),
     ('takeoff_itens', 'takeoff', 1, 4), ('rel_itens', 'relatorios', 1, 4), ('compromissos', 'compromissos', 1, 4),
-    ('fluxo_vinculos', 'fluxo', 1, 4), ('cronogramas', 'cronograma', 0, 4), ('marcos_entregas', 'milestones', 0, 4)
+    ('fluxo_vinculos', 'fluxo', 1, 4), ('cronogramas', 'cronograma', 0, 4), ('marcos_entregas', 'milestones', 0, 4),
+    ('hh_itens', 'hh', 1, 4) -- VÉRTICE HH (hh.sql, 21/12/2026)
   ) as x(tabela, ferr, ler, gravar)
   loop
     if to_regclass('public.' || r.tabela) is null then
@@ -3264,6 +3307,295 @@ alter table public.sup_itens add constraint sup_itens_tipo_check
   check (tipo in ('pq', 'pqh', 'mapa', 'sc', 'rc', 'cfg', 'nfp', 'nfa', 'oin'));
 
 notify pgrst, 'reload schema';
+
+-- ====================================================================================================
+-- ativos.sql
+-- ====================================================================================================
+-- VÉRTICE: ferramenta Ativos (17/12/2026), acompanhamento ativo por ativo a partir do Take Off.
+-- Tabela ativos_notas: histórico de cada ativo (anotações, pendências com aberta/resolvida, problemas e liberações).
+-- Campos: ativo (nome do ativo, ex. TR-1310KN-126) e "dados" { tipo, texto, tag, status, autor_nome, resolvido_por, resolvido_em }.
+-- Os percentuais e pendências dos itens vêm de takeoff_itens (não muda nada no Take Off).
+-- Lê: quem abre a ferramenta Ativos (nível 1+). Anota e resolve: acesso total (nível 4). Exclui: o próprio autor ou o administrador.
+-- Rode no SQL Editor do Supabase (pode rodar mais de uma vez). Precisa do permissoes.sql já rodado.
+-- DEPOIS rode de novo o multi-empresa.sql (ele põe empresa/obra nesta tabela nova).
+create table if not exists public.ativos_notas (
+  id text primary key,
+  ativo text not null,
+  dados jsonb not null default '{}'::jsonb,
+  autor uuid default auth.uid(),
+  criado_em timestamptz not null default now(),
+  atualizado_em timestamptz not null default now()
+);
+create index if not exists ativos_notas_ativo on public.ativos_notas (ativo);
+alter table public.ativos_notas enable row level security;
+
+drop policy if exists ler on public.ativos_notas;
+create policy ler on public.ativos_notas for select to authenticated
+  using (public.conta_leitura() and public.nivel_ferr('ativos') >= 1);
+drop policy if exists inserir on public.ativos_notas;
+create policy inserir on public.ativos_notas for insert to authenticated
+  with check (public.conta_ativa() and public.nivel_ferr('ativos') >= 4);
+drop policy if exists alterar on public.ativos_notas;
+create policy alterar on public.ativos_notas for update to authenticated
+  using (public.nivel_ferr('ativos') >= 4) with check (public.nivel_ferr('ativos') >= 4);
+drop policy if exists apagar on public.ativos_notas;
+create policy apagar on public.ativos_notas for delete to authenticated
+  using (public.nivel_ferr('ativos') >= 4 and (autor = auth.uid() or public.eh_admin()));
+grant select, insert, update, delete on public.ativos_notas to authenticated;
+
+-- Fotos das anotações (17/12/2026): bucket privado "ativos" (pasta fotos/<ativo>/; até 10 MB por foto; o site reduz para 1600 px).
+-- Ver: quem lê a ferramenta Ativos. Enviar: acesso total. Apagar: quem enviou ou o administrador.
+insert into storage.buckets (id, name, public, file_size_limit) values ('ativos', 'ativos', false, 10485760)
+  on conflict (id) do update set file_size_limit = excluded.file_size_limit;
+drop policy if exists ativos_fotos_ler on storage.objects;
+create policy ativos_fotos_ler on storage.objects for select to authenticated
+  using (bucket_id = 'ativos' and public.nivel_ferr('ativos') >= 1);
+drop policy if exists ativos_fotos_inserir on storage.objects;
+create policy ativos_fotos_inserir on storage.objects for insert to authenticated
+  with check (bucket_id = 'ativos' and public.nivel_ferr('ativos') >= 4);
+drop policy if exists ativos_fotos_apagar on storage.objects;
+create policy ativos_fotos_apagar on storage.objects for delete to authenticated
+  using (bucket_id = 'ativos' and public.nivel_ferr('ativos') >= 4 and (public.eh_admin() or owner = auth.uid()));
+
+notify pgrst, 'reload schema';
+
+-- ====================================================================================================
+-- tablet-so-inclui.sql
+-- ====================================================================================================
+-- =====================================================================================================================
+-- Tablet só INCLUI, nunca sobrescreve o sistema (pedido do MARLON, 10/12/2026). ARQUIVO COMPLETO.
+--
+-- Regra nova (substitui "vale a última edição de qualquer aparelho"): o que já está no sistema (web/servidor) fica.
+-- O tablet só entra com o que ainda NÃO existe no sistema, como o Samsung Notes:
+--   * Programação semanal (programacoes_campo): cada campo de cada linha que já tem valor no sistema fica como está
+--     (REAL de cada dia, PROG, pendências por dia, observações, responsável, status, supervisor...). O tablet só
+--     preenche o que está VAZIO no sistema e acrescenta linhas que o sistema ainda não tem. O tablet não apaga linha,
+--     não muda a ordem e não traz de volta atividade que alguém excluiu no web.
+--   * Marcações do Caderno (projeto_marcas, páginas "cad|..."): o tablet só acrescenta marcação nova. Marcação que já
+--     está no sistema não é mudada nem apagada pelo tablet; marcação apagada no PC não volta pelo tablet.
+--
+-- Vale para o APK novo e para o APK ANTIGO que ainda estiver em uso: a proteção está no banco.
+-- Web e SQL Editor continuam gravando normalmente.
+--
+-- Não apaga nada. Pode rodar mais de uma vez.
+-- Como rodar: Supabase › SQL Editor › New query › cole este arquivo inteiro › Run. Depois rode de novo o
+-- multi-empresa.sql (ele é sempre o último).
+-- IMPORTANTE: desligue a tradução automática do navegador na página do Supabase antes de colar.
+-- =====================================================================================================================
+
+-- 1) Valor "vazio": nulo, texto em branco, lista vazia ou objeto vazio. Zero NÃO é vazio (REAL lançado como zero vale).
+create or replace function public.vt_vazio(v jsonb) returns boolean
+language sql immutable as $$
+  select v is null
+      or jsonb_typeof(v) = 'null'
+      or (jsonb_typeof(v) = 'string' and btrim(v #>> '{}') = '')
+      or (jsonb_typeof(v) = 'array' and jsonb_array_length(v) = 0)
+      or (jsonb_typeof(v) = 'object' and v = '{}'::jsonb);
+$$;
+
+-- 2) Junta "só incluir": fica o valor do sistema; o do tablet só entra onde o sistema está vazio.
+--    Objetos campo a campo; listas (PROG/REAL por dia, pendências por dia) posição a posição.
+create or replace function public.vt_preencher(sistema jsonb, tablet jsonb) returns jsonb
+language plpgsql immutable as $$
+declare r jsonb; k text; v jsonb; i int; n int;
+begin
+  if public.vt_vazio(sistema) then
+    return case when public.vt_vazio(tablet) then coalesce(sistema, tablet) else tablet end;
+  end if;
+  if public.vt_vazio(tablet) then return sistema; end if;
+  if jsonb_typeof(sistema) = 'object' and jsonb_typeof(tablet) = 'object' then
+    r := sistema;
+    for k, v in select * from jsonb_each(tablet) loop
+      r := r || jsonb_build_object(k, coalesce(public.vt_preencher(sistema -> k, v), 'null'::jsonb));
+    end loop;
+    return r;
+  end if;
+  if jsonb_typeof(sistema) = 'array' and jsonb_typeof(tablet) = 'array' then
+    r := '[]'::jsonb;
+    n := greatest(jsonb_array_length(sistema), jsonb_array_length(tablet));
+    for i in 0 .. n - 1 loop
+      r := r || jsonb_build_array(coalesce(public.vt_preencher(sistema -> i, tablet -> i), 'null'::jsonb));
+    end loop;
+    return r;
+  end if;
+  return sistema;
+end $$;
+
+-- 3) Chave da linha para casar sistema × tablet: atividade pelo id; tarefa resumo pelo nível + título.
+create or replace function public.vt_chave_linha(l jsonb) returns text
+language sql immutable as $$
+  select case when l->>'t' = 'a' then 'a|' || coalesce(l->>'id', '')
+              else 'r|' || coalesce(nullif(l->>'nivel', ''), '1') || '|' || upper(btrim(coalesce(l->>'titulo', ''))) end;
+$$;
+
+-- 4) Programação semanal.
+create or replace function public.programacao_tablet_so_inclui() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  velhas jsonb := coalesce(old.dados->'linhas', '[]'::jsonb);
+  novas jsonb := coalesce(new.dados->'linhas', '[]'::jsonb);
+  apagadas jsonb := coalesce(old.dados->'_apagadas', '[]'::jsonb);
+  velha_de jsonb := '{}'::jsonb;  -- chave#n -> linha do sistema
+  nova_de jsonb := '{}'::jsonb;   -- chave#n -> linha do tablet
+  ordem_velha text[] := '{}';
+  ordem_nova text[] := '{}';
+  chaves text[] := '{}';
+  saida jsonb[] := '{}';
+  vistas jsonb;
+  res jsonb;
+  tem_rw boolean := coalesce(new.dados, '{}'::jsonb) ? 'real_web';
+  l jsonb; k text; i int; j int; pos int;
+begin
+  -- Quem NÃO é tablet (web, SQL Editor, correções) grava normalmente. Só lembra as atividades que saíram da semana,
+  -- para um tablet desatualizado não trazer de volta o que foi excluído.
+  if coalesce(new.dados->>'origem', '') <> 'tablet'
+     or coalesce(new.dados->>'revisao', '') = coalesce(old.dados->>'revisao', '')
+     or auth.uid() is null then
+    if old.dados is not null and new.dados is not null then
+      select coalesce(jsonb_agg(distinct x), '[]'::jsonb) into apagadas from (
+        select jsonb_array_elements_text(apagadas) x
+        union
+        select public.vt_chave_linha(o) from jsonb_array_elements(velhas) o
+         where o->>'t' = 'a' and coalesce(o->>'id', '') <> ''
+      ) t
+      where x not in (select public.vt_chave_linha(o) from jsonb_array_elements(novas) o where o->>'t' = 'a');
+      new.dados := new.dados || jsonb_build_object('_apagadas', apagadas);
+    end if;
+    return new;
+  end if;
+  if old.dados is null then return new; end if;
+
+  vistas := '{}'::jsonb;
+  for l in select * from jsonb_array_elements(velhas) loop
+    k := public.vt_chave_linha(l);
+    vistas := vistas || jsonb_build_object(k, coalesce((vistas->>k)::int, 0) + 1);
+    k := k || '#' || (vistas->>k);
+    velha_de := velha_de || jsonb_build_object(k, l); ordem_velha := ordem_velha || k;
+  end loop;
+  vistas := '{}'::jsonb;
+  for l in select * from jsonb_array_elements(novas) loop
+    k := public.vt_chave_linha(l);
+    vistas := vistas || jsonb_build_object(k, coalesce((vistas->>k)::int, 0) + 1);
+    k := k || '#' || (vistas->>k);
+    nova_de := nova_de || jsonb_build_object(k, l); ordem_nova := ordem_nova || k;
+  end loop;
+
+  -- Linhas do sistema, na ordem do sistema, com os campos vazios preenchidos pelo tablet.
+  for i in 1 .. coalesce(array_length(ordem_velha, 1), 0) loop
+    k := ordem_velha[i];
+    chaves := chaves || k;
+    saida := saida || (case when nova_de ? k then public.vt_preencher(velha_de->k, nova_de->k) else velha_de->k end);
+  end loop;
+
+  -- Linhas que só o tablet tem: entram logo abaixo da linha que está acima delas no tablet
+  -- (menos atividade que alguém excluiu no sistema).
+  for i in 1 .. coalesce(array_length(ordem_nova, 1), 0) loop
+    k := ordem_nova[i];
+    if k = any(chaves) then continue; end if;
+    if nova_de->k->>'t' = 'a' and apagadas ? split_part(k, '#', 1) then continue; end if;
+    pos := 0;
+    for j in reverse i - 1 .. 1 loop
+      pos := coalesce(array_position(chaves, ordem_nova[j]), 0);
+      exit when pos > 0;
+    end loop;
+    chaves := chaves[1:pos] || k || chaves[pos + 1:];
+    saida := saida[1:pos] || (nova_de->k) || saida[pos + 1:];
+  end loop;
+
+  res := coalesce(to_jsonb(saida), '[]'::jsonb);
+  -- Resto da semana (organização, ordem, real_web...): fica o do sistema; o tablet só acrescenta chave que não existe.
+  -- real_web sai quando o tablet não manda (ele já aplicou esses lançamentos), como antes.
+  new.dados := (new.dados - 'linhas') || (old.dados - 'linhas' - 'revisao' - 'origem' - 'editado_por')
+               || jsonb_build_object('linhas', res);
+  if not tem_rw then new.dados := new.dados - 'real_web'; end if;
+  -- O sistema não aceitou tudo o que o tablet mandou: revisão nova, para o tablet baixar como ficou.
+  if res is distinct from novas then
+    new.dados := new.dados || jsonb_build_object('revisao', gen_random_uuid()::text);
+  end if;
+  new.atividades := (select count(*) from jsonb_array_elements(res) x where x->>'t' = 'a');
+  return new;
+end $$;
+
+drop trigger if exists programacao_tablet_so_inclui on public.programacoes_campo;
+create trigger programacao_tablet_so_inclui before update on public.programacoes_campo
+  for each row execute function public.programacao_tablet_so_inclui();
+
+-- 5) Marcações do Caderno (páginas "cad|..."). O web grava marcas._pc; quem grava sem _pc é o tablet.
+create or replace function public.marcas_tablet_so_inclui() returns trigger
+language plpgsql security definer set search_path = public as $$
+declare
+  velhas jsonb := coalesce(old.marcas->'1', '[]'::jsonb);
+  novas jsonb := coalesce(new.marcas->'1', '[]'::jsonb);
+  apagadas jsonb := coalesce(old.marcas->'_apagadas', '[]'::jsonb);
+  ids text[];
+  res jsonb;
+  f jsonb;
+begin
+  if new.id not like 'cad|%' then return new; end if;
+  select coalesce(array_agg(x->>'id') filter (where coalesce(x->>'id', '') <> ''), '{}') into ids from jsonb_array_elements(velhas) x;
+  if coalesce(new.marcas, '{}'::jsonb) ? '_pc' then
+    -- PC: grava como veio; guarda as marcações apagadas para o tablet não trazer de volta.
+    select coalesce(jsonb_agg(distinct a), '[]'::jsonb) into apagadas from (
+      select jsonb_array_elements_text(apagadas) a
+      union select unnest(ids)
+    ) t where a not in (select coalesce(x->>'id', '') from jsonb_array_elements(novas) x);
+    new.marcas := new.marcas || jsonb_build_object('_apagadas', apagadas);
+    return new;
+  end if;
+  -- Tablet: fica tudo o que está no sistema; entra só marcação nova (id que o sistema nunca teve).
+  res := velhas;
+  for f in select * from jsonb_array_elements(novas) loop
+    if coalesce(f->>'id', '') = '' or f->>'id' = any(ids) or apagadas ? (f->>'id') then continue; end if;
+    res := res || jsonb_build_array(f);
+  end loop;
+  new.marcas := (coalesce(new.marcas, '{}'::jsonb) - '1') || (coalesce(old.marcas, '{}'::jsonb) - '1') || jsonb_build_object('1', res);
+  new.n := jsonb_array_length(res);
+  return new;
+end $$;
+
+do $$ begin
+  if to_regclass('public.projeto_marcas') is not null then
+    drop trigger if exists marcas_tablet_so_inclui on public.projeto_marcas;
+    create trigger marcas_tablet_so_inclui before update on public.projeto_marcas
+      for each row execute function public.marcas_tablet_so_inclui();
+  end if;
+end $$;
+
+notify pgrst, 'reload schema';
+
+-- Conferência (só leitura): os gatilhos instalados.
+select tgname as gatilho, tgrelid::regclass as tabela from pg_trigger
+ where tgname in ('programacao_tablet_so_inclui', 'marcas_tablet_so_inclui');
+
+-- ====================================================================================================
+-- comentar-so-pelo-tipo.sql
+-- ====================================================================================================
+-- Comentários da Programação seguem SÓ o modelo do tipo de conta / setor (Configurações › Permissões).
+-- Pedido do MARLON (21/12/2026): a conta da Qualidade conseguiu comentar, com o tipo Qualidade marcado SEM "Comentar".
+-- Um ajuste antigo gravado na própria conta (permissoes 'conta:<id>', extras.comentar) passava por cima do tipo.
+-- Rode no SQL Editor do Supabase e, depois, rode o multi-empresa.sql de novo (regra do projeto).
+
+-- 1) Apaga o "comentar" gravado em contas (o tipo/setor passa a valer sozinho).
+update public.permissoes set extras = extras - 'comentar'
+ where id like 'conta:%' and extras ? 'comentar';
+
+-- 2) Quem pode comentar: administrador; senão o setor da conta, o tipo da conta ou o padrão (técnico e cliente).
+create or replace function public.pode_comentar() returns boolean
+language sql stable security definer set search_path = public as $$
+  select coalesce((
+    select case
+      when not p.ativo then false
+      when p.papel in ('admin', 'gerente') then true
+      else coalesce((s.extras ->> 'comentar')::boolean, (t.extras ->> 'comentar')::boolean, public.extra_padrao(p.papel, 'comentar')) end
+    from public.perfis p
+    left join public.permissoes c on c.id = 'conta:' || p.id::text and c.empresa_id is not distinct from p.empresa_id
+    left join public.permissoes s on c.setor is not null and s.id = 'papel:' || c.setor and s.empresa_id is not distinct from p.empresa_id
+    left join public.permissoes t on t.id = 'papel:' || p.papel and t.empresa_id is not distinct from p.empresa_id
+    where p.id = auth.uid()), false) and public.nivel_ferr('programacao') >= 1;
+$$;
+
+-- Conferir (logado como a conta): select public.pode_comentar();
+-- Ver quem já comentou: select autor_nome, texto, criado_em from public.comentarios order by criado_em desc limit 20;
 
 -- ====================================================================================================
 -- multi-empresa.sql
@@ -3873,6 +4205,80 @@ select e.nome as empresa, o.nome as obra,
        (select count(*) from public.perfis p where p.empresa_id is null) as contas_sem_empresa,
        (select count(*) from public.programacoes_campo pc where pc.obra_id = o.id) as semanas
   from public.obras o join public.empresas e on e.id = o.empresa_id order by e.criado_em, o.criado_em;
+
+-- ====================================================================================================
+-- desempenho-indices.sql
+-- ====================================================================================================
+-- =====================================================================================================================
+-- VÉRTICE: índices para as consultas que o site faz ao entrar e a cada minuto (pedido do MARLON, 21/12/2026).
+--
+-- Como rodar: Supabase › SQL Editor › colar este arquivo inteiro › Run. Pode rodar quantas vezes quiser (só cria o que
+-- falta, não apaga nada, não muda nenhum dado). Depois rode de novo o multi-empresa.sql (regra: ele é sempre o último).
+--
+-- Por quê: toda tabela já tinha índice só em obra_id (a regra de segurança filtra por obra). Mas as consultas do site
+-- também ORDENAM (inicio, criado_em, editado_em, data, codigo) e, para quem não é administrador, filtram por usuario_id.
+-- Sem índice composto o banco lê todas as linhas da obra e ordena na memória a cada consulta. Com o índice ele já lê na
+-- ordem certa e só as linhas da conta.
+-- =====================================================================================================================
+do $$
+declare
+  ix record;
+begin
+  for ix in
+    select * from (values
+      -- Cabeçalho das semanas (seletor e conferência de cada minuto): obra + início, do mais novo para o mais velho.
+      ('programacoes_campo',  'programacoes_campo_obra_inicio',  '(obra_id, inicio desc)'),
+      -- Versões salvas da semana (gatilho que guarda/limpa as 80 últimas e a tela de versões).
+      ('programacoes_versoes','programacoes_versoes_obra_sem',   '(obra_id, semana_id, criado_em desc)'),
+      -- Tabelas que o técnico lê só as próprias linhas (usuario_id) e em ordem.
+      ('espelho',             'espelho_obra_usuario',            '(obra_id, usuario_id)'),
+      ('paginas_pintadas',    'paginas_pintadas_obra_usuario',   '(obra_id, usuario_id, atualizado_em desc)'),
+      ('projetos_web',        'projetos_web_obra_usuario',       '(obra_id, usuario_id, criado_em desc)'),
+      ('cadastros_web',       'cadastros_web_obra_editado',      '(obra_id, editado_em)'),
+      -- Listas lidas sempre em ordem de data/código.
+      ('comentarios',         'comentarios_obra_criado',         '(obra_id, criado_em)'),
+      ('edicoes_atividade',   'edicoes_atividade_obra_editado',  '(obra_id, editado_em)'),
+      ('alertas_exclusao',    'alertas_exclusao_obra_criado',    '(obra_id, criado_em desc)'),
+      ('producao',            'producao_obra_data',              '(obra_id, data desc)'),
+      ('atividades_campo',    'atividades_campo_obra_codigo',    '(obra_id, codigo)'),
+      -- Ferramentas com várias listas na mesma tabela (coluna tipo): obra + tipo.
+      ('wla_itens',           'wla_itens_obra_tipo',             '(obra_id, tipo)'),
+      ('sup_itens',           'sup_itens_obra_tipo',             '(obra_id, tipo)'),
+      ('ef_itens',            'ef_itens_obra_tipo',              '(obra_id, tipo)'),
+      ('med_itens',           'med_itens_obra_tipo',             '(obra_id, tipo)'),
+      ('sala_guerra',         'sala_guerra_obra_tipo',           '(obra_id, tipo)'),
+      ('memoria_itens',       'memoria_itens_obra_tipo',         '(obra_id, tipo)'),
+      ('cabos_itens',         'cabos_itens_obra_tipo',           '(obra_id, tipo)'),
+      ('takeoff_itens',       'takeoff_itens_obra_tipo',         '(obra_id, tipo)'),
+      ('prod_itens',          'prod_itens_obra_tipo',            '(obra_id, tipo)'),
+      ('mat_prog',            'mat_prog_obra_semana',            '(obra_id, semana)'),
+      -- Funções da regra de segurança (obra_atual, minha_empresa) procuram a conta pelo id a cada consulta.
+      ('perfis',              'perfis_empresa_papel',            '(empresa_id, papel)')
+    ) as t(tabela, nome, colunas)
+  loop
+    -- Só cria se a tabela existe (banco sem alguma ferramenta não dá erro).
+    if to_regclass('public.' || ix.tabela) is not null then
+      begin
+        execute format('create index if not exists %I on public.%I %s', ix.nome, ix.tabela, ix.colunas);
+      exception when undefined_column then
+        raise notice 'Índice % pulado: a tabela % não tem uma das colunas %', ix.nome, ix.tabela, ix.colunas;
+      end;
+    end if;
+  end loop;
+end $$;
+
+-- Estatísticas atualizadas para o banco escolher os índices novos.
+analyze public.programacoes_campo;
+
+-- ---------------------------------------------------------------------------------------------------------------------
+-- (Opcional) Conferir as consultas mais pesadas do banco. Rode só o bloco abaixo, separado, no SQL Editor.
+-- Mostra as 20 consultas que mais gastaram tempo no total desde a última limpeza das estatísticas.
+-- ---------------------------------------------------------------------------------------------------------------------
+-- select round(total_exec_time::numeric / 1000, 2) as total_s, calls as vezes,
+--        round(mean_exec_time::numeric, 2) as media_ms, rows as linhas, left(query, 160) as consulta
+--   from extensions.pg_stat_statements
+--  order by total_exec_time desc
+--  limit 20;
 
 -- ====================================================================================================
 -- saas-gestao.sql

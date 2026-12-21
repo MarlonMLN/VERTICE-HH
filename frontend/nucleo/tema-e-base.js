@@ -31,7 +31,8 @@ const LOGO = `<svg class="logo" viewBox="0 0 108 108" aria-hidden="true"><defs><
 // - Demonstração: qualquer endereço com ?demo (ou ?demo=cliente, tecnico, producao, qualidade, medicao) entra no modo
 //   demonstração, com dados fictícios e sem gravar nada (nucleo/modo-demonstracao.js).
 const AMBIENTES = {
-  producao: { url: "https://mfjfitzmjfvqwqsiglmw.supabase.co", chave: "sb_publishable_slYBNtm3UqR_52zJ6iaJvQ_axaLR-4O" },
+  // VÉRTICE HH: banco próprio (Supabase novo, separado do VÉRTICE). Preencher com a URL e a chave "publishable" do projeto.
+  producao: { url: "", chave: "" },
   desenvolvimento: { url: "", chave: "" } // preencher com a URL e a chave "publishable" do projeto Supabase de desenvolvimento
 };
 function ambienteDoEndereco(h = location.hostname) {
@@ -52,7 +53,7 @@ if (AMBIENTE === "desenvolvimento") {
 // Obra aberta nesta aba (seletor do topo, nucleo/obras.js): vai em toda chamada ao banco no cabeçalho "x-obra".
 // Vazio = obra padrão da conta (o banco decide), como no tablet.
 const OBRA_ABERTA = (() => { try { return localStorage.getItem("vertice_obra") || ""; } catch (e) { return ""; } })();
-let sb = (typeof supabase !== "undefined")
+let sb = (typeof supabase !== "undefined" && SUPABASE_URL)
   ? supabase.createClient(SUPABASE_URL, SUPABASE_CHAVE, { global: { ...(OBRA_ABERTA ? { headers: { "x-obra": OBRA_ABERTA } } : {}),
     // Sem internet (app no PC, 10/12/2026): leituras vêm da cópia guardada no PC e gravações vão para a fila (nucleo/offline.js).
     ...(typeof OFF !== "undefined" ? { fetch: OFF.fetch } : {}) } }) : null;

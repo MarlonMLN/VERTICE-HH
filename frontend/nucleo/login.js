@@ -5,6 +5,7 @@ async function iniciar() {
   const pedidoDemo = new URLSearchParams(location.search).get("demo");
   if (pedidoDemo !== null) lembrado = pedidoDemo || "admin";
   if (lembrado) return entrarDemo(["tecnico", "cliente", "producao", "qualidade", "medicao", "sup_supervisor", "sup_comprador"].includes(lembrado) ? lembrado : "admin");
+  if (!sb && !SUPABASE_URL) return telaLogin("O banco do VÉRTICE HH ainda não foi ligado: falta pôr a URL e a chave do Supabase em nucleo/tema-e-base.js. Para ver o sistema, abra com ?demo no fim do endereço.");
   if (!sb) return telaLogin("Sem conexão com a internet para falar com o servidor. Confira a internet e recarregue a página.");
   // Link de "Esqueci minha senha": o Supabase volta com a sessão de recuperação e pedimos a senha nova.
   try { sb.auth.onAuthStateChange(ev => { if (ev === "PASSWORD_RECOVERY") setTimeout(dialogoSenhaNova, 300); }); } catch (e) {}

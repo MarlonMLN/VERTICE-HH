@@ -17,8 +17,17 @@ As demais ferramentas do VÉRTICE vieram junto na cópia e continuam funcionando
 - `ferramentas/`: utilitários (arquivo único, banco completo).
 - `docs/`: documentação ([ESTRUTURA.md](docs/ESTRUTURA.md)).
 
+## Como ligar o banco (Supabase próprio, uma vez só)
+
+1. Supabase › New project (região São Paulo). O plano grátis permite 2 projetos por conta.
+2. SQL Editor › New query › colar `backend/ambientes/banco-completo.sql` inteiro › Run. Cria todas as tabelas, inclusive a
+   `hh_itens` do HH. Pode rodar de novo sem perder dados.
+3. Project Settings › API Keys: copiar a **URL** e a chave **publishable** (nunca a secret) para `AMBIENTES.producao` em
+   `frontend/nucleo/tema-e-base.js`. Enquanto estiver vazio, a tela de entrada avisa e só o modo `?demo` funciona.
+4. Authentication › URL Configuration › Site URL: o endereço do site do VÉRTICE HH na Netlify.
+5. No site, criar a primeira conta: ela vira administradora.
+
 ## Como publicar
 
-1. Netlify: Add new site › Import from GitHub › este repositório. O `netlify.toml` já aponta para `frontend/`.
-2. Supabase: URL e chave pública em `frontend/nucleo/tema-e-base.js` (`AMBIENTES.producao`). Rodar `backend/supabase/hh.sql`,
-   `permissoes.sql` e `multi-empresa.sql` no SQL Editor.
+Netlify › Add new site › Import from GitHub › este repositório. O `netlify.toml` já aponta para `frontend/` (sem build).
+Cada push na `main` publica de novo.
