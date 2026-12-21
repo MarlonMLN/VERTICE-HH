@@ -234,7 +234,7 @@ function dialogoEditarConta(id) {
   document.getElementById("dlg").classList.add("largo");
 }
 const erroFuncao = e => /could not find the function|function .* does not exist/i.test(e.message || "")
-  ? `o servidor não achou a função (${e.message}). Rode o arquivo contas-funcoes.sql no SQL Editor do projeto mfjfitzmjfvqwqsiglmw e espere 1 minuto.` : traduzir(e.message);
+  ? `o servidor não achou a função (${e.message}). Rode o arquivo contas-funcoes.sql no SQL Editor do Supabase do VÉRTICE HH e espere 1 minuto.` : traduzir(e.message);
 const semFuncao = e => /could not find the function|function .* does not exist|schema cache/i.test(e?.message || "");
 async function salvarConta(a, perm) {
   let { error } = await sb.rpc("editar_conta", a);
@@ -243,7 +243,7 @@ async function salvarConta(a, perm) {
     const m = { nome: a.novo_nome, matricula: a.nova_matricula, disciplina: a.nova_disciplina };
     if (a.alvo !== estado.perfil.id) { if (a.novo_papel) m.papel = a.novo_papel; if (a.novo_ativo != null) m.ativo = a.novo_ativo; }
     const r = await sb.from("perfis").update(m).eq("id", a.alvo).select("id");
-    error = r.error || (!(r.data || []).length ? { message: "o servidor não deixou alterar esta conta (rode o arquivo contas-funcoes.sql no SQL Editor do projeto mfjfitzmjfvqwqsiglmw)." } : null);
+    error = r.error || (!(r.data || []).length ? { message: "o servidor não deixou alterar esta conta (rode o arquivo contas-funcoes.sql no SQL Editor do Supabase do VÉRTICE HH)." } : null);
   }
   if (error) return aviso("Não foi possível salvar: " + erroFuncao(error));
   // Permissões próprias da conta (Configurações › Permissões é o modelo do tipo).
@@ -258,7 +258,7 @@ async function excluirConta(id) {
   if (error && semFuncao(error)) {
     // Banco sem a função nova: bloqueia a conta (a pessoa não entra mais); apagar de vez precisa da função no banco.
     const r = await sb.from("perfis").update({ ativo: false }).eq("id", id).select("id");
-    if (!r.error && (r.data || []).length) { await carregar(true); return aviso(`A conta de ${p.nome || p.email} foi bloqueada (não entra mais). Para apagar de vez, rode o arquivo contas-funcoes.sql no SQL Editor do projeto mfjfitzmjfvqwqsiglmw.`); }
+    if (!r.error && (r.data || []).length) { await carregar(true); return aviso(`A conta de ${p.nome || p.email} foi bloqueada (não entra mais). Para apagar de vez, rode o arquivo contas-funcoes.sql no SQL Editor do Supabase do VÉRTICE HH.`); }
     error = r.error || { message: "o servidor não deixou alterar esta conta." };
   }
   if (error) return aviso("Não foi possível excluir: " + erroFuncao(error));

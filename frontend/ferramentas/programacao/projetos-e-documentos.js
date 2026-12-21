@@ -173,7 +173,7 @@ async function enviarPdfs() {
   } catch (e) {
     const m = e.message || String(e), falta = /projetos_web|bucket|not found|does not exist|schema cache/i.test(m);
     st.textContent = "";
-    aviso(falta ? "Falta atualizar o banco: rode o arquivo projetos-web.sql no SQL Editor do Supabase (projeto mfjfitzmjfvqwqsiglmw)." : (ok ? `${ok} enviado(s); depois deu erro: ` : "") + traduzir(m));
+    aviso(falta ? "Falta atualizar o banco: rode o arquivo projetos-web.sql no SQL Editor do Supabase." : (ok ? `${ok} enviado(s); depois deu erro: ` : "") + traduzir(m));
     botoes.forEach(b => b.disabled = false);
     if (ok) desenhar();
   }

@@ -2167,7 +2167,7 @@ select (select count(*) from public.programacoes_campo) as semanas,
 -- da ferramenta (ler: nível 1 ou mais; gravar: nível 4, ou 3 nas tabelas da Programação). Por isso ele não conflita
 -- com outros arquivos que mexam nas regras de cada tabela, e pode ser rodado de novo quando quiser.
 --
--- Rode uma vez no SQL Editor do Supabase (projeto mfjfitzmjfvqwqsiglmw), depois dos outros arquivos.
+-- Rode uma vez no SQL Editor do Supabase, depois dos outros arquivos.
 
 create table if not exists public.permissoes (
   id text primary key,                         -- 'papel:tecnico', 'papel:producao'... ou 'conta:<id da conta>'
@@ -2614,7 +2614,7 @@ select l->>'cod' cod, left(l->>'atividade', 60) atividade, l->>'disciplina' disc
 -- da ferramenta (ler: nível 1 ou mais; gravar: nível 4, ou 3 nas tabelas da Programação). Por isso ele não conflita
 -- com outros arquivos que mexam nas regras de cada tabela, e pode ser rodado de novo quando quiser.
 --
--- Rode uma vez no SQL Editor do Supabase (projeto mfjfitzmjfvqwqsiglmw), depois dos outros arquivos.
+-- Rode uma vez no SQL Editor do Supabase, depois dos outros arquivos.
 
 create table if not exists public.permissoes (
   id text primary key,                         -- 'papel:tecnico', 'papel:producao'... ou 'conta:<id da conta>'

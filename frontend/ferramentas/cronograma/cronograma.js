@@ -184,7 +184,7 @@ function cartoesCriticas(l) {
  * atualiza estas telas com as mesmas informações (ver cronogramasObra em cronograma-6wla.js).
  */
 function dadosCron() {
-  const falta = estado.dados?.faltaCron && !cronDo6wla() ? `<p class="erro" style="margin:0 4px 10px">Para guardar o cronograma, rode o arquivo cronograma.sql no SQL Editor do Supabase (projeto mfjfitzmjfvqwqsiglmw).</p>` : "";
+  const falta = estado.dados?.faltaCron && !cronDo6wla() ? `<p class="erro" style="margin:0 4px 10px">Para guardar o cronograma, rode o arquivo cronograma.sql no SQL Editor do Supabase.</p>` : "";
   const perfis = (estado.dados?.perfis || []).slice().sort((a, b) => String(a.nome || a.email).localeCompare(String(b.nome || b.email)));
   if (ehAdmin() && estado.contaCron && estado.contaCron !== TODAS && !perfis.some(p => p.id === estado.contaCron)) estado.contaCron = TODAS;
   const conta = estado.contaCron || TODAS, do6wla = cronDo6wla();
@@ -303,7 +303,7 @@ async function gravarCronograma(conta, dados) {
   const { error } = await sb.from("cronogramas").upsert(linha);
   if (error) {
     const falta = /cronogramas|does not exist|schema cache/i.test(error.message || "");
-    aviso(falta ? "Falta atualizar o banco: rode o arquivo cronograma.sql no SQL Editor do Supabase (projeto mfjfitzmjfvqwqsiglmw)." : traduzir(error.message));
+    aviso(falta ? "Falta atualizar o banco: rode o arquivo cronograma.sql no SQL Editor do Supabase." : traduzir(error.message));
     if (falta) { estado.dados.faltaCron = true; desenhar(); }
     return false;
   }

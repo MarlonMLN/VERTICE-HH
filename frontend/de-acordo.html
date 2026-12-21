@@ -42,7 +42,8 @@
  * "De acordo" ou "Não de acordo". Só fala com duas funções do banco (backend/supabase/de-acordo-fiscal.sql), que acham a SC
  * pelo código secreto do link (?t=...). Mesmo banco do sistema (nucleo/tema-e-base.js, ambiente Produção).
  */
-const SB_URL = "https://mfjfitzmjfvqwqsiglmw.supabase.co", SB_CHAVE = "sb_publishable_slYBNtm3UqR_52zJ6iaJvQ_axaLR-4O";
+// VÉRTICE HH: mesma URL e chave "publishable" do nucleo/tema-e-base.js (AMBIENTES.producao).
+const SB_URL = "", SB_CHAVE = "";
 const token = new URLSearchParams(location.search).get("t") || "";
 const app = document.getElementById("app");
 const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
