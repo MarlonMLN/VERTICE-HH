@@ -177,7 +177,7 @@ async function salvarCadastro(tabela, registro_id, dados, msg, conta) {
   const { data, error } = await sb.from("cadastros_web").insert(linha).select();
   if (error) {
     const falta = /cadastros_web|does not exist|schema cache/i.test(error.message || "");
-    aviso(falta ? "Falta atualizar o banco: rode o arquivo cadastros-por-conta.sql no SQL Editor do Supabase (projeto mfjfitzmjfvqwqsiglmw)." : traduzir(error.message));
+    aviso(falta ? "Falta atualizar o banco: rode o arquivo cadastros-por-conta.sql no SQL Editor do Supabase." : traduzir(error.message));
     return false;
   }
   (estado.dados.cadastrosWeb = estado.dados.cadastrosWeb || []).push({ ...linha, editado_em: data?.[0]?.editado_em || new Date().toISOString() });
@@ -783,7 +783,7 @@ async function gravarEfetivoWeb(registros, inativar, substituirEnc = false) {
       const { data, error } = await sb.from("cadastros_web").insert(parte).select("editado_em");
       if (error) {
         const falta = /cadastros_web|does not exist|schema cache/i.test(error.message || "");
-        return aviso(falta ? "Falta atualizar o banco: rode o arquivo cadastros-por-conta.sql no SQL Editor do Supabase (projeto mfjfitzmjfvqwqsiglmw)." : "Não foi possível importar: " + traduzir(error.message));
+        return aviso(falta ? "Falta atualizar o banco: rode o arquivo cadastros-por-conta.sql no SQL Editor do Supabase." : "Não foi possível importar: " + traduzir(error.message));
       }
       const em = data?.[0]?.editado_em || new Date().toISOString();
       (estado.dados.cadastrosWeb = estado.dados.cadastrosWeb || []).push(...parte.map(x => ({ ...x, editado_em: em })));

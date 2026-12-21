@@ -578,7 +578,7 @@ async function enviarEdicao(a, campos, naSemana) {
     const { error } = await sb.from("edicoes_atividade").insert({ atividade_id: a.id, campos, usuario_id: estado.perfil?.id });
     if (error) {
       const falta = /edicoes_atividade|does not exist|schema cache/i.test(error.message || "");
-      aviso(falta ? "Falta atualizar o banco: rode o arquivo edicao-atividades.sql no SQL Editor do Supabase (projeto mfjfitzmjfvqwqsiglmw)." : traduzir(error.message));
+      aviso(falta ? "Falta atualizar o banco: rode o arquivo edicao-atividades.sql no SQL Editor do Supabase." : traduzir(error.message));
       if (naSemana) alterou();
       return;
     }
