@@ -1,0 +1,11 @@
+# Hospedagem do sistema web VÉRTICE HH (Netlify, plano grátis).
+# O site é a pasta frontend/ (HTML, CSS, JavaScript e imagens), sem build. Cada push na main publica de novo.
+[build]
+  publish = "frontend"
+  command = "echo 'sem build: site estático em frontend/'"
+
+# Sempre confere com o servidor se há versão nova (o navegador não fica com a tela antiga depois de um merge).
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Cache-Control = "no-cache"

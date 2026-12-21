@@ -1,0 +1,216 @@
+/* Visual da ferramenta mapa-efetivo: carregado depois de nucleo/estilos.css */
+/* ---- Mapa de Efetivo (18/11/2026) */
+.ef-topo .segmentado button { display: flex; flex-direction: column; line-height: 1.1; padding: 6px 12px; } .ef-topo .segmentado small { font-size: 10.5px; opacity: .75; }
+.ef-corpo { display: grid; grid-template-columns: minmax(0, 1fr) 320px; gap: 14px; align-items: start; }
+.ef-frentes { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 12px; }
+.ef-frente, .ef-sup { padding: 14px 16px; }
+.ef-frente-cab { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; margin-bottom: 8px; }
+.ef-frente-cab h3 { margin: 0; font-size: 16px; } .ef-frente-cab .mudo { font-size: 12px; }
+.ef-frente-n { text-align: center; background: var(--primary-soft); color: var(--primary); border-radius: 12px; padding: 4px 12px; flex: none; }
+.ef-frente-n b { display: block; font-size: 24px; line-height: 1.1; } .ef-frente-n span { font-size: 11px; }
+.ef-eq { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-top: 8px; display: flex; flex-direction: column; gap: 2px; }
+.ef-eq.div { background: #FFF6EC; border-color: #F5C58C; } .ef-eq.semcad { background: color-mix(in srgb, var(--line) 30%, transparent); }
+.ef-eq-cab { display: flex; justify-content: space-between; gap: 8px; } .ef-eq-n { font-weight: 800; font-size: 16px; color: var(--primary); }
+.ef-eq small { color: var(--muted); font-size: 12px; } .ef-eq .ef-atv { font-style: italic; } .ef-eq .ef-alerta { color: #B45309; font-weight: 600; font-style: normal; }
+.ef-lado { display: flex; flex-direction: column; gap: 12px; } .ef-lado h3 { margin: 0 0 8px; font-size: 15px; }
+.ef-sem { display: grid; grid-template-columns: 1fr auto; gap: 0 8px; padding: 6px 0; border-bottom: 1px solid var(--line); } .ef-sem span { font-weight: 800; color: #E65100; } .ef-sem small { grid-column: 1 / -1; color: var(--muted); font-size: 12px; }
+.ef-alertas { margin: 0; padding-left: 18px; font-size: 13px; display: flex; flex-direction: column; gap: 6px; }
+.ef-equipes { display: flex; flex-direction: column; gap: 12px; }
+.ef-boas ul { margin: 0; padding-left: 18px; font-size: 13.5px; display: flex; flex-direction: column; gap: 4px; }
+.ef-tab td { vertical-align: middle; } .ef-tab td:nth-child(3) { display: flex; align-items: center; gap: 8px; min-width: 150px; }
+.ef-medidor { position: relative; flex: 1; height: 10px; background: color-mix(in srgb, var(--line) 60%, transparent); border-radius: 5px; }
+.ef-medidor i { display: block; height: 100%; border-radius: 5px; background: #2E9E5B; } .ef-medidor i.medio { background: #F08C1A; } .ef-medidor i.ruim { background: #E0413A; }
+.ef-medidor span { position: absolute; top: -3px; bottom: -3px; border-left: 2px dashed var(--marca); }
+.ef-selo { display: inline-block; padding: 2px 10px; border-radius: 999px; font-size: 12px; font-weight: 700; white-space: nowrap; }
+.ef-selo.bom { background: #E6F4EA; color: #1E7B45; } .ef-selo.medio { background: #FFF1E0; color: #B45309; } .ef-selo.ruim { background: #FDE8E8; color: #C62828; }
+@media (max-width: 1100px) { .ef-corpo { grid-template-columns: 1fr; } }
+/* Organograma do efetivo (Mapa de Efetivo › Organograma): árvore com linhas de ligação. */
+.org-quadro { position: relative; }
+.org-rolagem { overflow: auto; height: calc(100vh - 340px); min-height: 360px; padding: 16px 10px 24px; margin-bottom: 12px; overscroll-behavior: contain; }
+.org-rolagem.pan { cursor: grab; user-select: none; } .org-rolagem.arrastando { cursor: grabbing; }
+.org-rolagem > .org { width: max-content; min-width: 100%; }
+.org-ferr { position: absolute; top: 10px; right: 12px; z-index: 3; display: flex; gap: 2px; padding: 3px; border-radius: 10px; background: var(--surface); border: 1px solid var(--line); box-shadow: var(--e1); }
+.org-ferr button { min-width: 34px; height: 32px; border: 0; border-radius: 8px; background: transparent; color: var(--text); font: 600 15px/1 inherit; cursor: pointer; }
+.org-ferr button:hover { background: var(--hover, #EEF2F8); } .org-ferr button.ativo { background: #1762FD; color: #fff; }
+.org-ferr .org-zv { min-width: 52px; font-size: 13px; }
+.org, .org ul { display: flex; justify-content: center; margin: 0; padding: 0; position: relative; }
+.org ul { padding-top: 20px; }
+.org li { list-style: none; text-align: center; position: relative; padding: 20px 6px 0; display: flex; flex-direction: column; align-items: center; }
+.org > li { padding-top: 0; }
+.org li::before, .org li::after { content: ""; position: absolute; top: 0; right: 50%; width: 50%; height: 20px; border-top: 2px solid #9AA6B8; }
+.org li::after { right: auto; left: 50%; border-left: 2px solid #9AA6B8; }
+.org li:only-child::before, .org li:only-child::after, .org > li::before, .org > li::after { display: none; }
+.org li:only-child { padding-top: 20px; } .org > li:only-child { padding-top: 0; }
+.org ul > li:only-child::after { display: block; border: 0; border-left: 2px solid #9AA6B8; width: 0; border-radius: 0; }
+.org li:first-child::before, .org li:last-child::after { border: 0 none; }
+.org li:last-child::before { border-right: 2px solid #9AA6B8; border-radius: 0 8px 0 0; }
+.org li:first-child::after { border-radius: 8px 0 0 0; }
+.org ul ul::before { content: ""; position: absolute; top: 0; left: 50%; height: 20px; border-left: 2px solid #9AA6B8; }
+.org > li > ul::before { content: ""; position: absolute; top: 0; left: 50%; height: 20px; border-left: 2px solid #9AA6B8; }
+.org-no { display: inline-flex; flex-direction: column; align-items: center; gap: 1px; min-width: 180px; max-width: 240px; padding: 8px 14px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); box-shadow: var(--e1); }
+.org-no b { font-size: 14px; line-height: 1.25; } .org-no small { font-size: 12px; color: var(--muted); }
+.org-papel { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; opacity: .8; }
+.org-ger { background: var(--marca); border-color: var(--marca); color: #fff; } .org-ger small { color: #C9D3E6; }
+.org-gprod { background: #0D3BA8; border-color: #0D3BA8; color: #fff; } .org-gprod small { color: #D2DEFA; }
+.org-setor { background: #2B3F6B; border-color: #2B3F6B; color: #fff; } .org-setor small { color: #D2DEFA; }
+.org-setor.vazio { background: var(--surface); color: var(--muted); border-style: dashed; } .org-setor.vazio small { color: var(--muted); }
+.org-gprod.vazio { background: var(--surface); color: var(--muted); border-style: dashed; } .org-gprod.vazio small { color: var(--muted); }
+.org-coord { background: #0B2A6F; border-color: #0B2A6F; color: #fff; } .org-coord small { color: #D2DEFA; }
+.org-eng { background: #1762FD; border-color: #1762FD; color: #fff; } .org-eng small { color: #DCE7FF; }
+.org-eng.vazio { background: var(--surface); color: var(--muted); border-style: dashed; } .org-eng.vazio small { color: var(--muted); }
+.org-sup { background: #E8F0FF; border-color: #B7CCF7; color: #12306E; }
+.org-encs { display: flex; flex-direction: column; gap: 10px; width: 240px; margin-top: 12px; position: relative; text-align: left; }
+.org-encs::before { content: ""; position: absolute; top: -12px; left: 50%; height: 12px; border-left: 2px solid #9AA6B8; }
+.org-enc { border: 1px solid var(--line); border-radius: 10px; background: var(--surface); overflow: hidden; width: 230px; text-align: left; box-shadow: var(--e1); }
+/* Encarregados lado a lado embaixo do supervisor (desenho do MARLON, 20/11/2026), cada um com a equipe embaixo. */
+.org li.org-li-enc { align-items: center; }
+.org-enc-cab { display: flex; flex-direction: column; padding: 6px 10px; background: #F3F5F9; border-bottom: 1px solid var(--line); }
+.org-enc-cab b { font-size: 13px; } .org-enc-cab small { font-size: 11.5px; color: var(--muted); }
+.org-ps { display: flex; flex-direction: column; padding: 4px 0; }
+.org-p { display: flex; flex-direction: column; padding: 5px 10px; border-bottom: 1px dashed var(--line); }
+.org-p:last-child { border-bottom: 0; }
+.org-p b { font-size: 12.5px; font-weight: 600; } .org-p i { font-style: normal; font-size: 11px; color: var(--muted); }
+.org-p small { font-size: 11.5px; color: #0B6E4F; font-weight: 600; }
+.org-p .org-mat { font-size: 11px; font-weight: 700; color: #1762FD; font-variant-numeric: tabular-nums; }
+.org-cfg-eng { border: 1px solid var(--line); border-radius: 10px; padding: 8px 10px; margin-bottom: 8px; }
+.org-cfg-eng .linha-campos { align-items: end; }
+.org-cfg-sups { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 13px; margin-top: 4px; } .org-cfg-sups label { display: inline-flex; align-items: center; gap: 4px; font-weight: 400; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .org-sup { background: #1B2A4A; color: #DCE7FF; border-color: #2E4677; } :root:not([data-tema="claro"]) .org-enc-cab { background: rgba(255,255,255,.05); } }
+:root[data-tema="escuro"] .org-sup { background: #1B2A4A; color: #DCE7FF; border-color: #2E4677; } :root[data-tema="escuro"] .org-enc-cab { background: rgba(255,255,255,.05); }
+
+/* Efetivo do mapa: tabela no padrão da de Pendências, com o cabeçalho travado e filtro em cada coluna (20/11/2026). */
+.efm-plan .tab-app { max-height: calc(100vh - 300px); }
+.efm-plan .tab-app th { position: sticky; top: 0; z-index: 2; min-width: 110px; }
+.efm-plan th.ef-nome { min-width: 260px; } .efm-plan th.ef-funcao { min-width: 200px; } .efm-plan th.ef-engenheiro, .efm-plan th.ef-coordenador, .efm-plan th.ef-supervisor, .efm-plan th.ef-encarregado { min-width: 200px; } .efm-plan th.ef-matricula { min-width: 110px; }
+.efm-plan td { height: 40px; }
+.efm-plan tr.inativo td { color: var(--muted); }
+.efm-faixa .bt-txt { margin-left: auto; color: #fff; text-decoration: underline; }
+
+/* Mobilização (planilha de mobilização, 09/12/2026): tabela previsto × real por função com cabeçalho e total travados */
+.mob-tab-cartao { margin-top: 12px; }
+.mob-rolagem { overflow: auto; max-height: calc(100vh - 220px); border: 1px solid var(--line, #d7dde5); border-radius: 8px; }
+.mob-tab { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 13px; }
+.mob-tab th, .mob-tab td { border-right: 1px solid var(--line, #d7dde5); border-bottom: 1px solid var(--line, #d7dde5); padding: 5px 8px; white-space: nowrap; }
+.mob-tab thead th { position: sticky; top: 0; z-index: 2; background: var(--marca); color: #fff; font-size: 12px; }
+.mob-tab tfoot td { position: sticky; bottom: 0; z-index: 2; background: var(--card, #fff); font-weight: 700; border-top: 2px solid #595959; }
+.mob-tab td.mob-falta { color: #C62828; font-weight: 700; }
+.mob-tab td.mob-sobra { color: #E65100; font-weight: 700; }
+/* Caixa dos colaboradores sem encarregado ligados direto ao supervisor/engenheiro/coordenador/gerente (09/12/2026). */
+.org-dir { border-style: dashed; } .org-dir .org-enc-cab { background: #FFF7E6; }
+:root[data-tema="escuro"] .org-dir .org-enc-cab { background: rgba(255,200,80,.08); }
+/* Cada pessoa num retângulo próprio e arrastar para mudar de chefe (pedido do MARLON, 10/12/2026). */
+.org-enc { border: 0; background: transparent; box-shadow: none; overflow: visible; }
+.org-enc-cab { border: 1px solid var(--line); border-radius: 10px; box-shadow: var(--e1); }
+.org-ps { gap: 8px; padding: 10px 0 0; position: relative; }
+.org-ps::before { content: ""; position: absolute; top: 0; bottom: 14px; left: 50%; border-left: 2px solid #9AA6B8; z-index: 0; }
+.org-dir .org-ps { padding-top: 0; } .org-dir .org-ps::before { top: -2px; }
+.org-p, .org-p:last-child { position: relative; z-index: 1; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); box-shadow: var(--e1); padding: 6px 10px; }
+.org [draggable="true"] { cursor: grab; } .org [draggable="true"]:active { cursor: grabbing; }
+.org-sobre { outline: 3px dashed #E6007E; outline-offset: 3px; }
+/* Coluna em árvore das equipes no Efetivo e filtro por coordenador / engenheiro / supervisor (pedido do MARLON, 10/12/2026). */
+.efm-corpo { display: grid; grid-template-columns: 300px minmax(0, 1fr); gap: 12px; align-items: start; }
+.efarv { padding: 0; overflow: hidden; display: flex; flex-direction: column; max-height: calc(100vh - 300px); }
+.efarv-cab { display: flex; align-items: center; gap: 4px; padding: 8px 10px; background: var(--marca); color: #fff; font-size: 13px; }
+.efarv-cab .bt-ic { color: #fff; min-width: 28px; height: 26px; }
+.efarv-raiz { overflow: auto; flex: 1; padding: 6px 4px 10px; margin: 0; }
+.efarv ul { list-style: none; margin: 0; padding: 0; }
+.efarv-l { display: flex; align-items: center; gap: 5px; padding: 3px 6px; border-radius: 6px; cursor: pointer; font-size: 13px; white-space: nowrap; }
+.efarv-l:hover { background: var(--hover, #EEF2F8); } .efarv-l.sel { background: #D6E4FF; color: #12306E; }
+.efarv-ab { border: 0; background: none; padding: 0; width: 16px; min-height: 0; color: var(--muted); font-size: 13px; cursor: pointer; flex: none; text-align: center; }
+.efarv-ic { font-size: 13px; flex: none; } .efarv-n { overflow: hidden; text-overflow: ellipsis; } .efarv-q { color: var(--muted); font-size: 12px; flex: none; }
+.efarv-raiz .efarv-n, .efarv-setor .efarv-n { font-weight: 700; } .efarv-coord .efarv-n, .efarv-eng .efarv-n { font-weight: 600; }
+:root[data-tema="escuro"] .efarv-l.sel { background: #1B2A4A; color: #DCE7FF; }
+.org-filtro { padding: 10px 12px; display: none; flex-direction: column; gap: 8px; min-width: 280px; }
+.menu.aberto .org-filtro { display: flex; }
+.org-filtro label { display: flex; flex-direction: column; gap: 3px; font-size: 12px; font-weight: 600; } .org-filtro select { width: 100%; }
+.org-filtro .bt-sec { width: auto; text-align: center; justify-content: center; }
+.bt-sec.ativo-filtro { background: #1762FD; color: #fff; border-color: #1762FD; }
+.org-chip { display: inline-flex; align-items: center; gap: 4px; padding: 2px 4px 2px 10px; border-radius: 999px; background: #E8F0FF; color: #12306E; font-size: 12.5px; }
+.org-chip .bt-ic { min-width: 22px; height: 22px; }
+@media (max-width: 900px) { .efm-corpo { grid-template-columns: 1fr; } .efarv { max-height: 280px; } }
+/* Ajuste do MARLON (10/12/2026): pesquisa na barra de cima, botões da mesma altura, árvore e tabela da mesma altura. */
+.efm-barra { align-items: center; }
+.efm-barra > button, .efm-barra .menu > button { height: 38px; min-height: 38px; padding-top: 0; padding-bottom: 0; display: inline-flex; align-items: center; gap: 6px; }
+.efm-barra > .mudo { margin-left: auto; }
+.efm-pesq { flex: 1 1 auto; min-width: 260px; }
+.efm-pesq .mc-faixa { margin: 0; flex-wrap: nowrap; white-space: nowrap; }
+.efm-barra .efm-pesq .mc-pesq { flex-direction: row; align-items: center; color: var(--text); font-size: 13px; height: 38px; flex: 0 1 300px; } .efm-pesq .mc-pesq input { height: 34px; }
+.efm-corpo { align-items: stretch; height: calc(100vh - 250px); min-height: 360px; }
+.efm-corpo > .efarv { max-height: none; height: 100%; }
+.efm-corpo > .efm-plan { display: flex; flex-direction: column; min-height: 0; height: 100%; }
+.efm-corpo > .efm-plan > .tab-app { flex: 1; min-height: 0; max-height: none; }
+.efarv-cab { min-height: 44px; }
+.efarv-cab .efarv-mais { font-size: 22px; font-weight: 400; line-height: 1; }
+.efarv-cab .bt-ic:hover { background: rgba(255,255,255,.15); }
+@media (max-width: 900px) { .efm-corpo { height: auto; } .efm-corpo > .efm-plan > .tab-app { max-height: 70vh; } }
+.efm-corpo > .efm-plan > .pend-faixa { min-height: 44px; padding-top: 0; padding-bottom: 0; }
+/* Deixar célula em branco: botão direito na célula (o ✕ ao passar o mouse saiu em 14/12/2026, pedido do MARLON). */
+.efm-ctx { display: block; position: fixed; z-index: 50; min-width: 300px; }
+.efm-pesq .mc-info > .mudo + .mudo { display: none; }
+/* ---- Efetivo do mapa em modo planilha, estilo Excel (14/12/2026; efetivo-planilha.js) */
+.efm-modo button { min-height: 38px; padding: 0 14px; }
+.efm-grade table { border-collapse: separate; border-spacing: 0; user-select: none; }
+.efm-grade td { height: 30px; padding: 2px 8px; border-right: 1px solid #E3E6EC; border-bottom: 1px solid #E3E6EC; cursor: cell; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 340px; }
+.efm-grade td.efm-nome { font-weight: 600; }
+.efm-grade td.efm-sel { background: #E8EEFF; }
+.efm-grade td.efm-ativa { background: #fff; outline: 2px solid var(--marca); outline-offset: -2px; }
+.efm-grade td.efm-editando { padding: 0; outline: 2px solid var(--marca); outline-offset: -2px; overflow: visible; }
+.efm-grade td input.efm-ed { width: 100%; height: 100%; min-height: 28px; border: 0; border-radius: 0; padding: 2px 8px; font: inherit; background: #fff; box-shadow: none; outline: none; }
+.efm-grade tr.efm-novo td { background: #FAFBFD; }
+.efm-grade tr.efm-novo td.efm-sel { background: #E8EEFF; } .efm-grade tr.efm-novo td.efm-ativa { background: #fff; }
+.efm-grade tr.efm-mais td { cursor: default; background: #fff; padding: 8px; }
+.efm-ctx button .mudo { float: right; margin-left: 18px; font-size: 12px; }
+.efm-ctx button.perigo { color: #C62828; }
+/* ---- Abas do Efetivo do mapa: Resumo, Equipes, Supervisores, Pontos de atenção (14/12/2026; efetivo-abas.js) */
+.efm-aba { padding: 0; overflow: hidden; margin-bottom: 14px; }
+.efm-aba > h3 { margin: 0; padding: 12px 16px 8px; }
+.efm-aba .tab-app { max-height: calc(100vh - 260px); }
+.efm-aba .tab-app th { position: sticky; top: 0; z-index: 2; }
+.efm-aba table { width: 100%; }
+.efm-aba td { vertical-align: top; }
+.efm-aba tr.efm-total td, .efm-aba tfoot td { font-weight: 700; background: #EEF2FA; }
+.efm-aba-dupla { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 14px; }
+.efm-aba-dupla .wla-tab { width: 100%; }
+.efm-faixas { margin: 0; padding: 4px 18px 14px 34px; line-height: 1.6; }
+.efm-indicar { color: #C62828; font-weight: 600; }
+.efm-lista { margin-top: 4px; font-size: 12.5px; color: var(--muted); line-height: 1.5; }
+.efm-ok { margin: 4px 2px; }
+@media (max-width: 900px) { .efm-aba-dupla { grid-template-columns: 1fr; } }
+.efm-aba-simples table { width: 100%; table-layout: auto; }
+.efm-aba-simples th { white-space: normal; }
+.efm-aba-simples td { white-space: normal; padding-top: 8px; padding-bottom: 8px; }
+.efm-aba th.efm-c-n { width: 70px; } .efm-aba th.efm-c-assunto { width: 300px; }
+.efm-aba .tab-app table { table-layout: auto; width: max-content; min-width: 100%; }
+.efm-aba .tab-app td { height: auto; padding-top: 7px; padding-bottom: 7px; white-space: nowrap; vertical-align: middle; }
+.efm-aba th.efm-w-cod { min-width: 130px; } .efm-aba th.efm-w-disc { min-width: 210px; } .efm-aba th.efm-w-nome { min-width: 240px; }
+.efm-aba th.efm-w-area { min-width: 190px; } .efm-aba th.efm-w-n { min-width: 95px; } .efm-aba th.efm-w-sit { min-width: 170px; } .efm-aba th.efm-w-comp { min-width: 560px; }
+.efm-aba td.efm-comp { white-space: nowrap !important; overflow: hidden; text-overflow: ellipsis; max-width: 640px; }
+/* Seleção mais visível e borda tracejada do que foi copiado (Ctrl+C), como no Excel */
+.efm-grade td.efm-sel { background: #C9D6FF; }
+.efm-grade tr.efm-novo td.efm-sel { background: #C9D6FF; }
+.efm-grade td.efm-ativa { background: #fff; outline: 2px solid var(--marca); outline-offset: -2px; }
+.efm-moldura-sel, .efm-moldura-cp { position: absolute; pointer-events: none; z-index: 1; box-sizing: border-box; }
+.efm-moldura-sel { border: 2px solid var(--marca); box-shadow: 0 0 0 1px #fff inset; }
+.efm-moldura-cp { margin: -1px; }
+.efm-moldura-cp svg { display: block; overflow: visible; }
+.efm-moldura-cp rect { fill: none; stroke: var(--marca); stroke-width: 2.5; stroke-dasharray: 6 4; animation: efm-formigas .6s linear infinite; }
+@keyframes efm-formigas { to { stroke-dashoffset: -10; } }
+/* Editar, incluir e excluir pessoas, supervisores e engenheiros (pedido do MARLON, 17/12/2026; efetivo-editar.js). */
+.efm-ed-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 6px 12px; }
+.efm-ed-c { display: flex; flex-direction: column; gap: 2px; font-size: 12px; color: var(--muted); min-width: 0; }
+.efm-ed-c input, .efm-ed-c select { height: 32px; min-height: 32px; font-size: 13.5px; width: 100%; box-sizing: border-box; }
+.efm-ed-cx > span:last-child { display: flex; align-items: center; gap: 6px; height: 32px; color: var(--text); font-size: 13.5px; }
+.efm-ed-cx input { width: auto; height: auto; min-height: 0; }
+.efm-ed-fx { display: flex; align-items: center; height: 32px; color: var(--text); font-size: 13.5px; }
+.efm-ed-nota { margin: 8px 0 0; font-size: 12.5px; }
+.dlg-corpo .efm-ed-grade { grid-template-columns: repeat(2, minmax(220px, 1fr)); }
+.efm-det .p6-det-corpo.p6-edit .efm-ed-form { flex: 1; overflow: auto; display: block; }
+.efm-plan tr[data-id], .efm-aba tr[data-k] { cursor: pointer; }
+.efm-plan tr.efm-lin-sel td, .efm-aba tr.efm-lin-sel td { background: #DDF2EF !important; }
+.efm-aba + .efm-det, .efm-corpo + .efm-det { margin-top: 8px; }
+.efm-det .p6-det-corpo.efm-det-curto { height: auto !important; min-height: 0; padding: 10px 12px; }
+.efm-ed-c.efm-ed-cx input[type=checkbox] { width: 16px !important; height: 16px !important; min-height: 0 !important; padding: 0; margin: 0; flex: none; }
+.efm-ed-cx > span:last-child { justify-content: flex-start; }
+/* ＋ Nova pessoa bem visível (pedido do MARLON, 17/12/2026). */
+.efm-det .p6-det-abas .efm-det-novo { align-self: center; height: 28px; margin: 0 0 0 10px; padding: 0 12px; border: 1px solid var(--marca); border-radius: 3px; background: var(--marca); color: #fff; font-weight: 600; font-size: 13px; }
+.efm-det .p6-det-abas .efm-det-novo:hover { background: #0C9388; border-color: #0C9388; }

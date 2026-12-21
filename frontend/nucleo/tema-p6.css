@@ -1,0 +1,409 @@
+/* ===== Estilo Primavera P6 (pedido do MARLON, 16/12/2026) =====
+   Por enquanto só na conta do administrador (body.tema-p6, ligado em nucleo/tema-p6.js).
+   Faixa escura no topo com as abas no modelo do P6, área de trabalho cinza com janelas brancas de borda fina,
+   botões e campos retos e compactos, grades com cabeçalho var(--marca) e barra de status no rodapé.
+   A barra lateral continua a do VÉRTICE, só com os ícones no modelo P6. Modelo: /mnt/project-files/estilo-p6/. */
+body.tema-p6 { --bg: #E6E8EE; --line: #C9CDD6; --r-s: 3px; --r-m: 3px; --e1: none; --cab-faixa: 44px; --cab-titulo: 64px; }
+/* Topo: faixa escura com o nome da ferramenta e as abas */
+body.tema-p6:not(.em-inicio) .topo-app { background: var(--marca); border-bottom: 1px solid var(--marca); color: #fff; gap: 24px; }
+body.tema-p6:not(.em-inicio) .migalha, body.tema-p6:not(.em-inicio) .migalha b { color: #fff; font-size: 15px; font-weight: 600; }
+body.tema-p6 .abas-topo .abas-pagina { gap: 2px; align-items: flex-end; }
+body.tema-p6 .abas-topo .abas-pagina button { height: 34px; padding: 0 14px; margin: 0; align-self: flex-end; font-size: 13.5px; font-weight: 500; color: #C9CDE0;
+  border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; }
+body.tema-p6 .abas-topo .abas-pagina button:hover { color: #fff; background: rgba(255, 255, 255, .08); }
+body.tema-p6 .abas-topo .abas-pagina button.sel { color: var(--marca); font-weight: 600; background: #fff; box-shadow: inset 0 3px 0 #0C9388; }
+body.tema-p6 .topo-app .faixa-demo { background: rgba(255, 255, 255, .12); color: #fff; border-color: rgba(255, 255, 255, .5); }
+/* Abas dentro das telas (abasPagina): faixa cinza com a aba atual branca, como no P6 */
+body.tema-p6 #conteudo .abas-pagina { gap: 2px; background: #EEF0F4; border: 1px solid #C9CDD6; border-bottom-color: #C9CDD6; padding: 4px 6px 0; border-radius: 3px 3px 0 0; }
+body.tema-p6 #conteudo .abas-pagina button { font-size: 13px; padding: 5px 12px 6px; border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; color: #3A4052; margin-bottom: -1px; }
+body.tema-p6 #conteudo .abas-pagina button.sel { background: #fff; border-color: #C9CDD6; color: var(--marca); box-shadow: inset 0 2px 0 #0C9388; }
+/* Título da tela: compacto, como a barra de título da janela */
+body.tema-p6 .cab-app, body.tema-p6 .barra-sem { padding: 10px 0 10px; }
+body.tema-p6 .cab-txt h2, body.tema-p6 .barra-sem .tit-sem { font-size: 20px; line-height: 28px; font-weight: 600; letter-spacing: 0; color: var(--marca); }
+body.tema-p6 .cab-sub { font-size: 13px; margin-top: 0; }
+body.tema-p6 .cab-acoes > button, body.tema-p6 .cab-acoes > .menu > button, body.tema-p6 .cab-acoes > label, body.tema-p6 .cab-acoes .seg-m3 button,
+body.tema-p6 .barra-sem button { height: 30px; padding: 0 12px; font-size: 13px; }
+/* Janelas (cartões): brancas, borda fina e cantos retos */
+body.tema-p6 .cartao { border-radius: 3px; box-shadow: none; border-color: #C9CDD6; }
+/* Botões e campos retos */
+body.tema-p6 button { border-radius: 3px; }
+body.tema-p6 input, body.tema-p6 select, body.tema-p6 textarea { border-radius: 2px; }
+body.tema-p6 .segmentado, body.tema-p6 .segmentado button { border-radius: 3px; }
+/* Grades: cabeçalho var(--marca), letra menor e linha selecionada/hover em verde claro */
+body.tema-p6 #conteudo table th { font-size: 12px; letter-spacing: 0; }
+body.tema-p6 #conteudo table td { font-size: 12.5px; }
+/* Barra de status no rodapé (obra, semana, data de corte, conta) */
+#barraP6 { display: none; }
+body.tema-p6 #barraP6 { display: flex; position: fixed; left: 0; right: 0; bottom: 0; height: 24px; z-index: 30; background: #E6E8EE; border-top: 1px solid #B9BECA;
+  align-items: stretch; font-size: 12px; color: #3A4052; font-family: "IBM Plex Sans", Inter, sans-serif; }
+#barraP6 span { display: flex; align-items: center; gap: 5px; padding: 0 12px; border-right: 1px solid #C3C7D1; white-space: nowrap; }
+#barraP6 span b { color: var(--marca); font-weight: 600; }
+#barraP6 span:last-child { margin-left: auto; border-right: 0; border-left: 1px solid #C3C7D1; }
+#barraP6 i { width: 8px; height: 8px; border-radius: 50%; background: #0C9388; display: inline-block; }
+body.tema-p6 { padding-bottom: 24px; }
+body.tema-p6 .lateral { height: calc(100vh - 24px); }
+@media (max-width: 899px) { body.tema-p6 #barraP6 { display: none; } body.tema-p6 { padding-bottom: 0; } body.tema-p6 .lateral { height: 100vh; } }
+
+/* ===== Telas no modelo aprovado (pedido do MARLON, 16/12/2026: "não está no mesmo estilo") =====
+   De cima para baixo: barra de título escura, barra de ferramentas, faixa da janela, faixa de abas cinza, grade e,
+   na Semanal, o painel de detalhes. REGRA MARLON (16/12 16h38): ícones e textos no MESMO tamanho de hoje; muda só o estilo. */
+body.tema-p6 #topoFixo { display: flex; flex-direction: column; }
+body.tema-p6 #tituloP6 { order: 0; }
+body.tema-p6 #topoFixo > #cab { order: 1; }
+body.tema-p6 #topoFixo > .topo-app { order: 2; }
+#tituloP6 { display: flex; align-items: center; gap: 10px; height: 34px; margin: 0 -20px; padding: 0 16px; background: var(--marca); color: #fff; font-size: 14px; white-space: nowrap; flex: none; }
+#tituloP6 .p6-logo { width: 22px; height: 22px; min-height: 0; padding: 0; border: 0; border-radius: 3px; background: #fff; color: var(--marca); font: 800 14px/22px "IBM Plex Sans", Inter, sans-serif; cursor: pointer; }
+#tituloP6 b { letter-spacing: .06em; font-weight: 700; }
+#tituloP6 .p6-tit-sub { color: #C9CDE0; overflow: hidden; text-overflow: ellipsis; }
+#tituloP6 .p6-tit-conta { margin-left: auto; color: #C9CDE0; }
+body.tema-p6.em-inicio #topoFixo { padding-top: 0; }
+@media (max-width: 899px) { #tituloP6 { margin: 0 -12px; } #tituloP6 .p6-tit-sub, #tituloP6 .p6-tit-conta { display: none; } }
+
+/* Barra de ferramentas: fundo claro em degradê, ícones à esquerda e os botões da tela. */
+body.tema-p6 #cab:empty { display: none; }
+body.tema-p6 .p6-ferr { display: flex; align-items: center; gap: 4px; min-height: 44px; margin: 0 -20px; padding: 4px 16px; background: linear-gradient(#FBFBFD, #EEF0F4); border-bottom: 1px solid #C9CDD6; flex-wrap: wrap; }
+body.tema-p6 .p6-ferr .p6-ico { width: 34px; height: 32px; min-height: 0; padding: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid transparent; color: #2A3150; }
+body.tema-p6 .p6-ferr .p6-ico svg { width: 18px; height: 18px; }
+body.tema-p6 .p6-ferr .p6-ico:hover:not(:disabled) { background: #fff; border-color: #C9CDD6; color: #0C9388; }
+body.tema-p6 .p6-ferr .p6-ico:disabled { opacity: .35; }
+body.tema-p6 .p6-sep { width: 1px; height: 22px; background: #C9CDD6; margin: 0 6px; display: inline-block; }
+body.tema-p6 .p6-acoes { display: flex; align-items: center; gap: 6px; flex: 1; flex-wrap: nowrap; min-width: 0; }
+body.tema-p6 .p6-acoes .avisos-sem { display: flex; flex-wrap: nowrap; white-space: nowrap; min-width: 0; overflow: hidden; flex: 0 1 auto; }
+body.tema-p6 .p6-acoes > .espaco { flex: 1; }
+body.tema-p6 .p6-acoes > button, body.tema-p6 .p6-acoes > .menu > button, body.tema-p6 .p6-acoes > label, body.tema-p6 .p6-acoes .seg-m3 button,
+body.tema-p6 .p6-acoes .pilula-sem, body.tema-p6 .p6-acoes .seg-sem { height: 32px; min-height: 0 !important; font-size: 13px; padding-top: 0; padding-bottom: 0; white-space: nowrap; }
+body.tema-p6 .p6-acoes .pilula-sem .pil-seta, body.tema-p6 .p6-acoes .pilula-sem .pil-txt, body.tema-p6 .p6-acoes .pil-disc select { height: 30px; }
+body.tema-p6 .p6-acoes > label { display: inline-flex; align-items: center; gap: 6px; }
+body.tema-p6 .p6-acoes select { height: 30px; min-height: 0; }
+
+/* Faixa escura da janela com o nome da tela. */
+body.tema-p6 .p6-janela { display: flex; align-items: center; gap: 8px; min-height: 34px; margin-top: 10px; padding: 0 12px; background: linear-gradient(#2A3160, var(--marca)); color: #fff; border-radius: 3px 3px 0 0; font-size: 14px; white-space: nowrap; overflow: hidden; }
+body.tema-p6 .p6-janela b { font-size: 15px; font-weight: 600; }
+body.tema-p6 .p6-jan-ico { display: inline-flex; color: #fff; } body.tema-p6 .p6-jan-ico svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; }
+body.tema-p6 .p6-jan-sub { color: #C9CDE0; overflow: hidden; text-overflow: ellipsis; }
+body.tema-p6 .p6-jan-sub * { color: inherit !important; }
+
+/* Faixa de abas cinza logo abaixo da janela: aba atual branca com risco verde em cima (substitui a faixa escura do PR #471). */
+body.tema-p6:not(.em-inicio) .topo-app { height: auto; min-height: 38px; background: #EEF0F4; color: #3A4052; border: 1px solid #C9CDD6; border-top: 0; margin: 0; padding: 0 8px; gap: 12px; }
+body.tema-p6:not(.em-inicio) .topo-app .migalha { display: none; }
+body.tema-p6 .abas-topo .abas-pagina button { color: #3A4052; height: 34px; }
+body.tema-p6 .abas-topo .abas-pagina button:hover { color: var(--marca); background: rgba(255, 255, 255, .6); }
+body.tema-p6 .abas-topo .abas-pagina button.sel { color: var(--marca); background: #fff; border-color: #C9CDD6; box-shadow: inset 0 3px 0 #0C9388; }
+body.tema-p6:not(.em-inicio) .topo-app .faixa-demo { background: #fff; color: #3A4052; border-color: #C9CDD6; }
+body.tema-p6 .topo-fixo.fixo ~ #conteudo { margin-top: 0; }
+body.tema-p6:not(.em-inicio) #conteudo { background: #fff; border: 1px solid #C9CDD6; border-top: 0; padding: 10px; }
+body.tema-p6 .tela-prog .barra-sem { display: none; }
+
+/* Linha selecionada na Semanal (verde claro, como a seleção do P6) e painel de detalhes embaixo. */
+body.tema-p6 table.prog.sem2 tr.atv.p6-sel td:not(.arv-td):not(.dia):not(.acoes-td) { background: #D7F0EC !important; }
+body.tema-p6 table.prog.sem2 tr.atv.p6-sel td.larga { box-shadow: inset 3px 0 0 #0C9388; }
+.p6-det { margin-top: 8px; border: 1px solid #C9CDD6; background: #fff; }
+.p6-det-abas { display: flex; align-items: flex-end; gap: 2px; min-height: 38px; padding: 0 8px; background: #EEF0F4; border-bottom: 1px solid #C9CDD6; }
+.p6-det.fechado .p6-det-abas { border-bottom: 0; }
+.p6-det-abas button { height: 34px; min-height: 0; padding: 0 14px; border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; background: transparent; color: #3A4052; font-size: 13.5px; font-weight: 500; margin-bottom: -1px; }
+.p6-det-abas button.sel { background: #fff; border-color: #C9CDD6; color: var(--marca); font-weight: 600; box-shadow: inset 0 3px 0 #0C9388; }
+.p6-det-linha { margin-left: auto; align-self: center; font-size: 13px; color: #3A4052; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 50%; }
+.p6-det-abas .p6-det-rec { align-self: center; height: 28px; width: 32px; padding: 0; margin: 0 0 0 8px; border: 1px solid #C9CDD6; border-radius: 3px; background: #fff; }
+.p6-det-corpo { display: flex; gap: 14px; padding: 10px 12px 12px; height: 190px; box-sizing: border-box; overflow: auto; align-items: flex-start; }
+.p6-det fieldset { border: 1px solid #C9CDD6; border-radius: 3px; padding: 6px 12px 10px; margin: 0; min-width: 300px; }
+.p6-det fieldset.larga { flex: 1; }
+.p6-det legend { font-size: 13px; font-weight: 600; color: var(--marca); padding: 0 6px; }
+.p6-form { display: grid; grid-template-columns: auto minmax(180px, 1fr); gap: 5px 10px; align-items: center; font-size: 13px; }
+.p6-form label { color: #5A6072; text-align: right; }
+.p6-fx { border: 1px solid #C9CDD6; border-radius: 2px; padding: 2px 8px; min-height: 22px; box-sizing: border-box; background: #fff; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
+table.p6-mini { border-collapse: separate; border-spacing: 0; font-size: 13px; width: 100%; }
+table.p6-mini th { background: var(--marca); color: #fff; font-weight: 600; padding: 5px 8px; text-align: right; white-space: nowrap; }
+table.p6-mini td { padding: 4px 8px; border-bottom: 1px solid #E1E4EA; text-align: right; white-space: nowrap; }
+table.p6-mini.esq th, table.p6-mini.esq td { text-align: left; } table.p6-mini.esq td:nth-child(3) { white-space: normal; }
+table.p6-mini td.baixo { color: #D71920; }
+.p6-p { color: #1F5FBF; } .p6-r { color: #1E7B3A; }
+.p6-vazio { color: #7A8090; font-size: 13px; }
+.p6-obs { font-size: 13px; white-space: pre-wrap; min-height: 40px; }
+.p6-det-bt { margin-top: 8px; } .p6-det-bt button { height: 30px; min-height: 0; font-size: 13px; padding: 0 12px; }
+@media (max-width: 899px) { .p6-det { display: none; } }
+
+/* ===== Barra de menus, botões, filtros e listas no modelo P6 (pedido do MARLON, 16/12/2026 18h20) =====
+   Tamanho de letra e ícones continua o de hoje (regra de 16h38); muda só o estilo. */
+/* Listas dos menus: brancas, borda fina, cantos retos, item com fundo verde claro ao passar o mouse. */
+body.tema-p6 .menu-lista { border: 1px solid #B9BECA; border-radius: 2px; box-shadow: 0 4px 12px color-mix(in srgb, var(--marca) 18%, transparent); padding: 3px 0; }
+body.tema-p6 .menu-lista button { padding: 7px 18px; border-radius: 0; font-weight: 400; color: #1C2030; background: none; }
+body.tema-p6 .menu-lista button:hover:not(:disabled) { background: #D7F0EC; color: #0A5E57; border-color: transparent; }
+body.tema-p6 .menu-lista button.sel { font-weight: 600; color: var(--marca); box-shadow: inset 3px 0 0 #0C9388; }
+body.tema-p6 .menu-lista .menu-tit { font-size: 12px; text-transform: uppercase; letter-spacing: .04em; color: #7A8090; padding: 6px 18px 3px; }
+body.tema-p6 .menu-lista hr { border-top-color: #E1E4EA; margin: 3px 0; }
+/* Botões no modelo P6: claros em degradê com borda cinza; o principal escuro; mouse = verde claro com borda verde. */
+body.tema-p6 button:where(:not([class]), .bt-sec, .bt-pri, .primario, .pil-seta, .pil-txt, .bt-mais-sem, .perigo, .seg-m3 button),
+body.tema-p6 .p6-acoes button:not(.p6-ico):not(.pil-seta):not(.pil-txt), body.tema-p6 .wla-filtros button:not(.sg-oc), body.tema-p6 .filtros button:not(.sg-oc) {
+  background: linear-gradient(#FFFFFF, #ECEEF2); border: 1px solid #B9BECA; color: #1C2030; border-radius: 3px; box-shadow: none; font-weight: 600; }
+body.tema-p6 button:where(:not([class]), .bt-sec, .bt-pri, .primario, .bt-mais-sem, .perigo):hover:not(:disabled),
+body.tema-p6 .p6-acoes button:not(.p6-ico):hover:not(:disabled), body.tema-p6 .wla-filtros button:not(.sg-oc):hover:not(:disabled), body.tema-p6 .filtros button:not(.sg-oc):hover:not(:disabled) {
+  background: #D7F0EC; border-color: #0C9388; color: #0A5E57; }
+body.tema-p6 button:where(.bt-pri, .primario), body.tema-p6 .p6-acoes button.bt-pri, body.tema-p6 .p6-acoes button.primario,
+body.tema-p6 .wla-progsel button.sel, body.tema-p6 .segmentado button.sel, body.tema-p6 .seg-m3 button.sel, body.tema-p6 .sg-visao button.ativo {
+  background: linear-gradient(#1E2550, var(--marca)) !important; border-color: var(--marca); color: #fff !important; }
+body.tema-p6 button:where(.bt-pri, .primario):hover:not(:disabled), body.tema-p6 .p6-acoes button.bt-pri:hover:not(:disabled), body.tema-p6 .p6-acoes button.primario:hover:not(:disabled) {
+  background: #0C9388; border-color: #0C9388; color: #fff; }
+body.tema-p6 button:where(.perigo) { color: #B3261E; }
+body.tema-p6 .menu-lista button:where(:not([class]), .perigo) { background: none; border: 0; }
+/* Pílula da semana e Disciplina: caixa reta com borda cinza. */
+body.tema-p6 .pilula-sem { border: 1px solid #B9BECA; border-radius: 3px; background: #fff; box-shadow: none; }
+body.tema-p6 .pilula-sem button { background: transparent !important; border: 0 !important; color: #1C2030; }
+body.tema-p6 .pilula-sem button:hover:not(:disabled) { background: #D7F0EC !important; color: #0A5E57; }
+/* Grupos de botões (Kanban/Lista/Planilha, PROG./NP/Todos): retos, colados. */
+body.tema-p6 .segmentado, body.tema-p6 .wla-progsel > div, body.tema-p6 .seg-m3, body.tema-p6 .sg-visao { border: 1px solid #B9BECA; border-radius: 3px; background: #fff; overflow: hidden; gap: 0; }
+body.tema-p6 .segmentado button, body.tema-p6 .wla-progsel button, body.tema-p6 .seg-m3 button, body.tema-p6 .sg-visao button { border: 0 !important; border-radius: 0 !important; }
+body.tema-p6 .segmentado button + button, body.tema-p6 .wla-progsel button + button, body.tema-p6 .seg-m3 button + button, body.tema-p6 .sg-visao button + button { border-left: 1px solid #B9BECA !important; }
+/* Filtros: faixa cinza clara (como a linha de layout do P6), rótulo ao lado do campo, campos retos. */
+body.tema-p6 #conteudo .wla-filtros, body.tema-p6 #conteudo .filtros, body.tema-p6 #filtrosGerais {
+  background: #FAFBFC; border: 1px solid #D5D8E0; border-radius: 0; box-shadow: none; padding: 6px 10px; gap: 6px 18px; align-items: center; }
+body.tema-p6 #conteudo .wla-filtros label, body.tema-p6 #conteudo .filtros label, body.tema-p6 #filtrosGerais label, body.tema-p6 #conteudo .wla-progsel {
+  flex-direction: row; align-items: center; gap: 6px; color: #5B6172; font-weight: 500; }
+body.tema-p6 #conteudo .wla-filtros .wla-busca { flex: 1; }
+body.tema-p6 #conteudo .wla-filtros .wla-busca input { flex: 1; }
+body.tema-p6 #conteudo .wla-progsel > div { height: 32px; }
+body.tema-p6 select:not(td *):not(.pil-disc *), body.tema-p6 input:not([type=checkbox]):not([type=radio]):not([type=color]):not([type=range]):not(td *), body.tema-p6 textarea:not(td *) {
+  border: 1px solid #B9BECA; border-radius: 2px; background-color: #fff; box-shadow: none; }
+body.tema-p6 #conteudo .wla-filtros select, body.tema-p6 #conteudo .wla-filtros input, body.tema-p6 #conteudo .filtros select, body.tema-p6 #conteudo .filtros input,
+body.tema-p6 .p6-acoes select { height: 32px; min-height: 0; padding-top: 0; padding-bottom: 0; }
+body.tema-p6 select:focus, body.tema-p6 input:focus, body.tema-p6 textarea:focus { border-color: #0C9388; box-shadow: 0 0 0 1px #0C9388; outline: none; }
+/* Faixa de pesquisa das tabelas com menu de coluna. */
+body.tema-p6 .mc-faixa { background: #FAFBFC; border: 1px solid #D5D8E0; padding: 4px 8px; margin: 0 0 6px; }
+/* Chips de status (Sala de Guerra) retos. */
+body.tema-p6 #conteudo .wla-filtros .chip, body.tema-p6 #conteudo .wla-filtros [class*="chip"] { border-radius: 3px; }
+body.tema-p6 .sg-visao { margin-right: 4px; }
+body.tema-p6 .sg-visao button { height: 30px; }
+/* Colunas do Kanban e cartões: cantos retos, como as janelas do P6. */
+body.tema-p6 .kb-col { border-radius: 3px; border: 1px solid #D5D8E0; }
+body.tema-p6 #conteudo .kb-cartao, body.tema-p6 #conteudo [class*="cartao-sg"], body.tema-p6 #conteudo .sg-cartao { border-radius: 3px; }
+
+/* ===== Ajustes para ficar igual ao modelo (16/12/2026 20h40) ===== */
+/* Faixa de layout embaixo das abas: Layout, Semana, Disciplina e avisos (como a linha "Layout:" do modelo). */
+body.tema-p6 .p6-layout { display: flex; align-items: center; gap: 18px; min-height: 38px; margin: -10px -10px 8px; padding: 3px 10px; background: #FAFBFC; border-bottom: 1px solid #D5D8E0; color: #5B6172; font-size: 14px; flex-wrap: wrap; }
+body.tema-p6 .p6-layout b { color: #1C2030; font-weight: 600; }
+body.tema-p6 .p6-layout .espaco { flex: 1; }
+body.tema-p6 .p6-ly-campo { display: inline-flex; align-items: center; gap: 6px; }
+body.tema-p6 .p6-layout .pilula-sem { height: 30px; } body.tema-p6 .p6-layout .pilula-sem button { height: 28px; min-height: 0; font-size: 14px; }
+body.tema-p6 .p6-layout .pil-disc { height: 30px; padding: 0 0 0 8px; display: inline-flex; align-items: center; gap: 6px; color: #5B6172; }
+body.tema-p6 .p6-layout .pil-disc select { height: 28px; border: 0; font-weight: 600; color: #1C2030; background-color: transparent; }
+body.tema-p6 .p6-layout .avisos-sem { display: flex; gap: 6px; align-items: center; }
+/* Janela: ✕ à direita, como nas janelas do modelo. */
+body.tema-p6 .p6-janela .espaco { flex: 1; }
+body.tema-p6 .p6-janela .p6-jan-x { min-height: 0; height: 26px; width: 30px; padding: 0; border: 0 !important; background: transparent !important; color: #C9CDE0 !important; font-size: 15px; }
+body.tema-p6 .p6-janela .p6-jan-x:hover { color: #fff !important; background: #ED145B !important; }
+/* Grade da Semanal: interior igual ao de antes do estilo P6 (quebra de linha, cores e alturas), pedido do MARLON 17/12/2026. */
+
+/* Barras de busca/filtro dentro das telas (ex.: Efetivo): faixa cinza com espaço do topo e tudo na mesma altura (pedido do MARLON, 17/12/2026). */
+body.tema-p6 #conteudo .barra-filtro { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; margin: 6px 0 10px; padding: 8px 10px; background: #FAFBFC; border: 1px solid #D5D8E0; border-radius: 0; }
+body.tema-p6 #conteudo .barra-filtro > button, body.tema-p6 #conteudo .barra-filtro > .menu > button, body.tema-p6 #conteudo .barra-filtro > input,
+body.tema-p6 #conteudo .barra-filtro > select, body.tema-p6 #conteudo .barra-filtro > label, body.tema-p6 #conteudo .barra-filtro > .pilula-sem {
+  height: 34px; min-height: 0 !important; box-sizing: border-box; padding-top: 0; padding-bottom: 0; margin: 0; font-size: 14px; display: inline-flex; align-items: center; }
+body.tema-p6 #conteudo .barra-filtro > button, body.tema-p6 #conteudo .barra-filtro > .menu > button { padding-left: 14px; padding-right: 14px; gap: 6px; }
+body.tema-p6 #conteudo .barra-filtro > input.pesquisa { min-width: 240px; padding: 0 10px; }
+body.tema-p6 #conteudo .barra-filtro .pilula-sem select { height: 32px; border: 0; }
+body.tema-p6 #conteudo .barra-filtro > .mudo { font-size: 14px; }
+body.tema-p6 #conteudo .barra-filtro .pilula-sem select { font-size: 14px; font-weight: 600; }
+
+/* Edição da atividade no painel de baixo (pedido do MARLON, 17/12/2026): o formulário da janela "Editar atividade"
+   em colunas, com os botões Salvar / Tirar desta programação à direita. */
+.p6-det-corpo.p6-edit { height: 236px; display: flex; gap: 14px; align-items: stretch; padding: 8px 12px; }
+.p6-edit-form { flex: 1; min-width: 0; overflow: auto; display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 6px 14px; align-content: start; font-size: 14px; }
+.p6-edit-form > fieldset { display: contents; }
+.p6-edit-form .duas { display: contents; }
+.p6-edit-form .secao { grid-column: 1 / -1; margin: 6px 0 0; padding: 0 0 2px; font-size: 13px; font-weight: 600; color: var(--marca); border-bottom: 1px solid #E1E4EA; text-transform: none; }
+.p6-edit-form label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #5B6172; margin: 0; }
+.p6-edit-form label:has(#fAtv), .p6-edit-form label:has(#fPend), .p6-edit-form .dias-prog, .p6-edit-form > p, .p6-edit-form .aviso-agu, .p6-edit-form datalist { grid-column: 1 / -1; }
+.p6-edit-form input, .p6-edit-form textarea, .p6-edit-form select { font-size: 14px; color: #1C2030; padding: 4px 8px; min-height: 32px; box-sizing: border-box; width: 100%; }
+.p6-edit-form textarea { min-height: 0; resize: vertical; }
+.p6-edit-form #fPend { height: 54px; }
+.p6-edit-form .dias-prog { display: flex; gap: 6px; flex-wrap: wrap; }
+.p6-edit-form .dia-prog { display: flex; flex-direction: column; gap: 3px; width: 92px; }
+.p6-edit-form .dia-prog .chip { border-radius: 3px; height: 30px; min-height: 0; padding: 0 6px; font-size: 13px; }
+.p6-edit-form .dia-prog input { min-height: 30px; height: 30px; text-align: center; }
+.p6-edit-bts { display: flex; flex-direction: column; gap: 8px; width: 210px; flex: none; }
+.p6-edit-bts button { height: 34px; min-height: 0; font-size: 14px; }
+.p6-edit-form #fAtv { height: 36px; }
+
+/* ===== Contas e acessos no modelo P6 (pedido do MARLON, 17/12/2026) ===== */
+.p6-contas { display: flex; flex-direction: column; gap: 0; border: 1px solid #C9CDD6; background: #fff; }
+.p6-contas .p6-layout { margin: 0; }
+.p6-contas-meio { display: flex; min-height: 360px; max-height: calc(100vh - 470px); }
+.p6-contas-lista { flex: 1.45; overflow: auto; border-right: 1px solid #C9CDD6; }
+.p6-contas-perm { flex: 1; overflow: auto; }
+.p6-perm-cab { position: sticky; top: 0; z-index: 2; background: var(--marca); color: #fff; font-size: 14px; font-weight: 600; padding: 9px 10px; }
+.p6-perm-cab span { color: #C9CDE0; font-weight: 400; font-size: 13px; }
+table.p6-grade { width: 100%; border-collapse: separate; border-spacing: 0; font-size: 14px; }
+table.p6-grade th { position: sticky; top: 0; z-index: 1; background: var(--marca); color: #fff; font-weight: 600; font-size: 13px; text-align: left; padding: 7px 8px; border-right: 1px solid #2A3160; line-height: 1.2; }
+.p6-contas-perm table.p6-grade th { top: 37px; background: #1E2550; }
+table.p6-grade td { padding: 5px 8px; border-bottom: 1px solid #E1E4EA; border-right: 1px solid #EEF0F4; white-space: nowrap; }
+table.p6-grade .c { text-align: center; }
+table.p6-grade tbody tr:not(.p6-banda) { cursor: pointer; }
+table.p6-grade tbody tr:not(.p6-banda):hover td { background: #F2FAF8; }
+table.p6-grade tr.sel td { background: #0C9388 !important; color: #fff; }
+table.p6-grade tr.sel .mudo { color: #E0F4F1; }
+table.p6-grade tr.p6-banda td { background: #00007A; color: #fff; font-weight: 700; font-size: 13.5px; padding: 6px 8px; cursor: default; }
+table.p6-grade input[type=checkbox] { width: 16px; height: 16px; accent-color: #0C9388; margin: 0; }
+.p6-st { display: inline-block; padding: 1px 8px; border-radius: 2px; font-size: 12.5px; font-weight: 600; }
+.p6-st.ok { background: #D7F0EC; color: #0A5E57; } .p6-st.off { background: #FDECEA; color: #B3261E; }
+tr.sel .p6-st.ok { background: #fff; }
+.p6-nv { display: inline-block; padding: 1px 8px; border-radius: 2px; font-size: 12.5px; font-weight: 600; }
+.p6-nv.n0 { background: #EEF0F4; color: #7A8090; } .p6-nv.n1, .p6-nv.n2 { background: #E6E8EE; color: #3A4052; }
+.p6-nv.n3 { background: #E3ECFB; color: #1F5FBF; } .p6-nv.n4 { background: #D7F0EC; color: #0A5E57; }
+.p6-contas .p6-det { margin-top: 0; border: 0; border-top: 1px solid #C9CDD6; }
+.p6-contas .p6-det-corpo { height: auto; min-height: 150px; }
+.p6-ops { display: flex; flex-direction: column; gap: 6px; font-size: 14px; color: #1C2030; }
+.p6-ops label { display: flex; align-items: center; gap: 8px; }
+.p6-ops input[type=checkbox] { width: 16px; height: 16px; accent-color: #0C9388; }
+.p6-ops.bts button { height: 32px; min-height: 0; font-size: 14px; text-align: left; }
+/* Configurações do Início como janela do P6: abas em faixa cinza e cabeçalho escuro. */
+body.tema-p6 .ini-cfg-abas { background: #EEF0F4; border: 1px solid #C9CDD6; padding: 4px 8px 0; margin-bottom: 0; }
+body.tema-p6 .ini-cfg-abas .abas-pagina { gap: 2px; }
+body.tema-p6 .ini-cfg-abas .abas-pagina button { padding: 7px 14px 8px; border: 1px solid transparent; border-bottom: 0; border-radius: 3px 3px 0 0; margin-bottom: -1px; font-size: 14px; }
+body.tema-p6 .ini-cfg-abas .abas-pagina button.sel { background: #fff; border-color: #C9CDD6; box-shadow: inset 0 3px 0 #0C9388; }
+body.tema-p6 .ini-cfg-cab { background: linear-gradient(#2A3160, var(--marca)); color: #fff; padding: 8px 12px; margin: 0; }
+body.tema-p6 .ini-cfg-cab h2 { color: #fff; font-size: 16px; margin: 0; } body.tema-p6 .ini-cfg-cab .mudo { color: #C9CDE0; }
+body.tema-p6 .ini-cfg-cab .bt-ic { color: #fff; background: transparent; border: 0; }
+body.tema-p6 .ini-cfg-area { border: 1px solid #C9CDD6; border-top: 0; background: #fff; border-radius: 0; box-shadow: none; }
+body.tema-p6 .ini-cfg.com-menu > .ini-cfg-area { border-top: 1px solid #C9CDD6; }
+body.tema-p6 .cfg-menu { border: 1px solid #C9CDD6; border-radius: 0; box-shadow: none; background: #F6F7F9; }
+body.tema-p6 .cfg-it { border-radius: 3px; }
+body.tema-p6 .ini-cfg-corpo:has(.p6-contas) { padding: 0; }
+/* Configurações abertas: sem a capa do Início, a janela ocupa a tela. */
+body.tema-p6 .ini:has(.ini-cfg) .ini-capa { display: none; }
+body.tema-p6 .p6-contas-lista { flex: 1.7; }
+body.tema-p6 .p6-contas-perm { flex: 1; min-width: 360px; }
+.p6-perm-cab { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p6-contas-perm table.p6-grade th { top: 38px; }
+table.p6-grade td, table.p6-grade th { padding-left: 6px; padding-right: 6px; }
+
+/* ===== Botões com a MESMA altura no sistema todo (pedido do MARLON, 17/12/2026) =====
+   Toda barra de botões (ferramentas, filtros, cabeçalhos, painéis, janelas) usa 32px; campos e seletores ao lado também. */
+body.tema-p6 { --p6-h: 32px; }
+body.tema-p6 :is(.p6-acoes, .cab-acoes, .barra-filtro, .wla-filtros, .filtros, .topo-tabela, .mc-faixa, .p6-edit-bts, .p6-ops, .p6-det-bt, .dlg-botoes, .ini-cfg-extra, .ini-cfg-cab, .p6-layout, .sg-ocultar, .barra-selecao, .wla-progsel > div, .segmentado, .seg-m3, .sg-visao) :is(button, .menu > button, label.bt-sec):not(.p6-ico):not(.link):not(.chip):not(.sg-oc),
+body.tema-p6 #conteudo :is(button.bt-sec, button.bt-pri, button.primario, button.perigo):not(td *):not(.chip),
+body.tema-p6 dialog :is(button.bt-sec, button.bt-pri, button.primario, button.perigo) {
+  height: var(--p6-h) !important; min-height: 0 !important; padding-top: 0 !important; padding-bottom: 0 !important; line-height: 1 !important;
+  font-size: 14px !important; display: inline-flex; align-items: center; justify-content: center; gap: 6px; box-sizing: border-box; white-space: nowrap; }
+body.tema-p6 .p6-ops.bts button, body.tema-p6 .p6-edit-bts button { justify-content: flex-start; padding-left: 12px !important; }
+body.tema-p6 :is(.p6-acoes, .barra-filtro, .wla-filtros, .filtros, .mc-faixa, .p6-layout, .sg-ocultar) :is(input:not([type=checkbox]):not([type=radio]):not([type=color]), select, .pilula-sem) {
+  height: var(--p6-h) !important; min-height: 0 !important; box-sizing: border-box; font-size: 14px; }
+body.tema-p6 .pilula-sem :is(button, select) { height: calc(var(--p6-h) - 2px) !important; min-height: 0 !important; }
+body.tema-p6 .sg-ocultar .sg-oc { height: 28px; min-height: 0; }
+body.tema-p6 .p6-ferr .p6-ico { height: var(--p6-h); }
+body.tema-p6 .p6-ferr .p6-zpct { width: auto; padding: 0 6px; font-size: 13px; font-weight: 600; color: #3A4052; }
+/* Zoom de baixo (− 100% +) retirado: o zoom fica na barra de ferramentas em cima. */
+body.tema-p6 .wla-rodape .wla-zoom-mini { display: none; }
+body.tema-p6 .wla-rodape:not(:has(> :not(.wla-zoom-mini))) { display: none; }
+/* Salvar / Tirar / Desfazer da edição viram ícones na barra de cima (pedido do MARLON, 17/12/2026) */
+body.tema-p6 .p6-edit-bts { display: none !important; }
+body.tema-p6 .p6-det-corpo.p6-edit .p6-edit-form { flex: 1; height: auto; max-height: none; }
+body.tema-p6 .p6-ed-icos { display: inline-flex; align-items: center; gap: 2px; }
+body.tema-p6 .p6-ferr .p6-ico-salvar { color: var(--marca); } body.tema-p6 .p6-ferr .p6-ico-salvar svg { stroke-width: 2; }
+body.tema-p6 .p6-ferr .p6-ico-perigo { color: #C62828; }
+/* 20/12/2026 (MARLON): Salvar / Apagar / Desfazer na barra de cima do painel de edição; desfazer, refazer e zoom à direita da barra. */
+body.tema-p6 .p6-det-abas .p6-ed-icos { align-self: center; margin: 0 0 0 14px; padding-left: 10px; border-left: 1px solid #C9CDD6; }
+body.tema-p6 .p6-det-abas .p6-ed-icos .p6-ico { width: 32px; height: 28px; min-height: 0; padding: 0; margin: 0; display: inline-flex; align-items: center; justify-content: center; background: transparent; border: 1px solid transparent; border-radius: 3px; color: #2A3150; box-shadow: none; }
+body.tema-p6 .p6-det-abas .p6-ed-icos .p6-ico svg { width: 18px; height: 18px; }
+body.tema-p6 .p6-det-abas .p6-ed-icos .p6-ico:hover { background: #fff; border-color: #C9CDD6; color: #0C9388; }
+body.tema-p6 .p6-det-abas .p6-ico-salvar { color: var(--marca); } body.tema-p6 .p6-det-abas .p6-ico-salvar svg { stroke-width: 2; }
+body.tema-p6 .p6-det-abas .p6-ico-perigo, body.tema-p6 .p6-acoes .p6-ico-perigo { color: #C62828; }
+body.tema-p6 .p6-ferr .p6-dir { display: flex; align-items: center; gap: 4px; margin-left: auto; flex: none; }
+body.tema-p6 .p6-acoes .menu > button.p6-ico { width: 34px; padding: 0; }
+
+/* Painel de baixo com altura ajustável (17/12/2026): alça na borda de cima. */
+.p6-det { position: relative; }
+.p6-det-alca { position: absolute; left: 0; right: 0; top: -6px; height: 10px; cursor: row-resize; z-index: 3; }
+.p6-det-alca::after { content: ""; position: absolute; left: 50%; top: 3px; width: 44px; height: 4px; margin-left: -22px; border-radius: 2px; background: #B9BECA; opacity: .0; transition: opacity .15s; }
+.p6-det:hover > .p6-det-alca::after, .p6-det-alca:hover::after, body.p6-arrastando .p6-det-alca::after { opacity: 1; }
+.p6-det-alca:hover, body.p6-arrastando .p6-det-alca { background: linear-gradient(#0C9388, #0C9388) center 4px / 100% 2px no-repeat; }
+body.p6-arrastando { cursor: row-resize; user-select: none; }
+/* Cronograma: linha escolhida no Gantt e painel de baixo. */
+body.tema-p6 .g6-corpo .g6-l[data-cid]:not(.g6-r) { cursor: pointer; }
+body.tema-p6 .g6-corpo .g6-l.p6-sel:not(.g6-r) .g6-cels { background: #0C9388; color: #fff; }
+body.tema-p6 .g6-corpo .g6-l.p6-sel:not(.g6-r) .g6-cels * { color: #fff !important; }
+body.tema-p6 .g6-corpo .g6-l.p6-sel .g6-dir { background: rgba(12, 147, 136, .10); }
+body.tema-p6 .g6-corpo .g6-l.g6-r.p6-sel .g6-cels { box-shadow: inset 0 0 0 2px #0C9388; }
+body.tema-p6 #conteudo .cartao:has(.g6) ~ p.mudo { display: none; }
+.p6-det-cron { margin-top: 8px; }
+.p6-det-cron .p6-det-corpo { height: 210px; }
+.p6-det-cron fieldset { min-width: 280px; }
+tr.p6-lnk { cursor: pointer; } tr.p6-lnk:hover td { background: #EAF6F4; }
+
+/* Painel de edição da Semanal em colunas (17/12/2026): nada de área vazia. Identificação | Responsáveis | Programação da
+   semana em cima e Observações embaixo dela, ocupando a altura toda do painel. */
+.p6-edit-form.p6-em-colunas { display: grid; grid-template-columns: minmax(420px, 3fr) minmax(190px, 1fr) minmax(min-content, 1.6fr);
+  grid-template-rows: auto 1fr; grid-template-areas: "aviso aviso aviso" "id resp dias" "id resp obs"; gap: 8px 10px; align-content: stretch; }
+.p6-edit-form.p6-em-colunas:not(:has(> .aviso-agu)) { grid-template-rows: auto 1fr; grid-template-areas: "id resp dias" "id resp obs"; }
+.p6-em-colunas > fieldset { display: contents; }
+.p6-em-colunas > .aviso-agu { grid-area: aviso; margin: 0; }
+.p6-em-colunas .p6-grp { display: flex; flex-direction: column; gap: 6px; min-width: 0; border: 1px solid #DDE1E8; border-radius: 4px; padding: 6px 10px 10px; background: #FBFCFD; }
+.p6-em-colunas .p6-grp > .secao { margin: 0 0 2px; border-bottom: 1px solid #E1E4EA; }
+.p6-em-colunas .p6-g-id { grid-area: id; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px 10px; align-content: start; }
+.p6-em-colunas .p6-g-id > .secao, .p6-em-colunas .p6-g-id > label:has(#fAtv) { grid-column: 1 / -1; }
+.p6-em-colunas .p6-g-id .duas { display: contents; }
+.p6-em-colunas .p6-g-resp { grid-area: resp; }
+.p6-em-colunas .p6-g-dias { grid-area: dias; }
+.p6-em-colunas .p6-g-dias > p.mudo { display: none; }
+.p6-em-colunas .p6-g-dias .dias-prog { display: grid; grid-template-columns: repeat(7, minmax(52px, 1fr)); gap: 5px; }
+.p6-em-colunas .p6-g-dias .dia-prog { width: auto; }
+.p6-em-colunas .p6-g-obs { grid-area: obs; }
+.p6-em-colunas .p6-g-outro { grid-column: 1 / -1; }
+.p6-em-colunas .p6-g-obs > label { flex: 1; display: flex; }
+.p6-em-colunas .p6-g-obs #fPend { height: auto; flex: 1; min-height: 44px; resize: none; }
+.p6-det-cron fieldset { flex: 1 1 280px; }
+.p6-det-cron fieldset.larga { flex: 2.2 1 520px; }
+.p6-det-cron fieldset.larga .p6-form { grid-template-columns: auto minmax(0, 1fr) auto minmax(0, 1fr); }
+.p6-det-cron .p6-fx { max-width: none; }
+/* Blocos do painel de baixo dividem a largura toda (sem sobra à direita). */
+body.tema-p6 .p6-det-corpo > fieldset { flex: 1 1 auto; }
+body.tema-p6 .p6-det-corpo > fieldset .p6-fx { max-width: none; }
+/* Sem barra de rolagem da página (REGRA MARLON 17/12/2026): a faixa de status de 24 px fica DENTRO da altura da janela. */
+@media (min-width: 900px) { body.tema-p6 .shell { min-height: calc(100vh - 24px); } }
+@media (min-width: 900px) { body.tema-p6 .conteudo-app { padding-bottom: 6px; } }
+
+/* Pendências do dia no painel (17/12/2026): dias à esquerda, formulário do dia à direita. */
+.p6-det-corpo.p6-pend-corpo { display: flex; gap: 12px; align-items: stretch; }
+.p6-pend-dias { flex: 0 0 340px; display: flex; flex-direction: column; gap: 4px; overflow: auto; }
+.p6-pd { display: grid; grid-template-columns: 40px 44px 1fr; align-items: center; gap: 6px; text-align: left; min-height: 34px; padding: 4px 8px !important; border: 1px solid #DDE1E8 !important; border-radius: 4px !important; background: #fff !important; color: #1C2030 !important; font-size: 13px !important; height: auto !important; font-weight: 400 !important; }
+.p6-pd small { color: #6B7180; } .p6-pd .et-pend { justify-self: start; max-width: 100%; }
+.p6-pd-t { grid-column: 3; font-size: 12px; color: #5B6172; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.p6-pd.sel { border-color: #0C9388 !important; background: #EAF6F4 !important; box-shadow: inset 3px 0 0 #0C9388; }
+.p6-pd.falta .p6-pd-falta { color: #C62828; font-weight: 600; }
+.p6-pd-varios { display: block; text-align: center; color: #0A5E57 !important; font-weight: 600 !important; }
+.p6-pend-form { flex: 1; min-width: 0; overflow: auto; }
+.p6-form-cap { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 6px 14px; align-content: start; font-size: 14px; }
+.p6-form-cap > p, .p6-form-cap > .rotulo, .p6-form-cap > .chips, .p6-form-cap > .dias-pend, .p6-form-cap > .p6-pend-tit, .p6-form-cap > .chips-causa, .p6-form-cap > div:has(.chip), .p6-form-cap > label:has(textarea) { grid-column: 1 / -1; }
+.p6-form-cap label { display: flex; flex-direction: column; gap: 2px; font-size: 13px; color: #5B6172; margin: 0; }
+.p6-form-cap input, .p6-form-cap textarea, .p6-form-cap select { font-size: 14px; min-height: 32px; box-sizing: border-box; width: 100%; }
+.p6-form-cap textarea { min-height: 54px; resize: vertical; }
+.p6-form-cap p { margin: 0; }
+.p6-pend-tit { font-size: 14px; font-weight: 600; color: var(--marca); border-bottom: 1px solid #E1E4EA; padding-bottom: 3px; }
+.p6-det-corpo.p6-edit > .p6-form-cap { flex: 1; overflow: auto; }
+body.tema-p6 #conteudo table.prog.sem2 tr.res.p6-sel td.titulo-res { box-shadow: inset 0 0 0 2px #0C9388; }
+/* Formulários do painel sem área vazia: pendência em 4 colunas, resumo numa linha. */
+.p6-cap-pend { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.p6-form-cap.p6-cap-pend > * { grid-column: 1 / -1; }
+.p6-form-cap.p6-cap-pend > label:has(textarea) { grid-column: span 2; grid-row: span 2; }
+.p6-cap-pend > label:has(textarea) textarea { height: 100%; min-height: 70px; }
+.p6-form-cap.p6-cap-pend > label:has(#fRespD), .p6-cap-pend > label:has(#fDataD) { grid-column: span 2; }
+.p6-cap-pend > p.mudo { display: none; }
+.p6-cap-pend .dias-pend { display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 6px; }
+.p6-cap-pend .dia-pend { min-height: 0 !important; height: 40px !important; padding: 2px 4px !important; font-size: 13px !important; }
+.p6-form-cap .chip { min-height: 0 !important; height: 30px !important; padding: 0 10px !important; font-size: 13px !important; }
+.p6-form-cap .chips { display: flex; flex-wrap: wrap; gap: 5px; }
+.p6-form-cap.p6-cap-resumo { grid-template-columns: minmax(320px, 2fr) auto minmax(240px, 1fr); align-items: end; column-gap: 14px; }
+.p6-form-cap.p6-cap-resumo > label:has(#fTit) { grid-column: 1; grid-row: 2; }
+.p6-form-cap.p6-cap-resumo > .rotulo { grid-column: 2; grid-row: 1; font-size: 13px; color: #5B6172; }
+.p6-form-cap.p6-cap-resumo > .chips { grid-column: 2; grid-row: 2; grid-column-end: auto !important; flex-wrap: nowrap; }
+.p6-form-cap.p6-cap-resumo > #fDiscL { grid-column: 3; grid-row: 2; }
+.p6-form-cap.p6-cap-resumo > p, .p6-cap-resumo > label:has(#fAntes) { grid-column: 1 / -1 !important; grid-row: 3; }
+.p6-form-cap.p6-cap-resumo > p.mudo { font-size: 12.5px; color: #7A8090; }
+body.tema-p6 #conteudo .p6-pend-dias button.p6-pd { height: auto !important; min-height: 34px !important; line-height: 1.25 !important; align-items: center; }
+/* REGRA FORTE MARLON (17 e 18/12/2026): aproveitamento TOTAL da tela em todas as ferramentas, abas e subferramentas.
+   A moldura branca da tela (#conteudo) vai sempre até a faixa de status, mesmo com pouco conteúdo; o espaço que
+   sobra embaixo vai para a grade/painel principal (encherTelaP6, em tema-p6.js). */
+@media (min-width: 900px) {
+  body.tema-p6:not(.em-inicio) .conteudo-app { display: flex; flex-direction: column; min-height: calc(100vh - 24px); box-sizing: border-box; }
+  body.tema-p6:not(.em-inicio) .conteudo-app > #conteudo { flex: 1 0 auto; box-sizing: border-box; }
+}
+/* Tela vazia esticada até embaixo: o aviso fica no meio, junto (não espalhado). */
+body.tema-p6 #conteudo > .estado-vazio[data-p6-enche] { align-content: center; }

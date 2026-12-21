@@ -1,0 +1,136 @@
+/* ===================== Barra lateral recolhível (pedido do MARLON, 21/11/2026) =====================
+   Recolhida: só ícones (76 px). Expandida (clique no logo): 284 px com o nome VÉRTICE e os nomes das ferramentas.
+   Ferramenta aberta mostra as telas abaixo com uma linha guia; recolhida, as telas aparecem num painel ao lado. */
+.shell { --lat-w: 76px; grid-template-columns: var(--lat-w) minmax(0, 1fr); transition: grid-template-columns .2s ease; }
+body.lat-exp .shell { --lat-w: 284px; }
+
+.lateral { position: sticky; top: 0; height: 100vh; z-index: 7; display: flex; flex-direction: column; min-width: 0;
+  background: var(--surface); border-right: 1px solid var(--line); overflow: hidden; }
+.lateral svg { fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+
+/* Topo: logo (clique expande/recolhe) e, expandida, o nome VÉRTICE ao lado e o botão « */
+.lat-topo { display: flex; align-items: center; gap: 4px; padding: 14px 14px 12px; border-bottom: 1px solid var(--line); flex: none; }
+.lat-logo { display: flex; align-items: center; gap: 12px; flex: 1; min-width: 0; border: 0; background: none; padding: 2px; min-height: 0; border-radius: 12px; color: var(--text); }
+.lat-logo:hover:not(:disabled) { background: none; } .lat-logo:hover .logo { transform: scale(1.06); }
+.lat-logo:active:not(:disabled) { background: none; color: var(--text); }
+.lat-logo .logo { width: 44px; height: 44px; flex: none; transition: transform .15s; }
+.lat-nome { font-size: 19px; font-weight: 800; letter-spacing: .14em; color: var(--primary); white-space: nowrap; }
+.lat-recolher { flex: none; width: 32px; height: 32px; padding: 0; min-height: 0; border: 1px solid var(--line); border-radius: 8px; background: var(--surface); color: var(--muted); display: grid; place-items: center; font-size: 15px; }
+.lat-recolher svg { width: 16px; height: 16px; } .lat-recolher:hover:not(:disabled) { background: var(--bg); color: var(--text); }
+
+.lat-rolagem { flex: 1; min-height: 0; overflow-y: auto; overflow-x: hidden; padding: 12px 12px 8px; display: flex; flex-direction: column; gap: 2px; scrollbar-width: thin; }
+.lat-rodape { flex: none; padding: 8px 12px 12px; border-top: 1px solid var(--line); display: flex; flex-direction: column; gap: 2px; }
+.lat-tit { margin: 14px 0 6px; padding: 0 12px; height: 16px; font-size: 11.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); white-space: nowrap; display: flex; align-items: center; }
+.lateral:not(.exp) .lat-tit span { display: none; }
+.lateral:not(.exp) .lat-tit::before { content: ""; display: block; width: 100%; height: 1px; background: var(--line); }
+
+/* Itens (Início, ferramentas, rodapé) */
+.lat-item { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 42px; padding: 0 10px 0 13px; border: 1px solid transparent; border-radius: 10px;
+  background: none; color: var(--muted); font-size: 14.5px; font-weight: 500; text-align: left; white-space: nowrap; }
+.lat-item i { display: grid; place-items: center; width: 24px; height: 24px; flex: none; }
+.lat-item i svg { width: 22px; height: 22px; }
+.lat-item:hover:not(:disabled) { background: var(--bg); color: var(--text); }
+.lat-item:active:not(:disabled) { background: var(--primary-soft); color: var(--primary); border-color: transparent; }
+.lat-item.ativo, .lat-grupo.atual > .lat-item { color: var(--text); font-weight: 600; }
+.lat-item.ativo { background: var(--primary-soft); color: var(--primary); }
+.lat-grupo.atual > .lat-item i { color: var(--primary); }
+.lateral:not(.exp) .lat-grupo.atual > .lat-item, .lat-item.fly-aberto { background: var(--primary-soft); color: var(--primary); }
+.lat-txt { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; }
+.lat-seta { display: grid; place-items: center; width: 18px; height: 18px; flex: none; color: var(--muted); transition: transform .18s; }
+.lat-seta svg { width: 16px; height: 16px; stroke-width: 2.2; }
+.lat-grupo.aberto > .lat-item .lat-seta { transform: rotate(90deg); }
+.lat-breve { font-style: normal; font-size: 10.5px; font-weight: 700; color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 1px 7px; flex: none; }
+.lat-grupo.breve > .lat-item { opacity: .55; cursor: default; } .lat-grupo.breve > .lat-item:hover:not(:disabled) { background: none; color: var(--muted); }
+.lat-sair:hover:not(:disabled) { color: var(--danger); }
+.lat-atualizar { min-height: 46px; } .lat-atualizar small { display: block; font-size: 11.5px; color: var(--muted); font-weight: 400; line-height: 1.2; }
+
+/* Telas da ferramenta: lista abaixo com linha guia à esquerda */
+.lat-sub { display: none; flex-direction: column; gap: 2px; margin: 2px 0 6px 25px; padding-left: 12px; border-left: 1.5px solid var(--line); }
+.lateral.exp .lat-grupo.aberto > .lat-sub { display: flex; }
+.lat-sub-it { display: flex; align-items: center; gap: 10px; width: 100%; min-height: 36px; padding: 0 10px; border: 0; border-radius: 8px; background: none;
+  color: var(--muted); font-size: 13.5px; font-weight: 500; text-align: left; white-space: nowrap; }
+.lat-sub-it svg { width: 17px; height: 17px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.lat-sub-it span { overflow: hidden; text-overflow: ellipsis; }
+.lat-sub-it:hover:not(:disabled) { background: var(--bg); color: var(--text); }
+.lat-sub-it.ativo { background: var(--primary-soft); color: var(--primary); font-weight: 600; }
+.lat-sub-it:active:not(:disabled) { background: var(--primary-soft); color: var(--primary); }
+
+/* Conta no pé da barra */
+.lat-conta { display: flex; align-items: center; gap: 10px; padding: 8px 6px 2px 7px; margin-top: 6px; border-top: 1px solid var(--line); white-space: nowrap; }
+.lat-av { width: 36px; height: 36px; flex: none; border-radius: 50%; background: var(--primary); color: #fff; font-style: normal; display: grid; place-items: center; font-size: 13px; font-weight: 800; letter-spacing: .02em; }
+.lat-conta .lat-txt b { display: block; font-size: 14px; color: var(--text); overflow: hidden; text-overflow: ellipsis; } .lat-conta small { display: block; font-size: 12px; color: var(--muted); }
+
+/* Recolhida: só ícones centralizados */
+.lateral:not(.exp) .lat-topo { justify-content: center; padding: 14px 0 12px; }
+.lateral:not(.exp) .lat-nome, .lateral:not(.exp) .lat-recolher, .lateral:not(.exp) .lat-txt, .lateral:not(.exp) .lat-seta, .lateral:not(.exp) .lat-breve { display: none; }
+.lateral:not(.exp) .lat-logo { flex: none; }
+.lateral:not(.exp) .lat-rolagem, .lateral:not(.exp) .lat-rodape { padding-left: 12px; padding-right: 12px; }
+.lateral:not(.exp) .lat-item { justify-content: center; padding: 0; }
+.lateral:not(.exp) .lat-conta { justify-content: center; padding: 8px 0 2px; }
+
+/* Painel ao lado do ícone (recolhida) e balão com o nome */
+.lat-fly { position: fixed; z-index: 60; min-width: 220px; max-width: 300px; background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  box-shadow: 0 12px 32px rgba(17, 24, 39, .16); padding: 10px 8px 8px; animation: latEntra .14s ease-out; }
+.lat-fly-tit { font-size: 12px; font-weight: 700; color: var(--muted); padding: 0 8px 6px; letter-spacing: .02em; }
+.lat-fly .lat-sub { display: flex; margin: 0 0 0 10px; }
+.lat-dica { position: fixed; z-index: 61; transform: translateY(-50%); background: var(--marca); color: #fff; font-size: 12.5px; font-weight: 600; padding: 5px 10px; border-radius: 6px;
+  white-space: nowrap; pointer-events: none; box-shadow: 0 4px 12px rgba(0, 0, 0, .18); }
+.lat-dica[hidden] { display: none; }
+@keyframes latEntra { from { opacity: 0; transform: translateX(-4px); } to { opacity: 1; transform: none; } }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .lat-fly { box-shadow: 0 12px 32px rgba(0, 0, 0, .5); } :root:not([data-tema="claro"]) .lat-dica { background: #ECECEC; color: #111; } }
+:root[data-tema="escuro"] .lat-fly { box-shadow: 0 12px 32px rgba(0, 0, 0, .5); } :root[data-tema="escuro"] .lat-dica { background: #ECECEC; color: #111; }
+
+/* Topo do sistema: o logo e o nome agora estão na barra lateral (o botão Atualizar e Sair também) */
+.lateral-veu { display: none; }
+.bt-menu-cel { font-size: 20px; line-height: 1; color: var(--text); }
+
+/* Celular: a barra fica escondida e abre por cima da tela pelo ☰ */
+@media (max-width: 700px) {
+  .shell { grid-template-columns: minmax(0, 1fr); }
+  .lateral { position: fixed; left: 0; top: 0; bottom: 0; height: auto; width: min(300px, 86vw); transform: translateX(-102%); transition: transform .22s ease; box-shadow: none; z-index: 40; }
+  body.lat-cel-aberta .lateral { transform: none; box-shadow: 0 0 40px rgba(0, 0, 0, .3); }
+  body.lat-cel-aberta .lateral-veu { display: block; position: fixed; inset: 0; z-index: 39; background: rgba(10, 16, 32, .45); }
+  .conteudo-app { padding-bottom: 32px; }
+}
+@media print { .lateral { display: none; } .shell { grid-template-columns: minmax(0, 1fr); } }
+/* 6WLA: linha entre o grupo do Lookahead e o do Cronograma (desenho do MARLON, 01/12/2026) */
+.lat-sub-sep { display: block; height: 1px; margin: 6px 10px; background: var(--line); }
+
+/* App no PC sem internet (nucleo/offline.js, 10/12/2026): status e "Instalar app no PC" no rodapé. */
+.lat-offline:empty { display: none; }
+.lat-offline { display: flex; flex-direction: column; gap: 2px; margin-bottom: 4px; }
+.lat-off { display: flex; align-items: center; gap: 12px; width: 100%; min-height: 40px; padding: 4px 10px 4px 13px; border: 1px solid transparent; border-radius: 10px;
+  background: none; color: var(--muted); font-size: 13px; text-align: left; white-space: nowrap; }
+.lat-off i { display: grid; place-items: center; width: 24px; height: 24px; flex: none; font-style: normal; font-weight: 700; font-size: 15px; }
+.lat-off b { display: block; color: var(--text); font-weight: 600; font-size: 13.5px; } .lat-off small { display: block; font-size: 11.5px; }
+button.lat-off:hover:not(:disabled) { background: var(--bg); color: var(--text); }
+.lat-off.sem-rede { background: #FFF4E5; } .lat-off.sem-rede i { color: #E07800; }
+.lat-off.aviso i { color: #D32F2F; }
+.lat-off.instalar i, .lat-off.atualizar i { color: var(--primary); }
+[data-tema="escuro"] .lat-off.sem-rede { background: rgba(224, 120, 0, .16); }
+.lateral:not(.exp) .lat-off { padding-left: 13px; } .lateral:not(.exp) .lat-off .lat-txt { display: none; }
+
+/* App do PC: abertura com o logo no centro e o nome saindo de trás dele (nucleo/app-pc.js, 10/12/2026). */
+#aberturaApp { position: fixed; inset: 0; z-index: 100000; display: grid; place-items: center; background: var(--surface, #fff); transition: opacity .45s ease; }
+#aberturaApp.saindo { opacity: 0; pointer-events: none; }
+#aberturaApp .ab-fundo { position: absolute; inset: 0; background: center / cover no-repeat; }
+#aberturaApp .ab-grupo { position: relative; display: flex; align-items: center; }
+#aberturaApp .ab-logo { position: relative; z-index: 2; animation: ab-logo .8s cubic-bezier(.2, .9, .3, 1.2) both; }
+#aberturaApp .ab-logo .logo { display: block; width: 112px; height: 112px; }
+#aberturaApp .ab-nome { position: relative; z-index: 1; overflow: hidden; max-width: 0; animation: ab-abre .9s cubic-bezier(.3, .8, .3, 1) .85s forwards; }
+#aberturaApp .ab-nome b { display: block; padding: 16px 0 10px 22px; font: 800 64px/1 "IBM Plex Sans", system-ui, sans-serif; letter-spacing: .14em; color: var(--primary, #0149D1); white-space: nowrap;
+  transform: translateX(-110%); opacity: 0; animation: ab-nome .9s cubic-bezier(.3, .8, .3, 1) .85s forwards; }
+@keyframes ab-logo { from { transform: scale(.4); opacity: 0; } to { transform: none; opacity: 1; } }
+@keyframes ab-abre { to { max-width: 520px; } }
+@keyframes ab-nome { 30% { opacity: 1; } to { transform: none; opacity: 1; } }
+@media (prefers-reduced-motion: reduce) { #aberturaApp .ab-logo, #aberturaApp .ab-nome, #aberturaApp .ab-nome b { animation-duration: .01s; animation-delay: 0s; } }
+/* Tamanho escolhido em Configurações › Barra lateral (variáveis em :root, aplicarTamLateral) */
+.shell { --lat-w: var(--lat-w-rec, 76px); }
+body.lat-exp .shell { --lat-w: var(--lat-w-exp, 284px); }
+.lat-item i, .lat-off i { width: calc(var(--lat-ico, 22px) + 2px); height: calc(var(--lat-ico, 22px) + 2px); }
+.lat-item i svg { width: var(--lat-ico, 22px); height: var(--lat-ico, 22px); }
+.lat-item { min-height: max(42px, calc(var(--lat-ico, 22px) + 20px)); }
+.cfg-lat { max-width: 640px; }
+.cfg-lat-linha { display: grid; grid-template-columns: 210px 1fr 70px; align-items: center; gap: 14px; margin: 10px 0; }
+.cfg-lat-linha span { display: flex; flex-direction: column; font-weight: 600; } .cfg-lat-linha small { font-weight: 400; color: var(--muted); }
+.cfg-lat-linha input[type=range] { width: 100%; accent-color: #0C9388; }

@@ -1,0 +1,108 @@
+/* Visual da ferramenta 6wla: carregado depois de nucleo/estilos.css */
+/* 6WLA: colunas da planilha, resumos e ocultar colunas */
+.wla-tab tr.wla-res td { background: rgba(31, 42, 68, .07); font-weight: 700; color: var(--text); white-space: nowrap; }
+.wla-tab tr.wla-res:hover td { background: rgba(31, 42, 68, .07); }
+/* Resumos: o nome quebra linha (não invade as colunas da frente) e cada nível tem um tom (pedido do MARLON, 25/11/2026). */
+.wla-tab tr.wla-res td.wla-col-atv { white-space: normal; }
+/* Cores por nível como no Primavera P6: projeto verde, depois ciano, lilás, amarelo, rosa, cinza. */
+.wla-tab .wn0, .wla-tab tr.wla-rn0 { --wc: var(--wc0, #C9F0C9); } .wla-tab .wn1, .wla-tab tr.wla-rn1 { --wc: var(--wc1, #C8F6F6); }
+.wla-tab .wn2, .wla-tab tr.wla-rn2 { --wc: var(--wc2, #D2D2F7); } .wla-tab .wn3, .wla-tab tr.wla-rn3 { --wc: var(--wc3, #FFF0C4); }
+.wla-tab .wn4, .wla-tab tr.wla-rn4 { --wc: var(--wc4, #F6D8E7); } .wla-tab .wn5, .wla-tab tr.wla-rn5 { --wc: var(--wc5, #E4E4E4); }
+.wla-tab tr.wla-res td, .wla-tab tr.wla-res:hover td { background: var(--wc, rgba(31, 42, 68, .07)); color: var(--wf, #1b1b1b); }
+.wla-tab tr.wla-rn0 { --wf: var(--wf0, #1b1b1b); } .wla-tab tr.wla-rn1 { --wf: var(--wf1, #1b1b1b); } .wla-tab tr.wla-rn2 { --wf: var(--wf2, #1b1b1b); }
+.wla-tab tr.wla-rn3 { --wf: var(--wf3, #1b1b1b); } .wla-tab tr.wla-rn4 { --wf: var(--wf4, #1b1b1b); } .wla-tab tr.wla-rn5 { --wf: var(--wf5, #1b1b1b); }
+.wla-tab tr.wla-res td * { color: inherit; }
+.wla-tab th.wla-arv { padding: 0; }
+.wla-tab td.wla-arv { padding: 0; position: relative; background: var(--surface); }
+.wla-tab td.wla-arv > div { position: absolute; inset: 0; display: flex; }
+.wla-tab td.wla-arv i { width: 16px; flex: none; background: var(--wc); border-right: 1px solid rgba(0, 0, 0, .12); position: relative; }
+.wla-tab td.wla-arv i.eu { flex: 1; min-width: 16px; border-right: 0; }
+.wla-tab td.wla-arv button { position: absolute; left: 2px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; padding: 0; border: 1px solid #555; background: #fff; color: #222;
+  font: 700 11px/9px system-ui, sans-serif; cursor: pointer; border-radius: 0; }
+.wla-tab tr:not(.wla-res) td.wla-col-atv { font-weight: 400; }
+.wla-tab td.num { text-align: right; white-space: nowrap; }
+.wla-tab td { white-space: nowrap; } .wla-tab td.wla-col-atv { white-space: normal; }
+.wla-alerta { font-weight: 700; font-size: 12px; white-space: nowrap; } .wla-alerta.travada { color: #C62828; } .wla-alerta.atencao { color: #E65100; }
+.wla-st { font-size: 12px; font-weight: 600; color: var(--muted); } .wla-st.ruim { color: #C62828; } .wla-st.ok { color: #2E7D32; } .wla-st.prazo { color: #1762FD; }
+.wla-colgrade { display: grid; grid-template-columns: repeat(auto-fill, minmax(180px, 1fr)); gap: 6px 14px; }
+dialog.app .dlg-corpo label.wla-colck { display: flex; flex-direction: row; align-items: center; gap: 8px; font-size: 14px; cursor: pointer; margin: 0; color: var(--text); }
+.dlg-corpo .wla-colck input { width: 16px; height: 16px; margin: 0; flex: none; }
+/* 6WLA: bolinhas 6M+S clicáveis e tratativa da restrição no próprio checklist */
+.wla-dot-bt { background: none; border: 0; padding: 0 1px; min-height: 0; width: auto; cursor: pointer; border-radius: 50%; line-height: 0; }
+.wla-dot-bt:hover .wla-dot { transform: scale(1.35); box-shadow: 0 0 0 2px rgba(12, 147, 136, .45); }
+.wla-dot { transition: transform .12s; }
+.wla-trat { display: none; margin: 2px 0 10px; padding: 10px 12px; border-radius: 10px; background: rgba(240, 140, 26, .08); border: 1px solid rgba(240, 140, 26, .35); }
+.wla-crit-b.com-rest .wla-trat { display: block; }
+.wla-trat-g { display: grid; grid-template-columns: 1.4fr 1fr .9fr 1fr; gap: 8px; }
+dialog.app .dlg-corpo .wla-trat label { margin-bottom: 6px; font-size: 12px; }
+.wla-abas-m6 { display: flex; flex-wrap: wrap; gap: 6px; margin: 10px 0; }
+.wla-abas-m6 button { min-height: 0; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--surface); color: var(--text); font-size: 13px; font-weight: 600; }
+.wla-abas-m6 button.sel { background: var(--marca); border-color: var(--marca); color: #fff; }
+.wla-abas-m6 button b { display: inline-block; min-width: 18px; padding: 0 5px; border-radius: 9px; background: #E0413A; color: #fff; font-size: 11px; margin-left: 2px; }
+@media (max-width: 760px) { .wla-trat-g { grid-template-columns: 1fr 1fr; } }
+.wla-grupos .wla-grupo[hidden] { display: none; }
+/* 6WLA: PROGRAMAR (PROG. / NP / Todos) */
+.wla-progsel { display: flex; flex-direction: column; gap: 3px; font-size: 12px; color: var(--muted); }
+.wla-progsel > div { display: inline-flex; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; height: 38px; }
+.wla-progsel button { min-height: 0; border: 0; border-radius: 0; background: var(--surface); color: var(--text); font-weight: 700; font-size: 13px; padding: 0 14px; }
+.wla-progsel button + button { border-left: 1px solid var(--line); }
+.wla-progsel button.sel { background: var(--marca); color: #fff; }
+.wla-prog { color: #E0413A; font-size: 12px; } .wla-np { color: var(--muted); font-size: 12px; }
+
+/* Zoom discreto no rodapé da tabela do Lookahead, à esquerda (pedido do MARLON, 25/11/2026). */
+.wla-rodape { display: flex; align-items: center; gap: 12px; margin-top: 6px; min-height: 24px; }
+.wla-zoom-mini { display: inline-flex; align-items: center; gap: 2px; font-size: 11.5px; color: var(--muted); }
+.wla-zoom-mini button { border: 0; background: transparent; color: var(--muted); font: inherit; padding: 2px 6px; border-radius: 4px; cursor: pointer; line-height: 1.2; }
+.wla-zoom-mini button:hover { background: rgba(31, 42, 68, .08); color: var(--text); }
+.wla-zoom-mini button.pct { min-width: 40px; }
+.wla-tab td.wla-col-obs { white-space: normal; min-width: 180px; max-width: 320px; font-size: 12px; color: var(--muted); }
+.wla-cfg-cores { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 8px; }
+.wla-cfg-nivel { display: flex; align-items: center; gap: 8px; }
+.wla-cfg-cores label { display: flex !important; flex-direction: column !important; align-items: center; gap: 2px; margin: 0; }
+.wla-cfg-cores label small { font-size: 10.5px; color: var(--muted); }
+.wla-cfg-cores input[type=color] { width: 44px !important; min-width: 44px; height: 34px !important; margin: 0 !important; padding: 0; border: 1px solid var(--border); border-radius: 6px; flex: none; cursor: pointer; }
+.wla-cfg-amostra { flex: 1; padding: 6px 10px; border-radius: 6px; color: #1b1b1b; font-weight: 700; font-size: 13px; }
+/* Coluna Atividade com largura ajustável (arrastar a borda do cabeçalho). */
+.wla-look .wla-col-atv { min-width: var(--wla-atv, 260px); max-width: var(--wla-atv, 420px); width: var(--wla-atv, auto); }
+.wla-look th.wla-col-atv { position: sticky; }
+/* Mesma aparência do Gantt do Cronograma (pedido do MARLON, 01/12/2026): linhas de 24 px, nome numa linha só com "…" (o nome inteiro aparece ao passar o mouse). */
+.wla-look td { padding: 3px 8px; line-height: 17px; height: 24px; }
+.wla-look td.wla-col-atv, .wla-look tr.wla-res td.wla-col-atv { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.wla-look .wla-col-atv { min-width: var(--wla-atv, 380px); max-width: var(--wla-atv, 380px); width: var(--wla-atv, 380px); }
+.wla-look td.wla-s { padding: 2px 3px; }
+.wla-look .bt-ic { width: 24px; height: 20px; min-width: 0; font-size: 13px; border-radius: 4px; }
+.wla-look .wla-sit, .wla-look .wla-prog { line-height: 16px; padding-top: 0; padding-bottom: 0; }
+.wla-redim { position: absolute; top: 0; right: -4px; width: 9px; height: 100%; cursor: col-resize; z-index: 3; touch-action: none; }
+.wla-redim::after { content: ""; position: absolute; top: 20%; bottom: 20%; left: 4px; width: 2px; border-radius: 1px; background: rgba(255, 255, 255, .45); }
+.wla-redim:hover::after { background: #fff; }
+body.redimensionando, body.redimensionando * { cursor: col-resize !important; user-select: none !important; }
+.wla-cfg { max-width: 760px; }
+
+
+/* Janela de blindagem (S1 e S2): só o cabeçalho colorido; no corpo, uma linha vermelha traço-ponto de cada lado (pedido do MARLON, 26/11/2026). */
+.wla-tab td.wla-s.blind { background-color: transparent; background-repeat: no-repeat; background-size: 2px 100%;
+  background-image: repeating-linear-gradient(180deg, #E0413A 0 7px, transparent 7px 10px, #E0413A 10px 12px, transparent 12px 15px); }
+.wla-tab td.wla-s.b1 { background-position: left top; } .wla-tab td.wla-s.b2 { background-position: right top; }
+.wla-tab tr.wla-res td.wla-s.blind { background-color: var(--wc, rgba(31, 42, 68, .07)); }
+/* Linhas de coluna no Lookahead, como no Gantt do Cronograma (pedido MARLON 01/12). */
+.wla-look th, .wla-look td { border-right: 1px solid color-mix(in srgb, var(--line) 85%, transparent); }
+.wla-look th:last-child, .wla-look td:last-child { border-right: 0; }
+/* Reunião de interferências (só admin, 09/12/2026) */
+.if-tab td { vertical-align: middle; }
+.if-tab th.if-desc, .if-tab td.if-desc { min-width: 320px; white-space: normal; }
+.if-tab .if-ed { width: 100%; box-sizing: border-box; border: 1px solid transparent; background: transparent; border-radius: 4px; padding: 2px 5px; font: inherit; color: inherit; }
+.if-tab .if-ed:hover { border-color: var(--line); background: var(--surface); }
+.if-tab .if-ed:focus { border-color: var(--primary); background: #fff; outline: none; }
+.if-tab .if-ed.sug { color: var(--muted); font-style: italic; }
+.if-tab .if-ed.ed { font-weight: 600; }
+.if-tab .if-curto { min-width: 64px; width: 72px; text-transform: uppercase; }
+.if-tab .if-eq { min-width: 120px; text-transform: uppercase; }
+.if-tab .if-obs { min-width: 220px; }
+.if-tab .if-d { min-width: 300px; }
+.if-tab .if-ed::placeholder { color: #C5CAD3; font-style: normal; }
+.if-tab .if-cam { margin: 0 0 1px 6px; font-size: 11px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 420px; }
+.if-tab tr.if-conf td:first-child { box-shadow: inset 3px 0 0 #F08C1A; }
+.if-tab .if-badge { display: inline-block; background: #FFF1E0; color: #E65100; border-radius: 10px; padding: 0 7px; font-weight: 700; cursor: help; white-space: nowrap; }
+.if-tab .wla-s.if-semsel { background: color-mix(in srgb, var(--marca) 6%, transparent); }
+.wla-filtros label.if-so { flex-direction: row; align-items: center; gap: 6px; align-self: flex-end; padding-bottom: 8px; white-space: nowrap; }
+.wla-filtros label.if-so input { width: auto; min-width: 0; margin: 0; }

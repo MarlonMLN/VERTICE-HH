@@ -1,0 +1,240 @@
+/* Visual da ferramenta cronograma: carregado depois de nucleo/estilos.css */
+/* Painel do cronograma (ferramentas/cronograma/cronograma-painel.js) */
+/* Painel do Cronograma. Não usar só ".cp": é a classe da célula PROG. da Semanal (td.cp), que virava flex e empilhava os dias. */
+.cp-painel { display: flex; flex-direction: column; gap: 12px; }
+.cp-kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.cp-kpi { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 12px 16px; display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.cp-kpi span { font-size: 12px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: .03em; }
+.cp-kpi b { font-size: 26px; font-weight: 800; color: #1762FD; } .cp-kpi.atr b { color: #D93025; } .cp-kpi.ok b { color: #1E8E3E; }
+.cp-kpi small { font-size: 12.5px; color: var(--muted); }
+.cp-cab { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; } .cp-cab h3 { margin: 0; }
+.cp-pdf { padding: 4px 12px; min-height: 0; font-size: 13px; }
+.cp-svg { width: 100%; height: auto; max-height: none; display: block; margin-top: 6px; } /* curva S na largura toda da tela (MARLON, 02/12/2026) */
+.cp-duas { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 12px; }
+.cp-resumo { display: flex; gap: 24px; margin-bottom: 10px; } .cp-resumo div { display: flex; flex-direction: column; } .cp-resumo b { font-size: 22px; font-weight: 800; } .cp-resumo span { font-size: 12px; color: var(--muted); }
+.cp-barra { display: grid; grid-template-columns: 150px minmax(0, 1fr) 64px 82px; gap: 8px; align-items: center; padding: 4px 0; font-size: 13px; }
+.cp-nome { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: 600; font-size: 13px; }
+.cp-trilho { height: 12px; background: var(--line); border-radius: 6px; overflow: hidden; } .cp-trilho i { display: block; height: 100%; border-radius: 6px; }
+.cp-barra b { text-align: right; font-size: 13px; }
+.cp-tag { display: inline-block; border: 1px solid; border-radius: 99px; padding: 1px 8px; font-size: 11.5px; font-weight: 700; text-align: center; white-space: nowrap; }
+.cp-nota { font-size: 12px; margin: 8px 0 0; }
+.cp-obra { display: flex; gap: 12px; align-items: baseline; flex-wrap: wrap; margin-bottom: 8px; } .cp-obra b { font-size: 22px; font-weight: 800; } .cp-obra span { font-size: 13px; font-weight: 600; }
+.cp-pr { padding: 5px 0; } .cp-pr-cab { display: flex; justify-content: space-between; gap: 8px; font-weight: 600; font-size: 13px; }
+.cp-dupla { position: relative; height: 14px; background: var(--line); border-radius: 7px; margin: 4px 0 2px; overflow: hidden; }
+.cp-dupla i { position: absolute; left: 0; border-radius: 7px; } .cp-dupla .pl { top: 0; bottom: 0; background: #C9CED8; } .cp-dupla .re { top: 3px; bottom: 3px; background: #1762FD; }
+.cp-pr small { font-size: 12px; }
+.cp-alertas { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.cp-alerta { background: #FDECEA; color: #B3261E; border-radius: 99px; padding: 3px 12px; font-size: 13px; font-weight: 700; }
+.cp-g { position: relative; --cp-n: 170px; --cp-p: 48px; }
+.cp-g-linha { display: grid; grid-template-columns: var(--cp-n) minmax(0, 1fr) var(--cp-p); align-items: center; height: 34px; border-bottom: 1px dashed var(--line); }
+.cp-g-area { position: relative; height: 100%; }
+.cp-g-lb { position: absolute; top: 7px; height: 6px; background: #C9CED8; border-radius: 3px; }
+.cp-g-td { position: absolute; top: 15px; height: 12px; border-radius: 4px; background: color-mix(in srgb, var(--gc) 30%, transparent); overflow: hidden; }
+.cp-g-td b { display: block; height: 100%; background: var(--gc); }
+.cp-g-pct { text-align: right; font-size: 12.5px; font-weight: 700; }
+.cp-g-hoje { position: absolute; top: -4px; bottom: 0; width: 0; border-left: 2px dashed #D71920; z-index: 1; pointer-events: none; }
+.cp-g-hoje span { position: absolute; top: -16px; left: -16px; font-size: 11px; font-weight: 700; color: #D71920; }
+.cp-gantt .cp-g { margin-top: 18px; }
+.cp-g-eixo { display: flex; justify-content: space-between; margin: 4px var(--cp-p, 48px) 0 170px; font-size: 11.5px; color: var(--muted); }
+.cp-fluxo { display: flex; flex-wrap: wrap; align-items: stretch; gap: 6px 0; }
+.cp-caixa { display: flex; flex-direction: column; gap: 3px; width: 150px; padding: 8px 10px; border: 2px solid; border-radius: 10px; background: var(--surface); }
+.cp-caixa b { font-size: 13px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; } .cp-caixa small { font-size: 11.5px; color: var(--muted); }
+.cp-mini { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; } .cp-mini i { display: block; height: 100%; background: #1762FD; }
+.cp-entrega span { font-size: 18px; font-weight: 800; }
+.cp-seta { display: flex; flex-direction: column; align-items: center; justify-content: center; width: 78px; font-size: 11px; text-align: center; }
+.cp-seta span { font-weight: 700; color: var(--muted); } .cp-seta i { font-style: normal; font-size: 22px; line-height: 1; color: var(--muted); } .cp-seta small { font-size: 10.5px; font-weight: 600; }
+@media (max-width: 900px) { .cp-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cp-duas { grid-template-columns: minmax(0, 1fr); } .cp-g { --cp-n: 110px; } .cp-barra { grid-template-columns: 100px minmax(0, 1fr) 56px 74px; } .cp-g-eixo { margin-left: 110px; } }
+.sc-logo-atual { display: flex; align-items: center; gap: 12px; margin: 4px 0 10px; } .sc-logo-atual img { height: 40px; width: auto; max-width: 180px; object-fit: contain; border: 1px solid var(--line); border-radius: 6px; padding: 3px; background: #fff; }
+
+/* ---- Cronograma dentro do 6WLA (01/12/2026): Gantt no estilo do Primavera P6 (cronograma-6wla.js) */
+.g6 { --g6-cols: 92px 280px 52px 78px 78px 44px; --g6-w: 624px; overflow: auto; max-height: calc(100vh - 250px); min-height: 240px; position: relative; font-size: 12.5px; }
+.g6-in { position: relative; width: max-content; min-width: 100%; }
+.g6-l { display: flex; height: 24px; width: max-content; border-bottom: 1px solid color-mix(in srgb, var(--line) 70%, transparent); }
+.g6-esq { position: sticky; left: 0; z-index: 3; display: flex; flex: none; width: calc(var(--g6-arv) + var(--g6-w)); background: var(--surface); border-right: 2px solid var(--line); }
+.g6-arv { display: flex; flex: none; width: var(--g6-arv); }
+.g6-arv i { width: 16px; flex: none; position: relative; border-right: 1px solid rgba(0, 0, 0, .12); }
+.g6-arv i.eu { flex: 1; min-width: 16px; border-right: 0; }
+.g6-arv .g6-bt { position: absolute; left: 2px; top: 50%; transform: translateY(-50%); width: 12px; height: 12px; font-size: 11px; line-height: 9px; }
+.g6-cels { display: grid; grid-template-columns: var(--g6-cols); flex: 1; min-width: 0; align-items: center; }
+.g6-cels > span { padding: 0 6px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; line-height: 23px; }
+.g6-cels > span.n { text-align: right; font-variant-numeric: tabular-nums; }
+.g6-id { font-family: ui-monospace, Menlo, Consolas, monospace; font-size: 11.5px; display: flex; align-items: center; gap: 4px; }
+.g6-bt { width: 13px; height: 13px; padding: 0; min-height: 0; border: 1px solid #555; border-radius: 0; background: #fff; color: #222; font: 700 11px/10px system-ui, sans-serif; cursor: pointer; flex: none; }
+.g6-dir { position: relative; flex: none; height: 23px; }
+/* Resumo (EAP): faixa colorida pelo nível, como no P6; no Gantt a faixa fica clarinha para as barras aparecerem. */
+.g6-r .g6-cels { background: var(--g6c); color: var(--g6f); font-weight: 700; }
+.g6-r .g6-dir { background: color-mix(in srgb, var(--g6c) 35%, transparent); }
+.g6-cab { height: 42px; position: sticky; top: 0; z-index: 5; background: var(--surface); border-bottom: 2px solid var(--line); }
+.g6-cab .g6-esq { z-index: 6; } .g6-cab .g6-cels > span { font-weight: 700; font-size: 12px; color: var(--muted); line-height: 40px; }
+.g6-cab .g6-dir { height: 40px; background: var(--surface); }
+.g6-cima, .g6-baixo { position: relative; height: 20px; } .g6-cima { border-bottom: 1px solid var(--line); }
+.g6-cima span, .g6-baixo span { position: absolute; top: 0; height: 20px; line-height: 20px; font-size: 11px; color: var(--muted); border-left: 1px solid var(--line); padding-left: 3px; overflow: hidden; white-space: nowrap; box-sizing: border-box; }
+.g6-cima span { font-weight: 700; color: var(--text); }
+.g6-corpo { position: relative; }
+.g6-svg { position: absolute; top: 0; z-index: 2; pointer-events: none; overflow: visible; }
+.g6-gm { stroke: currentColor; opacity: .12; } .g6-gs { stroke: currentColor; opacity: .05; }
+.g6-hoje { stroke: #D71920; stroke-width: 1.5; stroke-dasharray: 4 3; }
+.g6-lig path { fill: none; stroke: #3A3A3A; stroke-width: 1; opacity: .75; } .g6-lig path.g6-lc { stroke: #E8262B; opacity: .9; }
+.g6-dir i { position: absolute; display: block; }
+.g6-bar { top: 4px; height: 10px; background: var(--g6b); border-radius: 1px; overflow: hidden; } .g6-bar b { display: block; height: 100%; background: #1F3FBF; }
+.g6-lb { top: 16px; height: 4px; background: #E6C400; }
+.g6-res { top: 6px; height: 7px; background: var(--marca); } .g6-res::before, .g6-res::after { content: ""; position: absolute; bottom: -5px; border: 5px solid transparent; border-top-color: var(--marca); }
+.g6-res::before { left: -5px; } .g6-res::after { right: -5px; }
+.g6-marco { top: 5px; width: 11px; height: 11px; transform: rotate(45deg); border: 1px solid rgba(0, 0, 0, .4); }
+.g6-rot { position: absolute; top: 3px; font-size: 11px; white-space: nowrap; color: var(--text); pointer-events: none; } .g6-rot em { font-style: normal; font-weight: 700; color: #E8262B; }
+@media (max-width: 700px) { .g6 { --g6-cols: 70px 160px; --g6-w: 230px; } .g6 .g6-op { display: none; } }
+
+/* ---- Fluxograma da EAP: caixas amarelas como a EAP do P6 */
+.eap-quadro { padding: 14px; } .eap-rolagem { overflow: auto; padding: 6px 6px 20px; }
+.eap-raiz { display: flex; flex-direction: column; align-items: center; width: max-content; min-width: 100%; }
+.eap-caixa { width: 190px; height: 96px; box-sizing: border-box; display: grid; grid-template-rows: 18px 36px 18px 20px; background: #FFF35C; color: #1B1B1B; border: 1.5px solid #2B2B2B; font-size: 12px; }
+.eap-caixa > * { padding: 0 6px; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; line-height: 18px; }
+.eap-cod { font-size: 11px; border-bottom: 1px solid rgba(0, 0, 0, .35); }
+.eap-nome { white-space: normal; line-height: 17px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; padding-top: 1px; }
+.eap-dt { font-size: 11px; color: #333; }
+.eap-rod { border-top: 1px solid rgba(0, 0, 0, .35); font-size: 11px; font-weight: 700; line-height: 19px; background: rgba(255, 255, 255, .55); }
+.eap-rod.ok { color: #1E6E2E; } .eap-rod.atr { color: #B45A00; background: #FFE2B8; } .eap-rod.crit { color: #fff; background: #D93025; }
+.eap-bt { width: 16px; height: 16px; padding: 0; min-height: 0; margin: 4px 0 0; border: 1.5px solid #2B2B2B; border-radius: 0; background: #fff; color: #1B1B1B; font: 700 13px/12px system-ui, sans-serif; cursor: pointer; display: block; }
+.eap-raiz > .eap-bt { margin: 4px auto 0; }
+/* Nível 1: lado a lado, ligados por cima (como no modelo) */
+.eap-h { display: flex; justify-content: center; margin: 0; padding: 18px 0 0; list-style: none; position: relative; }
+.eap-h::before { content: ""; position: absolute; top: 0; left: 50%; height: 18px; border-left: 2px solid #2B2B2B; }
+.eap-h > li { position: relative; padding: 18px 12px 0; }
+.eap-h > li::before, .eap-h > li::after { content: ""; position: absolute; top: 0; width: 50%; height: 18px; border-top: 2px solid #2B2B2B; }
+.eap-h > li::before { right: 50%; } .eap-h > li::after { left: 50%; border-left: 2px solid #2B2B2B; }
+.eap-h > li:first-child::before, .eap-h > li:last-child::after { border-top: 0; } .eap-h > li:only-child::before { display: none; }
+.eap-h > li:first-child::after { border-radius: 0; } .eap-h > li:only-child { padding-top: 18px; }
+.eap-no > .eap-bt { margin-left: 6px; }
+/* Níveis de baixo: em pé, à direita da linha guia */
+.eap-v { list-style: none; margin: 0 0 0 14px; padding: 0; }
+.eap-v > li { position: relative; padding: 10px 0 0 22px; }
+.eap-v > li::before { content: ""; position: absolute; left: 0; top: 0; bottom: 0; border-left: 2px solid #2B2B2B; }
+.eap-v > li:last-child::before { bottom: auto; height: 58px; }
+.eap-v > li::after { content: ""; position: absolute; left: 0; top: 58px; width: 22px; border-top: 2px solid #2B2B2B; }
+:root[data-theme="dark"] .eap-h::before, :root[data-theme="dark"] .eap-h > li::before, :root[data-theme="dark"] .eap-h > li::after,
+:root[data-theme="dark"] .eap-v > li::before, :root[data-theme="dark"] .eap-v > li::after { border-color: #C9CED8; }
+
+/* ---- Plano de ação do cronograma */
+.cron-ac-resumo { margin: 4px 4px 10px; font-size: 14px; } .cron-ac-resumo .ruim { color: #D93025; } .cron-ac-resumo .bom { color: #1E8E3E; }
+.cron-ac-tab td { white-space: nowrap; } .cron-ac-tab td.cron-oque { white-space: normal; min-width: 240px; } .cron-ac-tab td.cron-oque small { display: block; color: var(--muted); }
+.cron-sem { display: inline-block; padding: 1px 9px; border-radius: 99px; background: #FDECEA; color: #B3261E; font-size: 12px; font-weight: 700; }
+.cron-mais { padding: 3px 10px; min-height: 0; font-size: 12.5px; }
+
+/* ---- Gráficos do painel no estilo de relatório (barras e área empilhadas) */
+.mk-cartao h3 { margin: 0 0 10px; font-size: 15px; font-weight: 400; } .mk-cartao h3 b { font-weight: 700; } .mk-cartao h3 span { color: var(--muted); }
+.mk-svg { display: block; max-width: 100%; height: auto; color: var(--text); font-family: inherit; }
+.mk-rol { overflow-x: auto; }
+.mk-rol .mk-svg { max-width: none; } /* tamanho real: rola de lado em vez de encolher e encavalar os nomes */
+/* Espaço entre os gráficos do Painel do Cronograma (pedido do MARLON, 01/12/2026). */
+.mk-duas, .mk-duas ~ .mk-cartao { margin-top: 24px; }
+.mk-duas { gap: 24px; }
+.mk-cartao { padding: 18px 20px; }
+.mk-tc { font-size: 11.5px; text-anchor: middle; fill: currentColor; } .mk-mudo { fill: var(--muted); font-size: 10.5px; }
+.mk-ax { font-size: 11px; fill: var(--muted); }
+.mk-leg { display: flex; flex-wrap: wrap; gap: 4px 16px; margin-top: 8px; font-size: 12px; }
+.mk-leg span { display: inline-flex; align-items: center; gap: 6px; } .mk-leg i { width: 11px; height: 11px; display: inline-block; flex: none; }
+.cp-atraso-txt { font-size: 12px; font-weight: 700; fill: #D93025; }
+/* O Compromissos também usa .cp-cab e .cp-barra (calendário): dentro do painel do cronograma vale o desenho daqui. */
+.cp-painel .cp-cab { display: flex; grid-template-columns: none; }
+.cp-painel .cp-cab span { padding: 0; font-size: 13px; font-weight: 400; text-transform: none; letter-spacing: 0; border: 0; }
+.cp-painel .cp-barra { display: grid; flex-wrap: nowrap; padding: 4px 0; margin: 0; }
+.cron-ac-tab td.cron-atv { white-space: normal; min-width: 340px; }
+.cron-ac-tab td.cron-atv > b { font-weight: 600; }
+.cron-cam { display: flex; flex-wrap: wrap; align-items: center; gap: 2px 4px; font-size: 11.5px; line-height: 1.35; color: var(--muted); margin-bottom: 2px; }
+.cron-cam span { background: rgba(120,135,160,.14); border-radius: 4px; padding: 0 5px; }
+.cron-cam i { font-style: normal; opacity: .6; }
+/* Topo compacto do Cronograma e do Plano de ação Cron. (pedido do MARLON, 01/12/2026): mais área para o Gantt e as tabelas. */
+.cron-ctl { gap: 6px 8px; margin-bottom: 6px; align-items: center; flex-wrap: wrap; }
+.cron-ctl .segmentado button { padding: 4px 12px; min-height: 30px; font-size: 13px; }
+.cron-ctl .chip-filtro { padding: 2px 4px 2px 10px; gap: 6px; font-size: 13px; min-height: 0; }
+.cron-ctl .chip-filtro select { height: 28px; min-height: 0; padding: 0 24px 0 8px; font-size: 13px; max-width: 220px; }
+.cron-ctl input.pesquisa { height: 32px; min-height: 0; padding: 4px 14px; font-size: 13px; flex: 1 1 220px; max-width: 420px; }
+.cron-ctl .link { font-size: 13px; }
+.cron-ctl .legenda { font-size: 12px; gap: 4px 12px; }
+.cron-ctl .cron-ac-resumo { margin: 0 0 0 6px; font-size: 13px; }
+#conteudo .g6 { max-height: calc(100vh - 175px); }
+.wla-tab-box:has(.cron-ac-tab) .wla-rolagem, .wla-tab-box:has(.tab-cron) .wla-rolagem { max-height: calc(100vh - 190px); }
+.wla-tab-box:has(.cron-ac-tab), .wla-tab-box:has(.tab-cron) { padding: 6px 8px; }
+/* EAP: arrastar para mover; o desenho não corta mais as caixas da esquerda quando é mais largo que a tela. */
+.eap-rolagem { max-height: calc(100vh - 190px); cursor: grab; user-select: none; }
+.eap-rolagem.arrastando { cursor: grabbing; }
+.eap-raiz { width: max-content; min-width: 100%; }
+.eap-h { justify-content: safe center; }
+.cron-ctl .cron-bt-cols { height: 34px; min-height: 0; padding: 0 14px; font-size: 13.5px; flex: none; }
+/* Ajustar a largura das colunas do Cronograma arrastando a borda do cabeçalho (pedido do MARLON, 01/12/2026). */
+.g6-cab .g6-cels > span { position: relative; overflow: visible; }
+.cron-th { position: sticky; }
+.tab-cron td { overflow: hidden; text-overflow: ellipsis; }
+.cron-redim { position: absolute; top: 0; right: -4px; width: 9px; height: 100%; cursor: col-resize; z-index: 4; touch-action: none; }
+.cron-redim::after { content: ""; position: absolute; top: 25%; bottom: 25%; left: 4px; width: 2px; border-radius: 1px; background: var(--line); }
+.cron-redim:hover::after { background: #1762FD; }
+.cron-th .cron-redim::after { background: rgba(255, 255, 255, .45); } .cron-th .cron-redim:hover::after { background: #fff; }
+/* Linhas de coluna na grade do Gantt (pedido MARLON 01/12). */
+.g6-cels > span + span { border-left: 1px solid color-mix(in srgb, var(--line) 85%, transparent); }
+.g6-cels > span { align-self: stretch; }
+
+/* Curva de quantidades por disciplina (Painel do Cronograma, pedido do MARLON, 09/12/2026) */
+.cp-qt .cp-qt-ctl { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+.cp-qt-item { border-top: 1px solid var(--borda, #E3E6EB); padding: 10px 0 6px; }
+.cp-qt-item header { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin-bottom: 6px; position: static; }
+.cp-qt-item header > b { font-size: 15px; }
+.cp-qt-disc { font-size: 11px; font-weight: 700; letter-spacing: .04em; color: #fff; background: var(--marca); border-radius: 4px; padding: 2px 6px; }
+.cp-qt-kpi { font-size: 12.5px; color: var(--texto-2, #5F6673); }
+.cp-qt-kpi b { color: var(--texto, var(--marca)); }
+.cp-qt-a b { color: #1762FD; }
+.cp-qt-corpo { display: grid; grid-template-columns: minmax(0, 1fr); gap: 8px; } /* curva em cima da tabela */
+.cp-qt-svg { width: 100%; height: auto; display: block; }
+.cp-qt-tab { overflow-x: auto; }
+.cp-qt-tab table { border-collapse: collapse; width: 100%; font-size: 12.5px; }
+.cp-qt-tab th, .cp-qt-tab td { border: 1px solid var(--borda, #E3E6EB); padding: 3px 6px; text-align: right; white-space: nowrap; }
+.cp-qt-tab th { background: var(--marca); color: #fff; font-weight: 600; }
+.cp-qt-tab th small { display: block; font-weight: 400; opacity: .8; font-size: 10.5px; }
+.cp-qt-tab td:first-child, .cp-qt-tab th:first-child { text-align: left; }
+.cp-qt-tab td:first-child i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; vertical-align: -1px; }
+.cp-qt-tab th.cp-qt-pass { background: #4A5468; }
+.cp-qt-tab th.cp-qt-prox { background: #1762FD; }
+.cp-qt-tab td.cp-qt-prox { background: rgba(23, 98, 253, .08); font-weight: 700; }
+@media (max-width: 900px) { .cp-qt-corpo { grid-template-columns: minmax(0, 1fr); } }
+.cp-aviso-curva { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px; margin: 0 0 10px; padding: 10px 14px; border-radius: 8px; background: #FFF4E5; color: #6B3E00; font-size: 13.5px; }
+.cp-aviso-curva button { margin-left: auto; }
+/* Uma curva por disciplina com todas as montagens (MARLON, 09/12/2026) */
+.cp-qt-item header .cp-qt-disc { font-size: 12.5px; padding: 3px 8px; }
+.cp-qt-chip { font-size: 12.5px; color: var(--texto-2, #5F6673); }
+.cp-qt-chip > i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 5px; vertical-align: -1px; }
+.cp-qt-chip > b { color: var(--texto, var(--marca)); }
+.cp-qt-tab td.cp-qt-mont { text-align: left; font-weight: 600; white-space: normal; min-width: 150px; vertical-align: middle; }
+.cp-qt-tab td.cp-qt-mont i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 6px; }
+.cp-qt-tab td.cp-qt-mont small { display: block; font-weight: 400; color: var(--texto-2, #5F6673); }
+.cp-qt-tab tr.cp-qt-sep td { border-top: 2px solid #9AA3B2; }
+.cp-qt-tab td:nth-child(2) { text-align: left; }
+.cp-qt-tab tr:not(.cp-qt-sep) td:first-child { text-align: left; }
+.cp-qt-leg { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 11.5px; color: var(--texto-2, #5F6673); margin-top: 2px; }
+.cp-qt-leg i { display: inline-block; width: 18px; height: 0; margin-right: 5px; vertical-align: middle; border-top: 2px solid #5F6673; }
+.cp-qt-leg i.tr { border-top-style: dashed; opacity: .6; } .cp-qt-leg i.gr { border-top-width: 4px; }
+.cp-qt-tab th.cp-qt-f1, .cp-qt-tab td.cp-qt-f1 { position: sticky; left: 0; z-index: 2; min-width: 190px; max-width: 190px; background: var(--surface, #fff); }
+.cp-qt-tab th.cp-qt-f2, .cp-qt-tab td.cp-qt-f2 { position: sticky; left: 190px; z-index: 2; min-width: 80px; background: var(--surface, #fff); box-shadow: 1px 0 0 var(--borda, #E3E6EB); }
+.cp-qt-tab th.cp-qt-f1, .cp-qt-tab th.cp-qt-f2 { background: var(--marca); }
+.cp-qt-tab td.cp-qt-prox.cp-qt-f2 { background: var(--surface, #fff); }
+/* Linhas no modelo do Excel: previsto azul, real vermelho-escuro, acumulados em negrito (MARLON, 09/12/2026) */
+.cp-qt-tab tr.cp-qt-pv td { color: #1762FD; }
+.cp-qt-tab tr.cp-qt-rl td { color: #A31515; }
+.cp-qt-tab tr.cp-qt-ac td { font-weight: 700; }
+.cp-qt-tab tr.cp-qt-tot td.cp-qt-f1, .cp-qt-tab tr.cp-qt-tot ~ tr td.cp-qt-f1 { background: #F1F4F9; }
+.cp-qt-tab td.cp-qt-f1 { white-space: nowrap; min-width: 260px; max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.cp-qt-tab th.cp-qt-f1 { min-width: 260px; max-width: 260px; }
+.cp-qt-tab td.cp-qt-f1 small { color: var(--texto-2, #5F6673); font-weight: 400; }
+/* Caixa de informações dos gráficos ao passar o mouse, estilo Power BI (MARLON, 09/12/2026) */
+#dicaGraf { position: fixed; z-index: 9999; display: none; pointer-events: none; min-width: 240px; max-width: 460px; padding: 10px 12px; border-radius: 8px;
+  background: #fff; color: var(--marca); font-size: 12.5px; line-height: 1.35; box-shadow: 0 6px 24px rgba(15, 23, 42, .18); border: 1px solid #E3E6EB; }
+#dicaGraf > b { display: block; margin-bottom: 6px; font-size: 13px; }
+#dicaGraf > div { display: grid; grid-template-columns: 10px minmax(0, 1fr) auto; gap: 8px; align-items: center; padding: 2px 0; }
+#dicaGraf > div i { width: 10px; height: 10px; border-radius: 50%; }
+#dicaGraf > div em { font-style: normal; font-weight: 700; text-align: right; white-space: nowrap; }
+#dicaGraf > div span { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+/* Tabela do Cronograma: seleção e colagem como no Excel (16/12/2026) */
+.tab-cron td.cron-ed { cursor: cell; user-select: none; }
+.tab-cron td.cron-ed:focus { outline: none; }
+.tab-cron td.cron-fx { --t: 0; --b: 0; --l: 0; --r: 0; background: rgba(12, 147, 136, .16) !important;
+  box-shadow: inset 0 calc(var(--t) * 2px) 0 #0C9388, inset 0 calc(var(--b) * -2px) 0 #0C9388, inset calc(var(--l) * 2px) 0 0 #0C9388, inset calc(var(--r) * -2px) 0 0 #0C9388; }
+.tab-cron td.fx-t { --t: 1; } .tab-cron td.fx-b { --b: 1; } .tab-cron td.fx-l { --l: 1; } .tab-cron td.fx-r { --r: 1; }
+.tab-cron td.cron-ed.cron-sel { background: #fff !important; }

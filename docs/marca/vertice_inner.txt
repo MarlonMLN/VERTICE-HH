@@ -1,0 +1,1 @@
+<rect x="24.0" y="73" width="60" height="9" rx="4.5" fill="#73CDCB"/><rect x="31.0" y="60" width="46" height="9" rx="4.5" fill="#A26DCC"/><rect x="38.0" y="47" width="32" height="9" rx="4.5" fill="#FF9FBF"/><path d="M54 22 L64 38 H44 Z" fill="#FF5D92" stroke="#FF5D92" stroke-width="3" stroke-linejoin="round"/>

@@ -1,0 +1,64 @@
+/* Qualidade: Controle de STI, Controle de RNC e Relatórios da Qualidade. Classes com prefixo ql-. */
+.ql-kpi { border: 0; text-align: left; cursor: pointer; font: inherit; color: inherit; }
+.ql-kpi.sel { box-shadow: 0 0 0 2px var(--kc), var(--e1); }
+.ql-filtros { flex-wrap: wrap; }
+.ql-filtros .bt-sec.ativo { background: var(--primary-soft); }
+.ql-tab td { white-space: normal; vertical-align: top; }
+.ql-tab td.mono { white-space: nowrap; }
+.ql-tab .ql-desc { min-width: 240px; max-width: 420px; }
+.ql-tab .ql-desc small { display: block; color: var(--muted); font-size: 11.5px; }
+.ql-lin { cursor: pointer; } .ql-lin:hover td { background: var(--primary-soft); }
+.ql-fotos { white-space: nowrap; } .ql-fotos img { width: 34px; height: 34px; object-fit: cover; border-radius: 6px; margin-right: 3px; vertical-align: middle; background: var(--line); }
+.ql-fotos small { color: var(--muted); }
+.ql-form { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 8px 12px; }
+.ql-form label { display: grid; gap: 3px; font-size: 12.5px; color: var(--muted); }
+.ql-form .ql-larga { grid-column: 1 / -1; }
+.ql-form textarea { resize: vertical; font: inherit; }
+.ql-dica { font-size: 12.5px; margin: 8px 0 0; }
+.ql-anx-grupo { margin-bottom: 10px; }
+.ql-anx-cab { display: flex; align-items: center; gap: 6px; margin-bottom: 6px; } .ql-anx-cab .espaco { flex: 1; }
+.ql-anx-cab .bt-sec { padding: 5px 10px; font-size: 13px; }
+.ql-anx { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 8px; min-height: 54px; padding: 8px; border: 1px dashed var(--line); border-radius: 10px; }
+.ql-anx.sobre { border-color: var(--primary); background: var(--primary-soft); }
+.ql-anx > .mudo { grid-column: 1 / -1; align-self: center; font-size: 13px; }
+.ql-anx-it { display: grid; gap: 4px; position: relative; }
+.ql-anx-it .bt-ic { position: absolute; top: 4px; right: 4px; width: 26px; height: 26px; background: rgba(255,255,255,.9); border-radius: 50%; font-size: 12px; }
+.ql-anx-mini { height: 110px; border: 1px solid var(--line); border-radius: 8px; overflow: hidden; padding: 0; background: #EEF1F6; display: grid; place-items: center; cursor: pointer; }
+.ql-anx-mini img { width: 100%; height: 100%; object-fit: cover; }
+.ql-anx-mini span { font-weight: 800; color: var(--marca); font-size: 18px; }
+.ql-anx-it input { padding: 5px 8px; font-size: 12.5px; min-height: 0; height: 30px; }
+.ql-anx-it small { font-size: 11px; }
+.ql-rodape-form { display: flex; gap: 14px; flex-wrap: wrap; margin-top: 8px; }
+.ql-rel { display: grid; grid-template-columns: 280px 1fr; gap: 12px; align-items: start; }
+.ql-rel-op { display: grid; gap: 8px; padding: 14px; } .ql-rel-op label { display: grid; gap: 3px; font-size: 12.5px; color: var(--muted); }
+.ql-rel .wla-filtros { padding: 10px 12px; }
+.ql-tab td.c { text-align: center; }
+@media (max-width: 900px) { .ql-rel { grid-template-columns: 1fr; } }
+
+/* Biblioteca da Qualidade (biblioteca-qualidade.js): árvore de pastas com subpastas. Classes com prefixo qb-. */
+.qb-lado { max-height: calc(100dvh - 150px); overflow: auto; }
+.qb-no { display: flex; align-items: center; gap: 0; padding-left: calc(var(--n, 0) * 14px); }
+.qb-no .nf-pasta { flex: 1; min-width: 0; }
+.qb-seta { flex: 0 0 20px; width: 20px; height: 28px; border: 0; background: transparent; color: var(--muted); padding: 0; font-size: 12px; cursor: pointer; }
+.nf-pasta.qb-sobre { background: var(--primary-soft); box-shadow: inset 0 0 0 2px var(--primary); }
+.qb-cam { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.qb-cam .link { padding: 0; font: inherit; }
+.qb-tab tr[draggable="true"] { cursor: grab; }
+.qb-lin-pasta .nf-arq { font-weight: 700; }
+.qb-bts-pasta { display: inline-flex; gap: 6px; flex-wrap: wrap; }
+.qb-bts-pasta .bt-sec { padding: 5px 10px; font-size: 13px; min-height: 0; }
+.qb-tab td.c b { white-space: nowrap; }
+
+/* Tabela, versões e histórico de documentos da Biblioteca (vieram do antigo SESMT, retirado em 25/11/2026) */
+.sm-tab td.c { text-align: center; }
+.sm-bts { white-space: nowrap; }
+.sm-bts .bt-ic { width: 34px; height: 34px; font-size: 15px; }
+.sm-lista-arqs { max-height: 180px; overflow: auto; margin: 0 0 10px; padding-left: 18px; }
+.sm-vers { display: grid; gap: 6px; }
+.sm-ver { display: grid; grid-template-columns: 44px 1fr auto; gap: 10px; align-items: center; padding: 8px 10px; border: 1px solid var(--line); border-radius: 10px; }
+.sm-ver.atual { border-color: var(--primary); background: var(--primary-soft); }
+.sm-ver-bts { display: flex; gap: 6px; align-items: center; flex-wrap: wrap; justify-content: flex-end; }
+.sm-hist { margin: 0; padding-left: 18px; line-height: 1.6; color: var(--text); }
+@media (max-width: 700px) { .sm-ver { grid-template-columns: 36px 1fr; } .sm-ver-bts { grid-column: 1 / -1; justify-content: flex-start; } }
+.sm-tab td { white-space: normal; } .sm-tab td.sm-bts { white-space: nowrap; }
+.sm-tab .sup-desc { min-width: 200px; }

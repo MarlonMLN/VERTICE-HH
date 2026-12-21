@@ -1,0 +1,74 @@
+/* Início: tudo na largura do banner do topo (pedido do MARLON, 15/12/2026). */
+/* ===================== Início: apresentação do VÉRTICE em zigue-zague (pedido do MARLON, 21/11/2026) =====================
+   Texto à esquerda e imagem à direita; na seção seguinte, o contrário. Sem faixas coloridas; cores da marca. */
+.ini-zz-cab { width: 100%; margin: 14px auto 0; text-align: center; }
+.ini-zz-sobre { display: inline-block; font-size: 13px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; color: var(--primary); }
+.ini-zz-cab p { margin: 6px 0 0; color: var(--muted); font-size: 15px; }
+.ini-zz-lista-sec { display: flex; flex-direction: column; gap: clamp(40px, 6vw, 88px); width: 100%; margin: 18px auto 24px; }
+.ini-zz { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); align-items: center; gap: clamp(28px, 5vw, 72px); }
+.ini-zz.inv { grid-template-columns: minmax(0, 6fr) minmax(0, 5fr); }
+.ini-zz.inv .ini-zz-txt { order: 2; } .ini-zz.inv .ini-zz-img { order: 1; }
+.ini-zz-txt { display: flex; flex-direction: column; align-items: flex-start; gap: 14px; min-width: 0; }
+.ini-zz-selo { display: inline-flex; align-items: center; gap: 10px; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+.ini-zz-selo b { display: grid; place-items: center; width: 30px; height: 30px; border-radius: 8px; background: var(--marca); color: #fff; font-size: 12px; letter-spacing: 0; }
+.ini-zz-txt h2 { margin: 0; font-size: clamp(24px, 2.3vw, 34px); line-height: 1.18; font-weight: 800; letter-spacing: -.015em; color: var(--text); }
+.ini-zz-txt p { margin: 0; font-size: 16px; line-height: 1.65; color: var(--muted); max-width: 520px; }
+.ini-zz-lista { list-style: none; margin: 2px 0 0; padding: 0; display: flex; flex-direction: column; gap: 10px; }
+.ini-zz-lista li { display: flex; align-items: center; gap: 10px; font-size: 15px; font-weight: 500; color: var(--text); }
+.ini-zz-lista i { display: grid; place-items: center; width: 22px; height: 22px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); flex: none; }
+.ini-zz-lista svg { width: 14px; height: 14px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; }
+.ini-zz-st { font-size: 14px; color: var(--muted); } .ini-zz-st em { font-style: normal; font-weight: 700; color: var(--text); }
+.ini-zz-bt { display: inline-flex; align-items: center; gap: 8px; margin-top: 6px; padding: 11px 20px; border-radius: 8px; }
+.ini-zz-bt svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+.ini-zz-ferr { display: flex; flex-wrap: wrap; gap: 8px; }
+.ini-zz-chip { display: inline-flex; align-items: center; gap: 8px; padding: 7px 14px 7px 8px; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 14px; font-weight: 600; }
+.ini-zz-chip i { display: grid; place-items: center; width: 26px; height: 26px; border-radius: 50%; background: var(--primary-soft); color: var(--primary); }
+.ini-zz-chip svg { width: 15px; height: 15px; fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.ini-zz-chip:hover:not(:disabled) { border-color: var(--primary); background: var(--surface); }
+.ini-zz-img { margin: 0; min-width: 0; border-radius: 18px; overflow: hidden; background: #0A2A7A; box-shadow: 0 18px 44px rgba(10, 36, 110, .22), 0 2px 6px rgba(17, 17, 17, .08); line-height: 0; }
+.ini-zz-img img { width: 100%; aspect-ratio: 16 / 11; object-fit: cover; object-position: left top; display: block; }
+@media (prefers-color-scheme: dark) { :root:not([data-tema="claro"]) .ini-zz-selo b { background: #2C3A5E; } :root:not([data-tema="claro"]) .ini-zz-img { box-shadow: 0 18px 44px rgba(0, 0, 0, .45); } }
+:root[data-tema="escuro"] .ini-zz-selo b { background: #2C3A5E; } :root[data-tema="escuro"] .ini-zz-img { box-shadow: 0 18px 44px rgba(0, 0, 0, .45); }
+@media (max-width: 1000px) {
+  .ini-zz, .ini-zz.inv { grid-template-columns: minmax(0, 1fr); gap: 20px; }
+  .ini-zz .ini-zz-img, .ini-zz.inv .ini-zz-img { order: 1; } .ini-zz .ini-zz-txt, .ini-zz.inv .ini-zz-txt { order: 2; }
+}
+
+/* ===================== Treinamentos em vídeo (pedido do MARLON, 10/12/2026) =====================
+   Cartões com a miniatura do YouTube, a ferramenta e o título. Sem faixas coloridas e sem sombra preta. */
+.trein { width: 100%; margin: 18px auto 6px; display: flex; flex-direction: column; gap: 14px; }
+.trein-cab { display: flex; align-items: flex-end; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.trein-cab h2 { margin: 0; font-size: 28px; font-weight: 700; letter-spacing: -.01em; color: var(--text); }
+.trein-cab p { margin: 4px 0 0; color: var(--muted); font-size: 15px; }
+.trein-filtro { display: flex; flex-wrap: wrap; gap: 8px; }
+.trein-filtro button { padding: 6px 14px; min-height: 0; border: 1px solid var(--line); border-radius: 999px; background: var(--surface); color: var(--text); font-size: 13.5px; font-weight: 600; box-shadow: none; }
+.trein-filtro button:hover { border-color: var(--primary); background: var(--surface); }
+.trein-filtro button.ativo { background: var(--primary); border-color: var(--primary); color: var(--on-primary); }
+.trein-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)); gap: 18px; }
+.trein-card { position: relative; display: flex; flex-direction: column; background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.trein-card:hover { border-color: var(--primary); }
+.trein-mini { position: relative; display: block; width: 100%; padding: 0; margin: 0; border: 0; border-radius: 0; background: #0A2A7A; box-shadow: none; line-height: 0; cursor: pointer; min-height: 0; }
+.trein-mini img { width: 100%; aspect-ratio: 16 / 9; object-fit: cover; display: block; }
+.trein-play { position: absolute; left: 50%; top: 50%; width: 54px; height: 54px; margin: -27px 0 0 -27px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--marca) 90%, transparent); color: #fff; transition: transform .15s; }
+.trein-play svg { width: 26px; height: 26px; fill: currentColor; margin-left: 3px; }
+.trein-mini:hover .trein-play { transform: scale(1.08); }
+.trein-txt { display: flex; flex-direction: column; gap: 4px; padding: 12px 14px 14px; }
+.trein-ferr { font-size: 12px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--primary); }
+.trein-tit { padding: 0; margin: 0; border: 0; background: none; box-shadow: none; min-height: 0; text-align: left; color: var(--text); font-size: 15.5px; font-weight: 600; line-height: 1.35; cursor: pointer; }
+.trein-tit:hover { color: var(--primary); background: none; }
+.trein-acoes { display: flex; justify-content: flex-end; gap: 2px; padding: 0 8px 8px; margin-top: auto; }
+.trein-acoes .bt-ic { width: 34px; height: 34px; font-size: 15px; }
+.trein-vazio { display: flex; flex-direction: column; gap: 6px; padding: 22px 24px; border: 1px dashed var(--border); border-radius: 14px; background: var(--surface); color: var(--muted); font-size: 15px; line-height: 1.5; }
+.trein-vazio > b { color: var(--text); font-size: 16px; }
+.trein-previa { display: flex; align-items: center; gap: 12px; min-height: 0; margin: -4px 0 10px; } .trein-previa:empty { display: none; }
+.trein-previa img { width: 160px; aspect-ratio: 16 / 9; object-fit: cover; border-radius: 8px; }
+dialog.trein-dlg { width: min(1100px, 96vw); padding: 0; border: 0; border-radius: 14px; background: var(--surface); color: var(--text); overflow: hidden; box-shadow: 0 18px 44px rgba(10, 36, 110, .22); }
+dialog.trein-dlg::backdrop { background: rgba(10, 20, 50, .55); }
+.trein-dlg-cab { display: flex; align-items: center; gap: 12px; padding: 12px 12px 12px 20px; }
+.trein-dlg-cab > div { flex: 1; min-width: 0; }
+.trein-dlg-cab h3 { margin: 2px 0 0; font-size: 18px; font-weight: 700; }
+.trein-yt { color: var(--primary); font-weight: 600; font-size: 14px; text-decoration: none; white-space: nowrap; }
+.trein-yt:hover { text-decoration: underline; }
+.trein-video { position: relative; aspect-ratio: 16 / 9; background: #000; }
+.trein-video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; }
+@media (max-width: 600px) { .trein-cab h2 { font-size: 24px; } .trein-grade { grid-template-columns: minmax(0, 1fr); } }

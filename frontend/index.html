@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VÉRTICE HH</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<!-- App no PC (Edge/Chrome › Instalar VÉRTICE) que funciona sem internet: manifest + sw.js + nucleo/offline.js (10/12/2026). -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#192575">
+<link rel="apple-touch-icon" href="img/app-192.png">
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.49.4/dist/umd/supabase.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.8.2/jspdf.plugin.autotable.min.js" defer></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="nucleo/estilos.css">
+<link rel="stylesheet" href="nucleo/barra-lateral.css">
+<link rel="stylesheet" href="nucleo/paleta-cores.css">
+<link rel="stylesheet" href="nucleo/menu-colunas.css">
+<link rel="stylesheet" href="nucleo/planilha-grade.css">
+<link rel="stylesheet" href="inicio/inicio.css">
+<link rel="stylesheet" href="ferramentas/6wla/6wla.css">
+<link rel="stylesheet" href="ferramentas/mapa-efetivo/mapa-efetivo.css">
+<link rel="stylesheet" href="ferramentas/suprimentos/suprimentos.css">
+<link rel="stylesheet" href="ferramentas/cronograma/cronograma.css">
+<link rel="stylesheet" href="ferramentas/sala-guerra/sala-guerra.css">
+<link rel="stylesheet" href="ferramentas/compromissos/compromissos.css">
+<link rel="stylesheet" href="ferramentas/memoria/memoria.css">
+<link rel="stylesheet" href="ferramentas/medicao/medicao.css">
+<link rel="stylesheet" href="ferramentas/caderno-projeto/caderno-projeto.css">
+<link rel="stylesheet" href="ferramentas/takeoff/takeoff.css">
+<link rel="stylesheet" href="ferramentas/ativos/ativos.css">
+<link rel="stylesheet" href="ferramentas/qualidade/qualidade.css">
+<link rel="stylesheet" href="ferramentas/relatorios/relatorios.css">
+<link rel="stylesheet" href="ferramentas/pull-planning/pull-planning.css">
+<link rel="stylesheet" href="ferramentas/produtividade/produtividade.css">
+<link rel="stylesheet" href="ferramentas/programacao/fmds.css">
+<link rel="stylesheet" href="ferramentas/hh/hh.css">
+<link rel="stylesheet" href="nucleo/tema-p6.css">
+<link rel="stylesheet" href="nucleo/tema-p6-telas.css">
+</head>
+<body>
+<div id="app"></div>
+<div id="apresentacao"></div>
+<dialog id="dlg" class="app"></dialog>
+<dialog id="visor"><div class="visor-barra"><span class="txt" id="visorTxt"></span>
+  <button id="vAnt" onclick="paginaVisor(-1)" title="Página anterior">‹</button><span class="zoom" id="vPag"></span><button id="vProx" onclick="paginaVisor(1)" title="Próxima página">›</button>
+  <button onclick="zoomVisor(1 / 1.25)" title="Diminuir">−</button><span class="zoom" id="vZoom">100%</span><button onclick="zoomVisor(1.25)" title="Aumentar">+</button>
+  <button onclick="ajustarVisor()">Ajustar</button><a id="visorLink" target="_blank" class="link">Nova aba</a><button class="primario" onclick="visor.close()">Fechar</button></div>
+  <div class="visor-area" id="visorArea"><img id="visorImg" alt="" draggable="false"></div></dialog>
+
+<script src="nucleo/variante.js"></script>
+<script src="nucleo/offline.js"></script>
+<script src="nucleo/tema-e-base.js"></script>
+<script src="nucleo/app-pc.js"></script>
+<script src="nucleo/modo-demonstracao.js"></script>
+<script src="nucleo/login.js"></script>
+<script src="nucleo/obras.js"></script>
+<script src="nucleo/gestao-saas.js"></script>
+<script src="nucleo/contas-e-acessos.js"></script>
+<script src="nucleo/permissoes.js"></script>
+<script src="nucleo/desempenho.js"></script>
+<script src="nucleo/semanas-sob-demanda.js"></script>
+<script src="nucleo/dados-servidor.js"></script>
+<script src="nucleo/menu-e-telas.js"></script>
+<script src="ferramentas/programacao/prog-x-real.js"></script>
+<script src="ferramentas/programacao/espelho-do-tablet.js"></script>
+<script src="ferramentas/programacao/dashboard.js"></script>
+<script src="ferramentas/programacao/tabela-kanban.js"></script>
+<script src="ferramentas/programacao/projetos-e-documentos.js"></script>
+<script src="ferramentas/programacao/marcar-projeto.js"></script>
+<script src="ferramentas/programacao/caderno-notas-relatorios.js"></script>
+<script src="ferramentas/programacao/cadastros-efetivo-configuracoes.js"></script>
+<script src="ferramentas/programacao/visualizador-e-exportacao.js"></script>
+<script src="ferramentas/programacao/semanal.js"></script>
+<script src="ferramentas/programacao/semanal-tela.js"></script>
+<script src="ferramentas/programacao/programacao-materiais.js"></script>
+<script src="nucleo/menus-avisos-dialogos.js"></script>
+<script src="nucleo/paleta-cores.js"></script>
+<script src="nucleo/menu-colunas.js"></script>
+<script src="nucleo/planilha-grade.js"></script>
+<script src="ferramentas/programacao/importacao-excel-pdf.js"></script>
+<script src="ferramentas/programacao/painel-ppc-apresentacao.js"></script>
+<script src="ferramentas/programacao/fmds.js"></script>
+<script src="ferramentas/cronograma/cronograma.js"></script>
+<script src="ferramentas/programacao/email-avanco.js"></script>
+<script src="inicio/informacoes-importantes.js"></script>
+<script src="ferramentas/milestones/marcos-entregas.js"></script>
+<script src="inicio/treinamentos.js"></script>
+<script src="inicio/inicio-ferramentas.js"></script>
+<script src="nucleo/barra-lateral.js"></script>
+<script src="ferramentas/6wla/6wla.js"></script>
+<script src="ferramentas/6wla/agrupar-6wla.js"></script>
+<script src="ferramentas/mapa-efetivo/mapa-efetivo.js"></script>
+<script src="ferramentas/6wla/exportar-6wla.js"></script>
+<script src="ferramentas/6wla/exportar-pdf-6wla.js"></script>
+<script src="ferramentas/6wla/interferencias-6wla.js"></script>
+<script src="ferramentas/suprimentos/suprimentos.js"></script>
+<script src="ferramentas/suprimentos/solicitacao-compras.js"></script>
+<script src="ferramentas/suprimentos/fluxo-compras.js"></script>
+<script src="ferramentas/cronograma/cronograma-painel.js"></script>
+<script src="ferramentas/cronograma/curva-cronograma.js"></script>
+<script src="ferramentas/cronograma/cronograma-6wla.js"></script>
+<script src="ferramentas/cronograma/colar-datas-cronograma.js"></script>
+<script src="ferramentas/suprimentos/notas-fiscais.js"></script>
+<script src="ferramentas/suprimentos/oin.js"></script>
+<script src="ferramentas/mapa-efetivo/organograma.js"></script>
+<script src="ferramentas/mapa-efetivo/arvore-equipes.js"></script>
+<script src="ferramentas/mapa-efetivo/efetivo-mapa.js"></script>
+<script src="ferramentas/mapa-efetivo/efetivo-planilha.js"></script>
+<script src="ferramentas/mapa-efetivo/efetivo-abas.js"></script>
+<script src="ferramentas/mapa-efetivo/mobilizacao.js"></script>
+<script src="ferramentas/sala-guerra/sala-guerra.js"></script>
+<script src="ferramentas/sala-guerra/sala-guerra-planilha.js"></script>
+<script src="ferramentas/compromissos/compromissos.js"></script>
+<script src="ferramentas/memoria/memoria.js"></script>
+<script src="ferramentas/memoria/memoria-editor.js"></script>
+<script src="ferramentas/medicao/medicao.js"></script>
+<script src="ferramentas/caderno-projeto/lista-cabos.js"></script>
+<script src="ferramentas/caderno-projeto/tags-no-pdf.js"></script>
+<script src="ferramentas/caderno-projeto/ocr-tags.js"></script>
+<script src="ferramentas/caderno-projeto/montagem-programacao.js"></script>
+<script src="ferramentas/caderno-projeto/caderno-unido.js"></script>
+<script src="ferramentas/takeoff/takeoff-importar.js"></script>
+<script src="ferramentas/takeoff/takeoff.js"></script>
+<script src="ferramentas/takeoff/takeoff-planilha.js"></script>
+<script src="ferramentas/takeoff/takeoff-avancos-cabos.js"></script>
+<script src="ferramentas/takeoff/takeoff-programar.js"></script>
+<script src="ferramentas/takeoff/takeoff-exportar.js"></script>
+<script src="ferramentas/takeoff/takeoff-pdf.js"></script>
+<script src="ferramentas/ativos/ativos-icones.js"></script>
+<script src="ferramentas/ativos/ativos.js"></script>
+<script src="ferramentas/ativos/ativos-mais.js"></script>
+<script src="ferramentas/ativos/ativos-acomp.js"></script>
+<script src="nucleo/arquivos-e-historico.js"></script>
+<script src="ferramentas/qualidade/qualidade.js"></script>
+<script src="ferramentas/qualidade/biblioteca-qualidade.js"></script>
+<script src="ferramentas/relatorios/relatorios.js"></script>
+<script src="ferramentas/relatorios/editor-laminas.js"></script>
+<script src="ferramentas/relatorios/exportar-relatorio.js"></script>
+<script src="ferramentas/relatorios/modelos-relatorio.js"></script>
+<script src="ferramentas/relatorios/dados-obra.js"></script>
+<script src="ferramentas/pull-planning/pull-planning.js"></script>
+<script src="ferramentas/produtividade/produtividade-base.js"></script>
+<script src="ferramentas/produtividade/indices-produtividade.js"></script>
+<script src="ferramentas/produtividade/indices-sugestao.js"></script>
+<script src="ferramentas/produtividade/produtividade-curvas.js"></script>
+<script src="ferramentas/produtividade/produtividade-telas.js"></script>
+<!-- VÉRTICE HH (21/12/2026): ferramenta HH, a primeira do Início. -->
+<script src="ferramentas/hh/hh.js"></script>
+<script src="ferramentas/hh/hh-controles.js"></script>
+<script src="ferramentas/hh/hh-mao-obra.js"></script>
+<script src="ferramentas/hh/hh-takeoff.js"></script>
+<script src="ferramentas/hh/hh-programacao.js"></script>
+<script src="nucleo/tema-p6.js"></script>
+<script src="nucleo/tema-p6-telas.js"></script>
+<script src="ferramentas/mapa-efetivo/efetivo-editar.js"></script>
+<script src="nucleo/iniciar.js"></script>
+</body>
+</html>

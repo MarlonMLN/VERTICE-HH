@@ -1,0 +1,15 @@
+/* Paleta de cores pronta (nucleo/paleta-cores.js) */
+.paleta-cores { position: fixed; inset: auto; margin: 0; z-index: 10000; width: 268px; padding: 10px 12px 12px; background: var(--surface, #fff); color: var(--text, #1b1b1b);
+  border: 1px solid var(--line, #D0D5DD); border-radius: 10px; box-shadow: 0 10px 30px rgba(15, 23, 42, .22); font-size: 12px; }
+.paleta-cores .pal-tit { font-weight: 600; color: var(--muted, #6B7280); margin: 8px 0 5px; } .paleta-cores .pal-tit:first-child { margin-top: 0; }
+.paleta-cores .pal-grade { display: grid; grid-template-columns: repeat(10, 20px); gap: 4px; }
+.paleta-cores .pal-tons { gap: 0 4px; margin-top: 4px; }
+.paleta-cores .pal-q { width: 20px; height: 20px; min-height: 0; padding: 0; border: 1px solid rgba(0, 0, 0, .18); border-radius: 3px; background: var(--c); cursor: pointer; box-shadow: none; }
+.paleta-cores .pal-tons .pal-q { border-radius: 0; border-top-width: 0; } .paleta-cores .pal-tons .pal-q:nth-child(-n+10) { border-top-width: 1px; }
+.paleta-cores .pal-q:hover, .paleta-cores .pal-q:focus-visible { outline: 2px solid #E65100; outline-offset: 1px; position: relative; z-index: 1; }
+.paleta-cores .pal-q.atual { outline: 2px solid var(--primary, #1762FD); outline-offset: 1px; position: relative; z-index: 1; }
+.paleta-cores .pal-rodape { display: flex; align-items: center; gap: 6px; margin-top: 12px; padding-top: 10px; border-top: 1px solid var(--line, #E3E7EE); }
+.paleta-cores .pal-amostra { width: 26px; height: 26px; flex: none; border-radius: 6px; border: 1px solid rgba(0, 0, 0, .2); background: var(--c); }
+.paleta-cores .pal-hex { width: 76px; min-height: 0; height: 28px; padding: 2px 6px; font: inherit; font-family: ui-monospace, monospace; text-transform: uppercase; }
+.paleta-cores .pal-hex.ruim { border-color: #C62828; }
+.paleta-cores .pal-ok { min-height: 0; height: 28px; padding: 0 10px; } .paleta-cores .pal-mais { margin-left: auto; padding: 0 2px; font-size: 12px; }

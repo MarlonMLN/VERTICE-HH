@@ -1,0 +1,72 @@
+/* VÉRTICE HH › ferramenta HH (prefixo hh-). Mesmo visual das outras ferramentas: só os blocos que não existiam. */
+.hh-kpi .v { font-size: 24px; }
+.hh-grade td.n, .hh-grade th.n { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.hh-grade td.c, .hh-grade th.c { text-align: center; white-space: nowrap; }
+.hh-grade td.bom { color: var(--ok); font-weight: 600; } .hh-grade td.ruim { color: var(--danger); font-weight: 600; }
+.hh-grade tfoot td, tr.hh-total td { position: sticky; bottom: 0; background: var(--primary-soft); font-weight: 700; border-top: 2px solid var(--marca); white-space: nowrap; }
+.hh-grade td.hh-to-nome { min-width: 260px; max-width: 420px; white-space: normal; }
+.hh-grade th.hh-fcol { background: color-mix(in srgb, var(--marca) 82%, #0C9388); }
+.hh-grade th.hh-fcol small { display: block; font-size: 10px; opacity: .75; font-weight: 400; }
+.hh-tab-curta { max-height: 320px; overflow: auto; margin-top: 8px; }
+/* Barra de avanço */
+.hh-barra { display: block; height: 8px; border-radius: 4px; background: var(--line); overflow: hidden; margin: 8px 0 6px; }
+.hh-barra i { display: block; height: 100%; background: #0C9388; border-radius: 4px; }
+.hh-barra.pequena { display: inline-block; width: 70px; height: 6px; margin: 0 6px 0 0; vertical-align: middle; }
+/* Curva (SVG) */
+.hh-curva { overflow-x: auto; }
+.hh-curva svg { width: 100%; height: auto; display: block; font: 11px "IBM Plex Sans", Inter, system-ui, sans-serif; fill: var(--muted); }
+.hh-curva .hh-gr { stroke: var(--line); stroke-width: 1; }
+/* Barras duplas previsto × real */
+.hh-duplas { display: grid; gap: 8px; }
+.hh-dupla { display: grid; grid-template-columns: minmax(120px, 34%) 1fr auto; gap: 10px; align-items: center; font-size: 13px; }
+.hh-dupla-rot { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.hh-dupla-barras { display: grid; gap: 2px; }
+.hh-dupla-barras i { display: block; height: 8px; border-radius: 3px; }
+.hh-dupla-val { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.hh-dupla-val small { color: var(--muted); font-weight: 400; margin-left: 3px; }
+.hh-dupla-val em { font-style: normal; margin-left: 6px; font-size: 12px; } .hh-neg { color: var(--danger); } .hh-pos { color: var(--ok); }
+/* Controles */
+.hh-ctrl-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; }
+.hh-ctrl-card, .hh-ctrl-mini { display: grid; gap: 4px; text-align: left; color: var(--text); border: 1px solid var(--line); background: var(--surface); font-weight: 400; cursor: pointer; }
+.hh-ctrl-card:hover:not(:disabled), .hh-ctrl-mini:hover:not(:disabled) { background: var(--surface); color: var(--text); border-color: var(--marca); box-shadow: var(--e2); }
+.hh-ctrl-card b { font-size: 17px; color: var(--marca); }
+.hh-ctrl-mod { font-size: 11px; text-transform: uppercase; letter-spacing: .06em; color: var(--muted); }
+.hh-ctrl-nums { font-size: 13px; color: var(--muted); } .hh-ctrl-nums b { color: var(--text); font-size: 15px; }
+.hh-ctrl-minis { display: grid; gap: 10px; }
+.hh-ctrl-mini { padding: 12px 14px; font-size: 13px; }
+.hh-ctrl-mini b { color: var(--marca); }
+.hh-campos { display: grid; gap: 12px; }
+.hh-campos-topo { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+.hh-campos-topo label { display: grid; gap: 4px; font-size: 12px; color: var(--muted); font-weight: 500; }
+.hh-campos-tab input:not([type=checkbox]), .hh-campos-tab select { width: 100%; min-height: 32px; padding: 4px 8px; }
+.hh-campos-tab td.c { text-align: center; }
+.hh-campos-bt { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; } .hh-campos-bt .espaco, .hh-sem-nav .espaco { flex: 1; }
+.hh-check { display: flex; gap: 8px; align-items: center; font-size: 14px; }
+.hh-jornada { display: grid; grid-template-columns: repeat(7, 1fr); gap: 6px; }
+.hh-jornada label { display: grid; gap: 2px; font-size: 12px; color: var(--muted); }
+.hh-jornada input { min-width: 0; padding: 6px; text-align: center; }
+.hh-2col { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+/* Mão de obra: equipes por líder */
+.hh-lider-grade { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 16px; margin-top: 16px; }
+.hh-lider { display: grid; gap: 8px; align-content: start; }
+.hh-lider-cab { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; } .hh-lider-cab b { color: var(--marca); font-size: 16px; } .hh-lider-cab span { color: var(--muted); font-size: 13px; }
+.hh-lider-funcs { display: flex; flex-wrap: wrap; gap: 6px; } .hh-lider-funcs span { background: var(--primary-soft); border-radius: 999px; padding: 2px 10px; font-size: 12px; }
+/* Histograma */
+.hh-hist-rol { overflow-x: auto; } .hh-hist-rol .gl-cols { min-width: max-content; }
+.hh-real { color: #0C9388; font-weight: 700; }
+/* Programação */
+.hh-sem-nav { align-items: center; } .hh-sem-nav > b { font-size: 18px; color: var(--marca); }
+.hh-equipe { display: grid; gap: 10px; margin-top: 16px; }
+.hh-equipe-cab { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; }
+.hh-equipe-cab b { font-size: 17px; color: var(--marca); margin-right: 10px; } .hh-equipe-cab p { margin: 4px 0 0; font-size: 13px; }
+.hh-equipe-at span { display: inline-block; background: var(--primary-soft); border-radius: 999px; padding: 1px 10px; margin: 2px 4px 0 0; font-size: 12px; }
+.hh-equipe-tot { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; font-size: 13px; color: var(--muted); } .hh-equipe-tot b { color: var(--text); }
+.hh-equipe-bt { display: flex; gap: 8px; } .hh-equipe-bt .bt-sec, .hh-sem-nav .bt-sec, .hh-sem-nav .primario { min-height: 36px; padding: 0 14px; }
+.hh-apr td.c { padding: 3px; }
+.hh-apr input.hh-h { width: 54px; min-height: 30px; padding: 3px 4px; text-align: center; font-variant-numeric: tabular-nums; }
+.hh-apr td.hh-lanc input { border-color: #0C9388; } .hh-apr td.hh-falta input { border-color: var(--danger); color: var(--danger); font-weight: 600; }
+.hh-apr td.hh-fut input { background: var(--bg); }
+.hh-dup { color: var(--warn); cursor: help; }
+.hh-ativ-lista { display: grid; gap: 4px; max-height: 280px; overflow: auto; border: 1px solid var(--line); border-radius: var(--r-s); padding: 8px; }
+.hh-membros { max-height: 46vh; }
+@media (max-width: 700px) { .hh-2col, .hh-jornada { grid-template-columns: 1fr 1fr; } .hh-dupla { grid-template-columns: 1fr auto; } .hh-dupla-barras { grid-column: 1 / -1; } }

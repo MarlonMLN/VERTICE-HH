@@ -1,0 +1,20 @@
+/* Grade estilo Excel reaproveitável (planilha-grade.js): Ações Sala de Guerra, Take Off › Itens. */
+.pg-modo button { min-height: 38px; padding: 0 14px; }
+table.pg-grade { border-collapse: separate; border-spacing: 0; user-select: none; }
+table.pg-grade td { height: 30px; padding: 2px 8px; border-right: 1px solid #E3E6EC; border-bottom: 1px solid #E3E6EC; cursor: cell; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 380px; vertical-align: middle; }
+table.pg-grade td small { display: none; }
+table.pg-grade td.pg-calc { background: #F7F8FA; color: #3C4048; }
+table.pg-grade td.pg-sel { background: #C9D6FF !important; }
+table.pg-grade td.pg-ativa { background: #fff !important; outline: 2px solid var(--marca); outline-offset: -2px; }
+table.pg-grade td.pg-editando { padding: 0; outline: 2px solid var(--marca); outline-offset: -2px; overflow: visible; }
+table.pg-grade td input.pg-ed { width: 100%; height: 100%; min-height: 28px; border: 0; border-radius: 0; padding: 2px 8px; font: inherit; background: #fff; box-shadow: none; outline: none; }
+table.pg-grade tr.pg-novo td { background: #FAFBFD; }
+table.pg-grade tr.pg-mais td { cursor: default; background: #fff; padding: 8px; }
+table.pg-grade tbody tr:hover td { filter: none; }
+.pg-ctx { display: block; position: fixed; z-index: 50; min-width: 300px; }
+.pg-moldura-sel, .pg-moldura-cp { position: absolute; pointer-events: none; z-index: 1; box-sizing: border-box; }
+.pg-moldura-sel { border: 2px solid var(--marca); box-shadow: 0 0 0 1px #fff inset; }
+.pg-moldura-cp { margin: -1px; }
+.pg-moldura-cp svg { display: block; overflow: visible; }
+.pg-moldura-cp rect { fill: none; stroke: var(--marca); stroke-width: 2.5; stroke-dasharray: 6 4; animation: pg-formigas .6s linear infinite; }
+@keyframes pg-formigas { to { stroke-dashoffset: -10; } }

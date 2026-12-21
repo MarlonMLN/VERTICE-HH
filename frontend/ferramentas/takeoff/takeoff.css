@@ -1,0 +1,89 @@
+/* Take Off (frontend/ferramentas/takeoff/takeoff.js): classes com o prefixo to- */
+.to-vazio { padding: 22px 24px; max-width: 760px; } .to-vazio h3 { margin: 0 0 8px; } .to-vazio p { line-height: 1.5; }
+.to-info { margin: -4px 0 12px; font-size: 12.5px; }
+.to-pqs { display: grid; grid-template-columns: repeat(auto-fill, minmax(340px, 1fr)); gap: 14px; }
+.to-pqc { padding: 14px 16px; cursor: pointer; display: flex; flex-direction: column; gap: 8px; transition: box-shadow .15s, transform .15s; }
+.to-pqc:hover { box-shadow: 0 6px 18px rgba(31, 42, 68, .14); transform: translateY(-1px); }
+.to-pqc-topo { display: flex; align-items: center; gap: 10px; } .to-pqc-topo > div { flex: 1; min-width: 0; } .to-pqc-topo b { display: block; font-size: 15px; }
+.to-pqc-topo small { color: var(--muted); font-size: 12px; }
+.to-sigla { background: #3949AB; color: #fff; border-radius: 8px; padding: 6px 8px; font-weight: 800; font-size: 12px; min-width: 38px; text-align: center; } .to-sigla.fe { background: #6D4C41; }
+.to-pqc-pct { font-size: 22px; font-weight: 800; color: #3949AB; }
+.to-barra { height: 8px; border-radius: 6px; background: color-mix(in srgb, var(--line) 70%, transparent); overflow: hidden; } .to-barra i { display: block; height: 100%; background: #3949AB; }
+.to-crit { display: flex; flex-wrap: wrap; gap: 5px; } .to-crit span, .to-et { font-size: 11.5px; padding: 2px 8px; border-radius: 999px; background: #E8EAF6; color: #283593; white-space: nowrap; }
+:root[data-tema="escuro"] .to-crit span, :root[data-tema="escuro"] .to-et { background: #283593; color: #E8EAF6; }
+.to-pqc-num { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; font-size: 13px; font-weight: 700; } .to-pqc-num small { display: block; font-size: 10.5px; color: var(--muted); font-weight: 500; }
+.to-pqc-sit { display: flex; height: 6px; border-radius: 4px; overflow: hidden; gap: 1px; } .to-pqc-sit i.c { background: #2E7D32; } .to-pqc-sit i.a { background: #1762FD; } .to-pqc-sit i.n { background: #CFD6E0; }
+.to-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 10px; }
+.to-chips button { border: 1px solid var(--line); background: var(--card, #fff); color: inherit; padding: 6px 12px; border-radius: 999px; font-weight: 600; cursor: pointer; min-height: 0; }
+.to-chips button.sel { background: #3949AB; border-color: #3949AB; color: #fff; }
+.to-critbox { padding: 10px 14px; margin-bottom: 10px; font-size: 13px; display: flex; flex-wrap: wrap; gap: 6px; align-items: center; } .to-critbox small { flex-basis: 100%; color: var(--muted); }
+.to-tab td.num { text-align: right; white-space: nowrap; } .to-tab td.num small { display: block; }
+.to-tab .to-desc { min-width: 220px; max-width: 380px; white-space: normal; }
+.to-tab th.to-et-th { text-align: center; background: #283593; }
+.to-tab td.to-et-cel { text-align: center; padding: 3px 6px; white-space: nowrap; } .to-tab td.to-et-cel b { display: block; font-size: 12.5px; } .to-tab td.to-et-cel small { font-size: 10px; }
+.to-tab td.to-et-cel.c { background: rgba(46, 125, 50, .12); } .to-tab td.to-et-cel.a { background: rgba(23, 98, 253, .10); }
+.to-pct { display: inline-block; min-width: 52px; padding: 2px 6px; border-radius: 6px; font-weight: 700; text-align: center; }
+.to-pct.concl { background: #2E7D32; color: #fff; } .to-pct.and { background: rgba(23, 98, 253, .14); color: #0D47A1; } .to-pct.nao { color: var(--muted); }
+:root[data-tema="escuro"] .to-pct.and { color: #9EC1FF; }
+.to-al { display: inline-grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; background: #EF8F00; color: #fff; font-size: 11px; font-weight: 800; cursor: help; }
+.to-mais { margin: 10px auto 4px; display: block; }
+.to-lote { display: flex; gap: 10px; align-items: center; padding: 10px 14px; margin-bottom: 10px; border-left: 4px solid #3949AB; }
+.to-etapa { border: 1px solid var(--line); border-radius: 10px; padding: 10px 12px; margin-bottom: 8px; }
+.to-etapa-cab { display: flex; align-items: center; gap: 8px; margin-bottom: 6px; } .to-peso { font-size: 11.5px; background: #E8EAF6; color: #283593; padding: 1px 7px; border-radius: 999px; font-weight: 700; }
+.to-pe { margin-left: auto; font-weight: 800; color: #3949AB; }
+.to-qtd { display: flex; gap: 6px; } .to-qtd input { flex: 1; min-width: 90px; } .to-qtd button { min-height: 0; padding: 4px 10px; }
+.to-chk { display: flex !important; flex-direction: row !important; align-items: center; gap: 8px; font-size: 13.5px; } .to-chk input { width: auto; }
+.to-previa { display: flex; flex-wrap: wrap; gap: 8px 18px; padding: 10px 12px; border-radius: 10px; background: #E8EAF6; margin: 6px 0 10px; font-size: 13px; color: var(--marca); }
+.to-previa .to-alerta { flex-basis: 100%; }
+.to-alerta { background: #FFF3E0; color: #8D4A00; border-radius: 8px; padding: 6px 10px; font-size: 12.5px; margin: 4px 0; }
+.to-dlg-desc { margin: 0 0 8px; } .to-det { margin-top: 8px; } .to-det summary { cursor: pointer; font-weight: 600; }
+.to-info th { text-align: left; font-weight: 600; color: var(--muted); padding: 3px 10px 3px 0; vertical-align: top; white-space: nowrap; font-size: 12.5px; } .to-info td { font-size: 12.5px; padding: 3px 0; }
+.to-hist { margin: 6px 0 0; padding-left: 18px; font-size: 12.5px; max-height: 180px; overflow: auto; }
+.to-conf { padding: 14px 16px; margin-bottom: 12px; } .to-conf h3 { margin: 0 0 6px; font-size: 16px; }
+.to-notas { margin: 6px 0 0; padding-left: 18px; font-size: 13px; line-height: 1.5; }
+.to-rol-p { max-height: 520px; overflow: auto; } .to-f { max-width: 260px; overflow: hidden; text-overflow: ellipsis; }
+.to-chips-info { display: flex; flex-wrap: wrap; gap: 8px; } .to-chips-info span { background: #E8EAF6; color: #283593; border-radius: 8px; padding: 4px 10px; font-size: 13px; }
+@media (max-width: 760px) { .to-pqs { grid-template-columns: 1fr; } .to-pqc-num { grid-template-columns: repeat(3, 1fr); } }
+.to-largo { grid-column: span 2; display: grid; min-width: 0; } .to-largo > * { min-width: 0; } @media (max-width: 1100px) { .to-largo { grid-column: auto; } }
+
+/* Colunas: o texto quebra linha (cabeçalho e células) e a largura se ajusta arrastando a borda do cabeçalho.
+   Na medida inicial as células ficam numa linha (largura natural, no máximo 360 px); depois a largura é fixada
+   e o texto quebra dentro dela. */
+table.to-tab tr th { white-space: normal; position: sticky; vertical-align: bottom; line-height: 1.25; }
+table.to-tab td { vertical-align: top; }
+table.to-tab:not(.to-fixa) tr td { white-space: nowrap; }
+table.to-tab:not(.to-fixa) tr td.to-desc { white-space: normal; }
+table.to-tab.to-fixa { table-layout: fixed; max-width: none; }
+table.to-tab.to-fixa tr td, table.to-tab.to-fixa tr td.mono, table.to-tab.to-fixa tr th { white-space: normal; overflow-wrap: anywhere; overflow: hidden; }
+table.to-tab.to-fixa tr td.num, table.to-tab.to-fixa tr td.to-et-cel { white-space: nowrap; text-overflow: ellipsis; }
+table.to-tab.to-fixa .to-desc { min-width: 0; max-width: none; }
+table.to-tab .alca-col { right: 0; }
+
+/* Programar a semana pelo Take Off (08/12/2026) */
+.to-dias-prog { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin-top: 6px; }
+.to-selo { font-size: 12px; cursor: help; }
+.to-tab tr.to-enviado td { background: #F1F8F3; }
+.to-link-prog { color: #3949AB; font-weight: 600; }
+/* Medida das larguras só com as primeiras linhas (desempenho com milhares de itens) */
+table.to-tab.to-medindo tbody tr:nth-child(n+61) { display: none; }
+.to-auto { background: #F3F5F9; color: var(--marca); font-weight: 600; cursor: default; }
+.to-tab td.to-ponta { min-width: 120px; max-width: 240px; white-space: normal; font-size: 12px; }
+/* Itens em modo planilha (takeoff-planilha.js): uma linha por item, como no Excel. */
+table.to-tab.to-plan tr td { vertical-align: middle; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+table.to-plan td.to-et-cel { font-weight: 600; }
+table.to-plan td.to-plan-chk { cursor: default; text-align: center; }
+/* Colunas de cadastro, data do avanço e item novo por tipo (pedido do MARLON, 20/12/2026) */
+.to-tab td.to-ult { padding: 2px 4px; } .to-tab td.to-ult input { border: 1px solid transparent; background: transparent; font: inherit; padding: 2px 4px; border-radius: 6px; min-height: 0; width: 128px; cursor: pointer; }
+.to-tab td.to-ult input:hover, .to-tab td.to-ult input:focus { border-color: var(--line); background: var(--card, #fff); }
+table.to-plan td.to-plan-data { font-size: 12px; color: #3C4048; text-align: center; }
+.to-nv-grade { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px 12px; max-height: 62vh; overflow: auto; padding-right: 4px; }
+.to-nv-grade label { display: flex; flex-direction: column; gap: 3px; font-size: 12.5px; font-weight: 600; } .to-nv-grade label small { font-weight: 500; color: var(--muted); }
+.to-nv-grade .to-nv-largo { grid-column: 1 / -1; }
+@media (max-width: 760px) { .to-nv-grade { grid-template-columns: 1fr 1fr; } }
+/* Linhas de coluna como no Cronograma, inclusive no cabeçalho (pedido do MARLON, 21/12/2026). Vale para tabela e planilha. */
+table.to-tab { border-collapse: separate; border-spacing: 0; }
+table.to-tab tr th, table.to-tab tr td { border-right: 1px solid color-mix(in srgb, var(--line) 85%, transparent); border-bottom: 1px solid var(--line); }
+table.to-tab tr th:first-child, table.to-tab tr td:first-child { border-left: 1px solid color-mix(in srgb, var(--line) 85%, transparent); }
+table.to-tab thead tr:first-child th { border-top: 1px solid color-mix(in srgb, var(--line) 85%, transparent); }
+table.to-tab thead tr th { border-right-color: rgba(255, 255, 255, .32); border-bottom-color: rgba(255, 255, 255, .32); }
+table.to-tab thead tr th:first-child { border-left-color: color-mix(in srgb, var(--line) 85%, transparent); }

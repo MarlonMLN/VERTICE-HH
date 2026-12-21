@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>De acordo da solicitação de compra · VÉRTICE</title>
+<link rel="icon" type="image/svg+xml" href="img/favicon.svg">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root { --azul: #0000FF; --tinta: #1F2A44; --linha: #E2E6EE; --mudo: #5F6B7A; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 15px/1.5 "IBM Plex Sans", Inter, system-ui, Arial, sans-serif; color: var(--tinta); background: #F4F6FA; }
+  header.topo { display: flex; align-items: center; gap: 10px; padding: 14px 20px; background: #fff; border-bottom: 1px solid var(--linha); }
+  header.topo b { font-size: 18px; letter-spacing: .14em; color: var(--azul); }
+  main { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+  .cartao { background: #fff; border: 1px solid var(--linha); border-radius: 14px; padding: 20px 22px; margin-bottom: 16px; }
+  h1 { font-size: 22px; margin: 0 0 4px; } .mudo { color: var(--mudo); }
+  .num { font-family: ui-monospace, Consolas, monospace; color: #C00000; font-weight: 700; }
+  .grade { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 12px; font-size: 14px; } .grade span { color: var(--mudo); font-size: 12px; display: block; }
+  .rolagem { overflow-x: auto; }
+  table { border-collapse: collapse; width: 100%; font-size: 13.5px; margin-top: 8px; }
+  th { background: var(--tinta); color: #fff; font-size: 11.5px; text-transform: uppercase; letter-spacing: .03em; padding: 8px; text-align: left; }
+  td { border-bottom: 1px solid var(--linha); padding: 8px; vertical-align: top; } td.c { text-align: center; }
+  h3 { margin: 14px 0 0; font-size: 15px; }
+  label { display: block; font-size: 13px; color: var(--mudo); margin: 12px 0 0; }
+  input, textarea { width: 100%; font: inherit; padding: 10px 12px; border: 1px solid #C4C9D4; border-radius: 10px; margin-top: 4px; color: var(--tinta); }
+  .bts { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 16px; }
+  button { font: 600 15px "IBM Plex Sans", Inter, system-ui, Arial; border-radius: 999px; padding: 12px 22px; cursor: pointer; border: 1px solid var(--azul); }
+  .sim { background: #1E7A44; border-color: #1E7A44; color: #fff; } .nao { background: #fff; color: #B3261E; border-color: #B3261E; }
+  button:disabled { opacity: .5; cursor: default; }
+  .ok { background: #E3F5EA; color: #1E7A44; border-color: #BFE5CC; } .ruim { background: #FDE8E8; color: #B3261E; border-color: #F5C2C2; }
+  .erro { color: #B3261E; }
+</style>
+</head>
+<body>
+<header class="topo"><svg width="30" height="30" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#0000FF"/><path d="M8 9l8 15 8-15" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/></svg><b>VÉRTICE</b></header>
+<main id="app"><div class="cartao"><p class="mudo">Carregando a solicitação de compra…</p></div></main>
+<script>
+/*
+ * De acordo do fiscal pelo link do e-mail (pedido do MARLON, 09/12/2026). Página aberta SEM login: o fiscal vê a SC e responde
+ * "De acordo" ou "Não de acordo". Só fala com duas funções do banco (backend/supabase/de-acordo-fiscal.sql), que acham a SC
+ * pelo código secreto do link (?t=...). Mesmo banco do sistema (nucleo/tema-e-base.js, ambiente Produção).
+ */
+const SB_URL = "https://mfjfitzmjfvqwqsiglmw.supabase.co", SB_CHAVE = "sb_publishable_slYBNtm3UqR_52zJ6iaJvQ_axaLR-4O";
+const token = new URLSearchParams(location.search).get("t") || "";
+const app = document.getElementById("app");
+const esc = s => String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+const dataBR = iso => { const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(String(iso || "")); return m ? `${m[3]}/${m[2]}/${m[1]}` : ""; };
+const dataHora = iso => { const d = new Date(iso); return isNaN(d) ? dataBR(iso) : d.toLocaleString("pt-BR", { dateStyle: "short", timeStyle: "short" }); };
+const qtd = v => { const n = Number(v); return Number.isFinite(n) ? n.toLocaleString("pt-BR", { maximumFractionDigits: 2 }) : esc(v); };
+async function rpc(fn, corpo) {
+  const r = await fetch(`${SB_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { apikey: SB_CHAVE, Authorization: `Bearer ${SB_CHAVE}`, "Content-Type": "application/json" }, body: JSON.stringify(corpo) });
+  const t = await r.text(); let j = null; try { j = t ? JSON.parse(t) : null; } catch (e) {}
+  if (!r.ok) throw new Error(j?.message || "Não foi possível falar com o VÉRTICE agora. Tente de novo em instantes.");
+  return j;
+}
+function respostaHtml(r) {
+  return `<div class="cartao ${r.ok ? "ok" : "ruim"}"><h1>${r.ok ? "✅ De acordo registrado" : "❌ Não de acordo registrado"}</h1>
+    <p>${esc(r.nome)} · ${dataHora(r.em)}</p>${r.obs ? `<p><b>Observação:</b> ${esc(r.obs)}</p>` : ""}
+    <p class="mudo" style="margin-bottom:0">O técnico que pediu já foi avisado no VÉRTICE. Pode fechar esta página.</p></div>`;
+}
+function scHtml(s) {
+  const abas = (s.abas || []).filter(a => (a.itens || []).some(i => i.desc));
+  return `<div class="cartao"><p class="mudo" style="margin:0">Solicitação de compra</p><h1><span class="num">${esc(s.num)}</span></h1>
+    ${s.descricao ? `<p style="margin:0">${esc(s.descricao)}</p>` : ""}
+    <div class="grade"><div><span>Solicitante</span>${esc(s.solicitante || "—")}</div><div><span>Data</span>${dataBR(s.data) || "—"}</div><div><span>De acordo pedido em</span>${dataBR(s.pedido_em) || "—"}</div></div>
+    ${abas.map(a => `<h3>${esc(a.nome || "Itens")}</h3><div class="rolagem"><table><thead><tr><th>Item</th><th>Descrição</th><th>Referência / especificação</th><th>Qtd.</th><th>Un.</th><th>Item PQ</th><th>Prazo</th><th>Similar atende?</th></tr></thead>
+      <tbody>${a.itens.filter(i => i.desc).map((i, k) => `<tr><td class="c">${k + 1}</td><td>${esc(i.desc)}</td><td>${esc(i.ref || "")}</td><td class="c">${qtd(i.qtd)}</td><td class="c">${esc(i.un || "")}</td><td class="c">${esc(i.itemPq || "")}</td><td class="c">${esc(i.prazo || "")}</td><td class="c">${esc(i.similar || "")}</td></tr>`).join("")}</tbody></table></div>
+      ${a.info ? `<p class="mudo"><b>Informações complementares:</b> ${esc(a.info)}</p>` : ""}`).join("")}</div>`;
+}
+function formHtml() {
+  let nome = ""; try { nome = localStorage.getItem("vertice_fiscal_nome") || ""; } catch (e) {}
+  return `<div class="cartao"><h1 style="font-size:18px">Sua resposta</h1>
+    <label>Seu nome<input id="nome" value="${esc(nome)}" autocomplete="name" placeholder="Nome de quem dá o de acordo"></label>
+    <label>Observação (opcional)<textarea id="obs" rows="3" placeholder="Ex.: de acordo, pode seguir com a cotação"></textarea></label>
+    <p id="msg" class="erro"></p>
+    <div class="bts"><button class="sim" onclick="responder(true)">✅ De acordo</button><button class="nao" onclick="responder(false)">❌ Não de acordo</button></div></div>`;
+}
+async function responder(ok) {
+  const nome = document.getElementById("nome").value.trim(), obs = document.getElementById("obs").value.trim(), msg = document.getElementById("msg");
+  if (!nome) { msg.textContent = "Coloque o seu nome."; return; }
+  if (!ok && !obs) { msg.textContent = "Escreva na observação o motivo de não dar o de acordo."; return; }
+  document.querySelectorAll("button").forEach(b => b.disabled = true); msg.textContent = "";
+  try { localStorage.setItem("vertice_fiscal_nome", nome); } catch (e) {}
+  try { const r = await rpc("sc_deacordo_responder", { p_token: token, p_ok: ok, p_nome: nome, p_obs: obs }); app.insertAdjacentHTML("afterbegin", respostaHtml(r)); document.getElementById("form")?.remove(); window.scrollTo(0, 0); }
+  catch (e) { msg.textContent = e.message; document.querySelectorAll("button").forEach(b => b.disabled = false); }
+}
+(async () => {
+  if (token.length < 24) { app.innerHTML = `<div class="cartao"><h1>Link incompleto</h1><p class="mudo">Abra o botão do e-mail de novo ou peça um novo e-mail ao técnico.</p></div>`; return; }
+  try {
+    const s = await rpc("sc_deacordo_ver", { p_token: token });
+    if (!s) { app.innerHTML = `<div class="cartao"><h1>Link não encontrado</h1><p class="mudo">Este link não vale mais (pode ter sido trocado por um pedido mais novo). Peça um novo e-mail ao técnico.</p></div>`; return; }
+    document.title = `De acordo · SC ${s.num} · VÉRTICE`;
+    app.innerHTML = (s.resposta ? respostaHtml(s.resposta) : "") + scHtml(s) + (s.resposta ? "" : `<div id="form">${formHtml()}</div>`);
+  } catch (e) { app.innerHTML = `<div class="cartao"><h1>Não abriu</h1><p class="erro">${esc(e.message)}</p></div>`; }
+})();
+</script>
+</body>
+</html>
