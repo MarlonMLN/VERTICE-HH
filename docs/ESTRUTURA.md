@@ -1,10 +1,8 @@
 # Estrutura do repositório (VÉRTICE HH)
 
 ```
-Controle_Obra/
-├── app/                      App Android do tablet (Kotlin, Jetpack Compose, Room). Fica na raiz porque o Gradle
-│                             (settings.gradle.kts, gradlew) e o build do APK no GitHub Actions apontam para ele.
-├── frontend/                 Sistema web (o que a Netlify publica em vertice-obras.netlify.app)
+Vertice_HH/
+├── frontend/                 Sistema web (o que a Netlify publica)
 │   ├── index.html            Só a estrutura da página: carrega os CSS e os scripts, NA ORDEM em que precisam rodar
 │   ├── nucleo/               O que todas as ferramentas usam
 │   │   ├── variante.js       Primeiro script: liga o modo Vértice HH (sempre ligado neste repositório) (data-variante="hh", COR_MARCA #192575, nome "VÉRTICE HH")
